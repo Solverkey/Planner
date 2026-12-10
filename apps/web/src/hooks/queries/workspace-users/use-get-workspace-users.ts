@@ -43,7 +43,10 @@ function useGetWorkspaceUsers({
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to get workspace users");
+        throw new Error(
+          error.message ||
+            "Error al obtener los miembros del espacio de trabajo",
+        );
       }
 
       return data.members;

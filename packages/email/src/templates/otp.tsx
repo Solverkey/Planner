@@ -30,6 +30,16 @@ const messages = {
       "Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren.",
     footer: "Planner Solverkey Sicherheits-E-Mail",
   },
+  es: {
+    preview: "Tu código de verificación de Planner Solverkey",
+    title: "Tu código de verificación",
+    subtitle:
+      "Introduce este código de un solo uso para terminar de iniciar sesión.",
+    code: "es tu código de verificación de Planner Solverkey.",
+    expiry: "Este código caduca en 15 minutos.",
+    ignore: "Si no lo has solicitado, puedes ignorar este correo.",
+    footer: "Correo de seguridad de Planner Solverkey",
+  },
 } as const;
 
 const OtpEmail = ({ otp, locale }: OtpEmailProps) => {

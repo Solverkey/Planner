@@ -17,7 +17,7 @@ function useGetInvitation({ invitationId }: GetInvitationRequest) {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to get invitation");
+        throw new Error(error.message || "Error al obtener la invitación");
       }
 
       return data;

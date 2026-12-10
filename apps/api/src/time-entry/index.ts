@@ -3,10 +3,14 @@ import { describeRoute, resolver, validator } from "hono-openapi";
 import * as v from "valibot";
 import { timeEntrySchema } from "../schemas";
 import { requireWorkspacePermission } from "../utils/require-workspace-permission";
-import { workspaceAccess } from "../utils/workspace-access-middleware";
+import {
+  workspaceAccess,
+  workspaceAccessMiddleware,
+} from "../utils/workspace-access-middleware";
 import createTimeEntry from "./controllers/create-time-entry";
 import deleteTimeEntry from "./controllers/delete-time-entry";
 import getActiveTimeEntry from "./controllers/get-active-time-entry";
+import getProjectTimeSummary from "./controllers/get-project-time-summary";
 import getTimeEntriesByTaskId from "./controllers/get-time-entries";
 import getTimeEntry from "./controllers/get-time-entry";
 import startTimeEntry from "./controllers/start-time-entry";
@@ -63,6 +67,45 @@ const timeEntry = new Hono<{
       const { taskId } = c.req.valid("param");
       const timeEntries = await getTimeEntriesByTaskId(taskId);
       return c.json(timeEntries);
+    },
+  )
+  .get(
+    "/project/:projectId/summary",
+    describeRoute({
+      operationId: "getProjectTimeSummary",
+      tags: ["Time Entries"],
+      description:
+        "Hours logged on a project by everyone: total, per user, per task and per task/user. Optional date range (filters on entry start time; a date-only `to` is inclusive) and user filter. Running timers count up to now.",
+      responses: {
+        200: {
+          description: "Project time summary",
+        },
+      },
+    }),
+    validator("param", v.object({ projectId: v.string() })),
+    validator(
+      "query",
+      v.object({
+        from: v.optional(v.string()),
+        to: v.optional(v.string()),
+        userId: v.optional(v.string()),
+        includeEntries: v.optional(v.picklist(["true", "false"])),
+      }),
+    ),
+    workspaceAccessMiddleware({
+      sources: [{ type: "lookup", resource: "project", idKey: "projectId" }],
+    }),
+    async (c) => {
+      const { projectId } = c.req.valid("param");
+      const { from, to, userId, includeEntries } = c.req.valid("query");
+      const summary = await getProjectTimeSummary({
+        projectId,
+        from,
+        to,
+        userId,
+        includeEntries: includeEntries === "true",
+      });
+      return c.json(summary);
     },
   )
   .get(

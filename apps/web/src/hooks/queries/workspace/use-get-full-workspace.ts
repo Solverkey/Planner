@@ -26,7 +26,9 @@ function useGetFullWorkspace({
       );
 
       if (error) {
-        throw new Error(error.message || "Failed to get full workspace");
+        throw new Error(
+          error.message || "Error al obtener el espacio de trabajo",
+        );
       }
 
       return data;

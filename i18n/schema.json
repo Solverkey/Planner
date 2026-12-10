@@ -66,9 +66,15 @@
 					"properties": {
 						"toggleSidebar": {
 							"type": "string"
+						},
+						"toggleTheme": {
+							"type": "string"
+						},
+						"loading": {
+							"type": "string"
 						}
 					},
-					"required": ["toggleSidebar"]
+					"required": ["toggleSidebar", "toggleTheme", "loading"]
 				},
 				"sidebar": {
 					"type": "object",
@@ -603,6 +609,9 @@
 								"oauth_code_verification_failed",
 								"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_"
 							]
+						},
+						"instanceStatusError": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -627,7 +636,8 @@
 						"googleError",
 						"githubError",
 						"discordError",
-						"errors"
+						"errors",
+						"instanceStatusError"
 					]
 				},
 				"providers": {
@@ -749,6 +759,15 @@
 						},
 						"toggleLink": {
 							"type": "string"
+						},
+						"instanceStatusError": {
+							"type": "string"
+						},
+						"instanceAdminTitle": {
+							"type": "string"
+						},
+						"instanceAdminSubtitle": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -764,7 +783,10 @@
 						"signingIn",
 						"continueAsGuest",
 						"toggleMessage",
-						"toggleLink"
+						"toggleLink",
+						"instanceStatusError",
+						"instanceAdminTitle",
+						"instanceAdminSubtitle"
 					]
 				},
 				"verifyOtp": {
@@ -1188,6 +1210,98 @@
 						"toast",
 						"validation"
 					]
+				},
+				"device": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"connectTitle": {
+							"type": "string"
+						},
+						"connectSubtitle": {
+							"type": "string"
+						},
+						"codePlaceholder": {
+							"type": "string"
+						},
+						"continue": {
+							"type": "string"
+						},
+						"codeRequired": {
+							"type": "string"
+						},
+						"invalidCode": {
+							"type": "string"
+						},
+						"approveTitle": {
+							"type": "string"
+						},
+						"approveSubtitle": {
+							"type": "string"
+						},
+						"loading": {
+							"type": "string"
+						},
+						"checkingSession": {
+							"type": "string"
+						},
+						"noCode": {
+							"type": "string"
+						},
+						"enterCode": {
+							"type": "string"
+						},
+						"signInTitle": {
+							"type": "string"
+						},
+						"signInSubtitle": {
+							"type": "string"
+						},
+						"signIn": {
+							"type": "string"
+						},
+						"approve": {
+							"type": "string"
+						},
+						"deny": {
+							"type": "string"
+						},
+						"approveError": {
+							"type": "string"
+						},
+						"denyError": {
+							"type": "string"
+						},
+						"connected": {
+							"type": "string"
+						},
+						"requestCancelled": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"connectTitle",
+						"connectSubtitle",
+						"codePlaceholder",
+						"continue",
+						"codeRequired",
+						"invalidCode",
+						"approveTitle",
+						"approveSubtitle",
+						"loading",
+						"checkingSession",
+						"noCode",
+						"enterCode",
+						"signInTitle",
+						"signInSubtitle",
+						"signIn",
+						"approve",
+						"deny",
+						"approveError",
+						"denyError",
+						"connected",
+						"requestCancelled"
+					]
 				}
 			},
 			"required": [
@@ -1202,7 +1316,8 @@
 				"signUpForm",
 				"invitation",
 				"onboarding",
-				"profileSetup"
+				"profileSetup",
+				"device"
 			]
 		},
 		"settings": {
@@ -2199,6 +2314,66 @@
 								}
 							},
 							"required": ["nameRequired", "nameShort"]
+						},
+						"transferOwnership": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"subtitle": {
+									"type": "string"
+								},
+								"pickerLabel": {
+									"type": "string"
+								},
+								"noEligibleMembers": {
+									"type": "string"
+								},
+								"pickerHint": {
+									"type": "string"
+								},
+								"pickerPlaceholder": {
+									"type": "string"
+								},
+								"button": {
+									"type": "string"
+								},
+								"dialogTitle": {
+									"type": "string"
+								},
+								"dialogDescription": {
+									"type": "string"
+								},
+								"transferring": {
+									"type": "string"
+								},
+								"confirm": {
+									"type": "string"
+								},
+								"toastSuccess": {
+									"type": "string"
+								},
+								"toastError": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"title",
+								"subtitle",
+								"pickerLabel",
+								"noEligibleMembers",
+								"pickerHint",
+								"pickerPlaceholder",
+								"button",
+								"dialogTitle",
+								"dialogDescription",
+								"transferring",
+								"confirm",
+								"toastSuccess",
+								"toastError"
+							]
 						}
 					},
 					"required": [
@@ -2224,7 +2399,8 @@
 						"toastUpdateError",
 						"toastDeleted",
 						"toastDeleteError",
-						"validation"
+						"validation",
+						"transferOwnership"
 					]
 				},
 				"projectGeneral": {
@@ -4103,6 +4279,474 @@
 						"draft",
 						"open"
 					]
+				},
+				"workspaceRoles": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"noPermission": {
+							"type": "string"
+						},
+						"subtitle": {
+							"type": "string"
+						},
+						"thisWorkspace": {
+							"type": "string"
+						},
+						"sectionTitle": {
+							"type": "string"
+						},
+						"sectionHint": {
+							"type": "string"
+						},
+						"newRole": {
+							"type": "string"
+						},
+						"loading": {
+							"type": "string"
+						},
+						"loadError": {
+							"type": "string"
+						},
+						"emptyTitle": {
+							"type": "string"
+						},
+						"emptyDescription": {
+							"type": "string"
+						},
+						"defaultBadge": {
+							"type": "string"
+						},
+						"permissionCount_one": {
+							"type": "string"
+						},
+						"permissionCount_other": {
+							"type": "string"
+						},
+						"nameLabel": {
+							"type": "string"
+						},
+						"nameHint": {
+							"type": "string"
+						},
+						"namePlaceholder": {
+							"type": "string"
+						},
+						"discard": {
+							"type": "string"
+						},
+						"createRole": {
+							"type": "string"
+						},
+						"defaultRoleHint": {
+							"type": "string"
+						},
+						"deleteRole": {
+							"type": "string"
+						},
+						"unsavedChanges": {
+							"type": "string"
+						},
+						"allSaved": {
+							"type": "string"
+						},
+						"saveChanges": {
+							"type": "string"
+						},
+						"deleteDialogTitle": {
+							"type": "string"
+						},
+						"deleteDialogDescription": {
+							"type": "string"
+						},
+						"delete": {
+							"type": "string"
+						},
+						"toast": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"nameRequired": {
+									"type": "string"
+								},
+								"nameExists": {
+									"type": "string"
+								},
+								"selectPermission": {
+									"type": "string"
+								},
+								"created": {
+									"type": "string"
+								},
+								"createError": {
+									"type": "string"
+								},
+								"updated": {
+									"type": "string"
+								},
+								"updateError": {
+									"type": "string"
+								},
+								"deleted": {
+									"type": "string"
+								},
+								"deleteError": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"nameRequired",
+								"nameExists",
+								"selectPermission",
+								"created",
+								"createError",
+								"updated",
+								"updateError",
+								"deleted",
+								"deleteError"
+							]
+						},
+						"resources": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"project": {
+									"type": "string"
+								},
+								"task": {
+									"type": "string"
+								},
+								"label": {
+									"type": "string"
+								},
+								"workspace": {
+									"type": "string"
+								}
+							},
+							"required": ["project", "task", "label", "workspace"]
+						},
+						"defaultRoleDescriptions": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"viewer": {
+									"type": "string"
+								},
+								"member": {
+									"type": "string"
+								},
+								"admin": {
+									"type": "string"
+								}
+							},
+							"required": ["viewer", "member", "admin"]
+						},
+						"permissions": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"project": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"create": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"read": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"update": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"delete": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"share": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										}
+									},
+									"required": ["create", "read", "update", "delete", "share"]
+								},
+								"task": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"create": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"read": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"update": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"delete": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"assign": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										}
+									},
+									"required": ["create", "read", "update", "delete", "assign"]
+								},
+								"label": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"create": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"read": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"update": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"delete": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										}
+									},
+									"required": ["create", "read", "update", "delete"]
+								},
+								"workspace": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"read": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"update": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"delete": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										},
+										"manage_settings": {
+											"type": "object",
+											"additionalProperties": false,
+											"properties": {
+												"label": {
+													"type": "string"
+												},
+												"description": {
+													"type": "string"
+												}
+											},
+											"required": ["label", "description"]
+										}
+									},
+									"required": ["read", "update", "delete", "manage_settings"]
+								}
+							},
+							"required": ["project", "task", "label", "workspace"]
+						}
+					},
+					"required": [
+						"title",
+						"noPermission",
+						"subtitle",
+						"thisWorkspace",
+						"sectionTitle",
+						"sectionHint",
+						"newRole",
+						"loading",
+						"loadError",
+						"emptyTitle",
+						"emptyDescription",
+						"defaultBadge",
+						"permissionCount_one",
+						"permissionCount_other",
+						"nameLabel",
+						"nameHint",
+						"namePlaceholder",
+						"discard",
+						"createRole",
+						"defaultRoleHint",
+						"deleteRole",
+						"unsavedChanges",
+						"allSaved",
+						"saveChanges",
+						"deleteDialogTitle",
+						"deleteDialogDescription",
+						"delete",
+						"toast",
+						"resources",
+						"defaultRoleDescriptions",
+						"permissions"
+					]
 				}
 			},
 			"required": [
@@ -4133,7 +4777,8 @@
 				"repositoryBrowser",
 				"tasksImportExport",
 				"workflowEditor",
-				"externalLinks"
+				"externalLinks",
+				"workspaceRoles"
 			]
 		},
 		"navigation": {
@@ -4573,6 +5218,16 @@
 						"categories",
 						"items"
 					]
+				},
+				"mobileProjectNav": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"view": {
+							"type": "string"
+						}
+					},
+					"required": ["view"]
 				}
 			},
 			"required": [
@@ -4586,7 +5241,8 @@
 				"workspaceSwitcher",
 				"page",
 				"projectSettings",
-				"keyboardShortcuts"
+				"keyboardShortcuts",
+				"mobileProjectNav"
 			]
 		},
 		"notifications": {
@@ -5085,6 +5741,42 @@
 										"typescript",
 										"yaml"
 									]
+								},
+								"table": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"addColumnBefore": {
+											"type": "string"
+										},
+										"addColumnAfter": {
+											"type": "string"
+										},
+										"deleteColumn": {
+											"type": "string"
+										},
+										"addRowBefore": {
+											"type": "string"
+										},
+										"addRowAfter": {
+											"type": "string"
+										},
+										"deleteRow": {
+											"type": "string"
+										},
+										"deleteTable": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"addColumnBefore",
+										"addColumnAfter",
+										"deleteColumn",
+										"addRowBefore",
+										"addRowAfter",
+										"deleteRow",
+										"deleteTable"
+									]
 								}
 							},
 							"required": [
@@ -5135,7 +5827,8 @@
 								"copied",
 								"dropImageToUpload",
 								"previewImageAlt",
-								"codeLang"
+								"codeLang",
+								"table"
 							]
 						}
 					},
@@ -5265,9 +5958,18 @@
 						},
 						"list": {
 							"type": "string"
+						},
+						"backlog": {
+							"type": "string"
+						},
+						"tasks": {
+							"type": "string"
+						},
+						"gantt": {
+							"type": "string"
 						}
 					},
-					"required": ["board", "list"]
+					"required": ["board", "list", "backlog", "tasks", "gantt"]
 				},
 				"common": {
 					"type": "object",
@@ -5663,6 +6365,42 @@
 										"errors",
 										"onlyYoutubeInline"
 									]
+								},
+								"table": {
+									"type": "object",
+									"additionalProperties": false,
+									"properties": {
+										"addColumnBefore": {
+											"type": "string"
+										},
+										"addColumnAfter": {
+											"type": "string"
+										},
+										"deleteColumn": {
+											"type": "string"
+										},
+										"addRowBefore": {
+											"type": "string"
+										},
+										"addRowAfter": {
+											"type": "string"
+										},
+										"deleteRow": {
+											"type": "string"
+										},
+										"deleteTable": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"addColumnBefore",
+										"addColumnAfter",
+										"deleteColumn",
+										"addRowBefore",
+										"addRowAfter",
+										"deleteRow",
+										"deleteTable"
+									]
 								}
 							},
 							"required": [
@@ -5680,7 +6418,8 @@
 								"upload",
 								"slash",
 								"languages",
-								"embed"
+								"embed",
+								"table"
 							]
 						}
 					},
@@ -5806,6 +6545,9 @@
 						},
 						"deleteAction": {
 							"type": "string"
+						},
+						"completeAria": {
+							"type": "string"
 						}
 					},
 					"required": [
@@ -5818,7 +6560,8 @@
 						"deleteError",
 						"deleteDialogTitle",
 						"deleteDialogDescription",
-						"deleteAction"
+						"deleteAction",
+						"completeAria"
 					]
 				},
 				"properties": {
@@ -6947,6 +7690,38 @@
 								"noPendingTask",
 								"startedOnTask"
 							]
+						},
+						"summary": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"loading": {
+									"type": "string"
+								},
+								"empty": {
+									"type": "string"
+								},
+								"byUser": {
+									"type": "string"
+								},
+								"byTask": {
+									"type": "string"
+								},
+								"taskTotal": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"title",
+								"loading",
+								"empty",
+								"byUser",
+								"byTask",
+								"taskTotal"
+							]
 						}
 					},
 					"required": [
@@ -6962,7 +7737,8 @@
 						"tooltip",
 						"toast",
 						"floating",
-						"project"
+						"project",
+						"summary"
 					]
 				},
 				"myTasks": {
@@ -7085,6 +7861,30 @@
 						"aria",
 						"sort"
 					]
+				},
+				"archiveModal": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"title": {
+							"type": "string"
+						},
+						"description_one": {
+							"type": "string"
+						},
+						"description_other": {
+							"type": "string"
+						},
+						"confirm": {
+							"type": "string"
+						}
+					},
+					"required": [
+						"title",
+						"description_one",
+						"description_other",
+						"confirm"
+					]
 				}
 			},
 			"required": [
@@ -7117,7 +7917,8 @@
 				"actions",
 				"bulk",
 				"timeTracking",
-				"myTasks"
+				"myTasks",
+				"archiveModal"
 			]
 		},
 		"invitations": {
@@ -7438,9 +8239,12 @@
 						},
 						"inviteMember": {
 							"type": "string"
+						},
+						"you": {
+							"type": "string"
 						}
 					},
-					"required": ["pageTitle", "inviteMember"]
+					"required": ["pageTitle", "inviteMember", "you"]
 				},
 				"inviteModal": {
 					"type": "object",
@@ -7569,9 +8373,28 @@
 						"roleUpdateSuccess",
 						"roleUpdateError"
 					]
+				},
+				"invitations": {
+					"type": "object",
+					"additionalProperties": false,
+					"properties": {
+						"pendingBadge": {
+							"type": "string"
+						},
+						"expires": {
+							"type": "string"
+						}
+					},
+					"required": ["pendingBadge", "expires"]
 				}
 			},
-			"required": ["roles", "members", "inviteModal", "membersTable"]
+			"required": [
+				"roles",
+				"members",
+				"inviteModal",
+				"membersTable",
+				"invitations"
+			]
 		},
 		"publicProject": {
 			"type": "object",

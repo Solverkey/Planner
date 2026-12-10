@@ -14,7 +14,9 @@
 			"clearAllFilters": "Eliminar todos los filtros"
 		},
 		"a11y": {
-			"toggleSidebar": "Mostrar barra lateral"
+			"toggleSidebar": "Mostrar barra lateral",
+			"toggleTheme": "Cambiar tema",
+			"loading": "Cargando"
 		},
 		"sidebar": {
 			"title": "Barra lateral",
@@ -42,7 +44,7 @@
 			"macedonian": "Macedonio",
 			"french": "Francés",
 			"spanish": "Español",
-			"dutch": "Dutch",
+			"dutch": "Neerlandés",
 			"korean": "Coreano"
 		},
 		"people": {
@@ -63,7 +65,7 @@
 			"createProject": {
 				"title": "Crear un nuevo proyecto",
 				"breadcrumbNew": "Crear un nuevo proyecto",
-				"workspaceFallback": "WORKSPACE",
+				"workspaceFallback": "ESPACIO DE TRABAJO",
 				"description": "Crea un nuevo proyecto en tu espacio de trabajo, eligiendo nombre, identificador y seleccionando un icono.",
 				"pickIcon": "Elegir icono",
 				"searchIcons": "Buscar iconos...",
@@ -85,7 +87,7 @@
 				"errorToast": "Hubo un error al crear el espacio de trabajo"
 			},
 			"createTask": {
-				"breadcrumbTask": "TASK",
+				"breadcrumbTask": "TAREA",
 				"title": "Nueva tarea",
 				"description": "Crear una nueva tarea con título, descripción y otra información.",
 				"taskTitlePlaceholder": "Título de la tarea",
@@ -152,9 +154,10 @@
 			"githubError": "Error al iniciar sesión con GitHub",
 			"discordError": "Error al iniciar sesión con Discord",
 			"errors": {
-				"oauth_code_verification_failed": "OAuth verification failed. Please try again.",
-				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registration is currently disabled. You need a valid invitation to create an account."
-			}
+				"oauth_code_verification_failed": "Error en la verificación de OAuth. Inténtalo de nuevo.",
+				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "El registro está desactivado actualmente. Necesitas una invitación válida para crear una cuenta."
+			},
+			"instanceStatusError": "No se ha podido conectar con el servidor. Inténtalo de nuevo en unos instantes."
 		},
 		"providers": {
 			"google": "Google",
@@ -162,7 +165,7 @@
 		},
 		"forms": {
 			"or": "o",
-			"email": "Email",
+			"email": "Correo electrónico",
 			"password": "Contraseña",
 			"emailPlaceholder": "yo@ejemplo.com",
 			"passwordPlaceholder": "••••••••",
@@ -170,8 +173,8 @@
 			"hidePassword": "Ocultar contraseña"
 		},
 		"checkEmail": {
-			"pageTitle": "Verifica tu email",
-			"title": "Verifica tu email",
+			"pageTitle": "Revisa tu correo",
+			"title": "Revisa tu correo",
 			"inboxMessage": "Te hemos enviado un enlace temporal. Por favor, comprueba tu bandeja de entrada en <email>{{email}}</email>.",
 			"emailFallback": "tu dirección de correo electrónico",
 			"backToLogin": "Volver a login"
@@ -189,12 +192,15 @@
 			"signingIn": "Iniciando sesión...",
 			"continueAsGuest": "Continuar como invitado",
 			"toggleMessage": "¿Ya tienes cuenta?",
-			"toggleLink": "Iniciar sesión"
+			"toggleLink": "Iniciar sesión",
+			"instanceStatusError": "No se ha podido conectar con el servidor. Inténtalo de nuevo en unos instantes.",
+			"instanceAdminTitle": "Configura tu instancia de Planner Solverkey",
+			"instanceAdminSubtitle": "Esta cuenta será la administradora de la instancia con acceso completo."
 		},
 		"verifyOtp": {
 			"pageTitle": "Verificar Código",
 			"title": "Introduce tu código de verificación",
-			"subtitle": "Usa el código de 6 dígitos enviado a tu email para continuar",
+			"subtitle": "Usa el código de 6 dígitos enviado a tu correo electrónico para continuar",
 			"codeSentTo": "Código de verificación enviado a {{email}}",
 			"verificationCodeLabel": "Código de Verificación",
 			"verifying": "Verificando...",
@@ -299,6 +305,29 @@
 				"nameRequired": "El nombre es obligatorio",
 				"nameShort": "Tu nombre debe tener al menos 2 caracteres"
 			}
+		},
+		"device": {
+			"connectTitle": "Conectar un dispositivo",
+			"connectSubtitle": "Introduce el código de tu CLI o aplicación para continuar.",
+			"codePlaceholder": "p. ej., ABCD-1234",
+			"continue": "Continuar",
+			"codeRequired": "Introduce el código que aparece en tu dispositivo.",
+			"invalidCode": "Código no válido o caducado",
+			"approveTitle": "Aprobar dispositivo",
+			"approveSubtitle": "Un dispositivo solicita acceso a tu cuenta de Planner Solverkey.",
+			"loading": "Cargando…",
+			"checkingSession": "Comprobando la sesión…",
+			"noCode": "No se ha proporcionado ningún código de dispositivo.",
+			"enterCode": "Introducir un código",
+			"signInTitle": "Inicia sesión para continuar",
+			"signInSubtitle": "Inicia sesión para aprobar o denegar esta solicitud del dispositivo.",
+			"signIn": "Iniciar sesión",
+			"approve": "Aprobar",
+			"deny": "Denegar",
+			"approveError": "No se ha podido aprobar",
+			"denyError": "No se ha podido denegar",
+			"connected": "Dispositivo conectado",
+			"requestCancelled": "Solicitud cancelada"
 		}
 	},
 	"settings": {
@@ -316,7 +345,7 @@
 			"profilePicture": "Foto de perfil",
 			"fullName": "Nombre completo",
 			"fullNamePlaceholder": "Introduce tu nombre",
-			"email": "Email",
+			"email": "Correo electrónico",
 			"emailPlaceholder": "Introduce tu correo electrónico",
 			"updateSuccess": "Perfil actualizado correctamente",
 			"updateError": "Error al actualizar tu perfil",
@@ -420,7 +449,7 @@
 			},
 			"createDialog": {
 				"title": "Crear clave de API",
-				"description": "Create una nueva clave de API para acceder a la API de Planner Solverkey.",
+				"description": "Crea una nueva clave de API para acceder a la API de Planner Solverkey.",
 				"nameLabel": "Nombre",
 				"namePlaceholder": "Mi API Key",
 				"nameDescription": "Un nombre descriptivo para esta clave de API",
@@ -468,6 +497,21 @@
 			"validation": {
 				"nameRequired": "El nombre del espacio de trabajo es obligatorio",
 				"nameShort": "El nombre del espacio de trabajo debe contener al menos 2 caracteres"
+			},
+			"transferOwnership": {
+				"title": "Transferir la propiedad",
+				"subtitle": "Cede este espacio de trabajo a otro miembro. Pasarás a ser administrador y perderás las capacidades exclusivas del propietario.",
+				"pickerLabel": "Nuevo propietario",
+				"noEligibleMembers": "Invita al menos a otro miembro antes de poder transferir la propiedad.",
+				"pickerHint": "Pasará a ser el único propietario de este espacio de trabajo.",
+				"pickerPlaceholder": "Selecciona un miembro",
+				"button": "Transferir",
+				"dialogTitle": "¿Transferir la propiedad?",
+				"dialogDescription": "{{name}} pasará a ser el único propietario de {{workspace}}. Conservarás el acceso de administrador, pero perderás las capacidades exclusivas del propietario, como eliminar el espacio de trabajo o volver a transferirlo.",
+				"transferring": "Transfiriendo…",
+				"confirm": "Transferir la propiedad",
+				"toastSuccess": "Propiedad transferida",
+				"toastError": "Error al transferir la propiedad"
 			}
 		},
 		"projectGeneral": {
@@ -523,10 +567,10 @@
 			"genericWebhookSectionSubtitle": "Envía los eventos de las tareas a cualquier endpoint HTTP como JSON.",
 			"slackSectionTitle": "Integración con Slack",
 			"slackSectionSubtitle": "Envía los eventos de las tareas a un canal de Slack con un webhook.",
-			"giteaSectionSubtitle": "Synchronize tasks with a self-hosted Gitea instance (issues, PRs, webhooks).",
-			"giteaSectionTitle": "Gitea Integration",
-			"telegramSectionSubtitle": "Send project task updates into a Telegram chat or topic with a bot.",
-			"telegramSectionTitle": "Telegram Integration"
+			"giteaSectionSubtitle": "Sincroniza tareas con una instancia autoalojada de Gitea (issues, PR, webhooks).",
+			"giteaSectionTitle": "Integración con Gitea",
+			"telegramSectionSubtitle": "Envía actualizaciones de las tareas del proyecto a un chat o tema de Telegram mediante un bot.",
+			"telegramSectionTitle": "Integración con Telegram"
 		},
 		"projectVisibility": {
 			"pageTitle": "Visibilidad del Proyecto",
@@ -574,9 +618,9 @@
 			"off": "Desactivado",
 			"newColumnPlaceholder": "Nombre de la nueva columna...",
 			"add": "Añadir",
-			"toastIconUpdated": "Column icon updated",
-			"pickIconTitle": "Pick column icon",
-			"searchIconsPlaceholder": "Search icons..."
+			"toastIconUpdated": "Icono de la columna actualizado",
+			"pickIconTitle": "Elegir icono de la columna",
+			"searchIconsPlaceholder": "Buscar iconos..."
 		},
 		"githubIntegration": {
 			"validation": {
@@ -607,10 +651,10 @@
 			"connectedActive": "Repositorio conectado y activo",
 			"notConnectedHint": "Ningún repositorio conectado",
 			"badgeConnected": "Conectado",
-			"badgeNotConnected": "No connectado",
+			"badgeNotConnected": "No conectado",
 			"repository": "Repositorio",
 			"repositoryHint": "Repositorio de GitHub conectado",
-			"commentTaskLinkTitle": "Comenta Planner Solverkey link en issues nuevos",
+			"commentTaskLinkTitle": "Comentar el enlace de Planner Solverkey en los nuevos issues",
 			"commentTaskLinkHint": "Si está activado, Planner Solverkey añade un comentario en cada nuevo issue de GitHub vinculado con la tarea.",
 			"appStatusTitle": "Estado de la App de GitHub",
 			"appStatusHint": "Estado de instalación y permisos",
@@ -619,10 +663,10 @@
 			"statusNotInstalled": "No instalado",
 			"ownerLabel": "Propietario del repositorio",
 			"ownerHint": "Nombre de usuario u organización de GitHub",
-			"ownerPlaceholder": "e.g., octocat",
+			"ownerPlaceholder": "p. ej., octocat",
 			"repoNameLabel": "Nombre del repositorio",
 			"repoNameHint": "El nombre del repositorio",
-			"repoNamePlaceholder": "e.g., mi-proyecto",
+			"repoNamePlaceholder": "p. ej., mi-proyecto",
 			"actionsTitle": "Acciones",
 			"actionsHint": "Gestiona la conexión con tu repositorio",
 			"browse": "Buscar",
@@ -807,223 +851,356 @@
 				"issue_closed": "Issue cerrado"
 			},
 			"giteaHeading": "Gitea",
-			"giteaHint": "When a Gitea webhook event occurs, move the linked task to a column."
+			"giteaHint": "Cuando se produzca un evento de webhook de Gitea, mueve la tarea vinculada a una columna."
 		},
 		"externalLinks": {
 			"resources": "Recursos",
 			"issue": "Issue",
 			"branch": "Rama",
-			"merged": "Merged",
+			"merged": "Fusionada",
 			"draft": "Borrador",
 			"open": "Abierta"
 		},
 		"giteaIntegration": {
-			"actionsHint": "Verify access and connect",
-			"actionsTitle": "Actions",
-			"badgeConnected": "Connected",
-			"badgeNotConnected": "Not connected",
-			"baseUrlHint": "Root URL of your Gitea instance",
-			"baseUrlLabel": "Gitea URL",
-			"browse": "Browse",
-			"browseModalHint": "Repositories your token can access",
-			"browseModalTitle": "Your repositories",
-			"browseNeedsCredentials": "Enter Gitea URL and token to browse",
-			"commentTaskLinkHint": "When enabled, Planner Solverkey posts a comment on each new issue with a link to the task.",
-			"commentTaskLinkTitle": "Comment Planner Solverkey link on new issues",
-			"connect": "Connect",
-			"connectedActive": "Repository connected and active",
-			"connectionStatus": "Connection status",
-			"currentToken": "stored",
-			"disconnect": "Disconnect",
-			"importDisabledHint": "Verify the repository above to enable importing",
-			"importing": "Importing…",
-			"importIssues": "Import issues",
-			"importSectionHint": "Import open issues and pull requests from the repository",
-			"importSectionTitle": "Import Gitea issues",
-			"loadingRepos": "Loading repositories…",
-			"notConnectedHint": "No Gitea repository connected",
-			"ownerHint": "User or organization name",
-			"ownerLabel": "Owner",
-			"repoNameHint": "Repository name only (no owner)",
-			"repoNameLabel": "Repository name",
-			"repository": "Repository",
-			"repositoryHint": "Linked Gitea repository",
-			"retry": "Retry",
-			"searchRepos": "Search…",
+			"actionsHint": "Verifica el acceso y conecta",
+			"actionsTitle": "Acciones",
+			"badgeConnected": "Conectado",
+			"badgeNotConnected": "No conectado",
+			"baseUrlHint": "URL raíz de tu instancia de Gitea",
+			"baseUrlLabel": "URL de Gitea",
+			"browse": "Explorar",
+			"browseModalHint": "Repositorios a los que tiene acceso tu token",
+			"browseModalTitle": "Tus repositorios",
+			"browseNeedsCredentials": "Introduce la URL de Gitea y el token para explorar",
+			"commentTaskLinkHint": "Si está activado, Planner Solverkey publica un comentario en cada nuevo issue con un enlace a la tarea.",
+			"commentTaskLinkTitle": "Comentar el enlace de Planner Solverkey en los nuevos issues",
+			"connect": "Conectar",
+			"connectedActive": "Repositorio conectado y activo",
+			"connectionStatus": "Estado de la conexión",
+			"currentToken": "guardado",
+			"disconnect": "Desconectar",
+			"importDisabledHint": "Verifica el repositorio para activar la importación",
+			"importing": "Importando…",
+			"importIssues": "Importar issues",
+			"importSectionHint": "Importa los issues y pull requests abiertos del repositorio",
+			"importSectionTitle": "Importar issues de Gitea",
+			"loadingRepos": "Cargando repositorios…",
+			"notConnectedHint": "Ningún repositorio de Gitea conectado",
+			"ownerHint": "Nombre de usuario u organización",
+			"ownerLabel": "Propietario",
+			"repoNameHint": "Solo el nombre del repositorio (sin propietario)",
+			"repoNameLabel": "Nombre del repositorio",
+			"repository": "Repositorio",
+			"repositoryHint": "Repositorio de Gitea vinculado",
+			"retry": "Reintentar",
+			"searchRepos": "Buscar…",
 			"toast": {
-				"commentOnDisabled": "Task link comments on new issues are turned off",
-				"commentOnEnabled": "Planner Solverkey will comment with a task link on new issues",
-				"importError": "Failed to import issues",
-				"issuesImported": "Issues imported successfully",
-				"removed": "Gitea integration removed",
-				"removeError": "Failed to remove Gitea integration",
-				"repoNotFound": "Repository not found or not accessible",
-				"secretCopied": "Copied",
-				"settingsUpdateError": "Failed to update Gitea integration",
-				"tokenRequired": "Personal access token is required",
-				"tokenRequiredVerify": "Enter a token to verify",
-				"unableToCopySecret": "Unable to copy secret",
-				"updated": "Gitea integration saved",
-				"updateError": "Failed to save Gitea integration",
-				"verifyError": "Failed to verify Gitea access",
-				"verifyFirst": "Verify access failed — check URL, token, and repository",
-				"verifyOk": "Gitea token can access this repository",
-				"verifyWarning": "Check token permissions or repository access"
+				"commentOnDisabled": "Los comentarios con enlaces a tareas en nuevos issues están desactivados",
+				"commentOnEnabled": "Planner Solverkey añadirá un comentario con un enlace a la tarea en los nuevos issues",
+				"importError": "Error al importar issues",
+				"issuesImported": "Issues importados correctamente",
+				"removed": "Integración con Gitea eliminada",
+				"removeError": "Error al eliminar la integración con Gitea",
+				"repoNotFound": "Repositorio no encontrado o no accesible",
+				"secretCopied": "Copiado",
+				"settingsUpdateError": "Error al actualizar la integración con Gitea",
+				"tokenRequired": "El token de acceso personal es obligatorio",
+				"tokenRequiredVerify": "Introduce un token para verificar",
+				"unableToCopySecret": "No se ha podido copiar el secreto",
+				"updated": "Integración con Gitea guardada",
+				"updateError": "Error al guardar la integración con Gitea",
+				"verifyError": "Error al verificar el acceso a Gitea",
+				"verifyFirst": "La verificación del acceso ha fallado: revisa la URL, el token y el repositorio",
+				"verifyOk": "El token de Gitea tiene acceso a este repositorio",
+				"verifyWarning": "Revisa los permisos del token o el acceso al repositorio"
 			},
-			"tokenHint": "Token with repo and issues access",
-			"tokenLabel": "Personal access token",
-			"tokenPlaceholder": "Paste token",
-			"tokenPlaceholderUpdate": "Paste new token to rotate",
-			"update": "Update",
+			"tokenHint": "Token con acceso a repositorios e issues",
+			"tokenLabel": "Token de acceso personal",
+			"tokenPlaceholder": "Pega el token",
+			"tokenPlaceholderUpdate": "Pega un token nuevo para sustituirlo",
+			"update": "Actualizar",
 			"validation": {
-				"baseUrlInvalid": "Enter a valid URL (e.g. https://gitea.example.com)",
-				"baseUrlRequired": "Gitea base URL is required",
-				"nameInvalid": "Invalid repository name format",
-				"nameRequired": "Repository name is required",
-				"ownerInvalid": "Invalid repository owner format",
-				"ownerRequired": "Repository owner is required"
+				"baseUrlInvalid": "Introduce una URL válida (p. ej., https://gitea.example.com)",
+				"baseUrlRequired": "La URL base de Gitea es obligatoria",
+				"nameInvalid": "Formato de nombre del repositorio no válido",
+				"nameRequired": "El nombre del repositorio es obligatorio",
+				"ownerInvalid": "Formato de propietario del repositorio no válido",
+				"ownerRequired": "El propietario del repositorio es obligatorio"
 			},
-			"verify": "Verify",
-			"webhookCopy": "Copy",
-			"webhookHide": "Hide",
-			"webhookHint": "In your Gitea repository, add a webhook with this URL and secret. Enable push, pull request, issues, issue comments, and create (for labels).",
-			"webhookSecretLabel": "Secret (must match the webhook secret in Gitea)",
-			"webhookShow": "Show",
+			"verify": "Verificar",
+			"webhookCopy": "Copiar",
+			"webhookHide": "Ocultar",
+			"webhookHint": "En tu repositorio de Gitea, añade un webhook con esta URL y este secreto. Activa los eventos push, pull request, issues, comentarios de issues y create (para etiquetas).",
+			"webhookSecretLabel": "Secreto (debe coincidir con el secreto del webhook en Gitea)",
+			"webhookShow": "Mostrar",
 			"webhookTitle": "Webhook"
 		},
-		"notifications": "Notifications",
+		"notifications": "Notificaciones",
 		"notificationsPage": {
-			"accountEmailHint": "Email delivery always goes to the signed-in account email.",
-			"accountEmailLabel": "Account email",
-			"accountEmailNoAddress": "No account email available",
-			"allProjects": "All projects",
-			"allProjectsDescription": "Deliver notifications from every project in this workspace.",
-			"connectGotify": "Connect Gotify",
-			"connectNtfy": "Connect ntfy",
-			"connectWebhook": "Connect webhook",
-			"createRule": "Create rule",
-			"disconnect": "Disconnect",
-			"emailChannelHintDisabled": "Configure and enable email globally first.",
-			"emailChannelHintEnabled": "Send matching workspace notifications by email.",
-			"emailDescription": "Use your account email as the destination for notifications.",
-			"emailTitle": "Email",
-			"endpointUrl": "Endpoint URL",
-			"gotifyChannelHintDisabled": "Configure and enable Gotify globally first.",
-			"gotifyChannelHintEnabled": "Send matching workspace notifications to Gotify.",
-			"gotifyDescription": "Send account notifications to your Gotify server.",
+			"accountEmailHint": "Las notificaciones por correo se envían siempre al correo de la cuenta con la que has iniciado sesión.",
+			"accountEmailLabel": "Correo de la cuenta",
+			"accountEmailNoAddress": "No hay ningún correo de cuenta disponible",
+			"allProjects": "Todos los proyectos",
+			"allProjectsDescription": "Enviar notificaciones de todos los proyectos de este espacio de trabajo.",
+			"connectGotify": "Conectar Gotify",
+			"connectNtfy": "Conectar ntfy",
+			"connectWebhook": "Conectar webhook",
+			"createRule": "Crear regla",
+			"disconnect": "Desconectar",
+			"emailChannelHintDisabled": "Configura y activa primero el correo de forma global.",
+			"emailChannelHintEnabled": "Enviar por correo las notificaciones de este espacio de trabajo.",
+			"emailDescription": "Usa el correo de tu cuenta como destino de las notificaciones.",
+			"emailTitle": "Correo electrónico",
+			"endpointUrl": "URL del endpoint",
+			"gotifyChannelHintDisabled": "Configura y activa primero Gotify de forma global.",
+			"gotifyChannelHintEnabled": "Enviar a Gotify las notificaciones de este espacio de trabajo.",
+			"gotifyDescription": "Envía las notificaciones de tu cuenta a tu servidor Gotify.",
 			"gotifyServerPlaceholder": "https://gotify.example.com",
 			"gotifyTitle": "Gotify",
-			"gotifyTokenHintConfigured": "An app token is already configured ({{masked}}). Enter a new token to replace it.",
-			"gotifyTokenHintRequired": "Required. Use an application token from your Gotify server.",
-			"gotifyTokenLabel": "App token",
-			"gotifyTokenPlaceholder": "Gotify app token",
-			"noProjectsInWorkspace": "No projects available for this workspace yet.",
-			"ntfyChannelHintDisabled": "Configure and enable ntfy globally first.",
-			"ntfyChannelHintEnabled": "Send matching workspace notifications to ntfy.",
-			"ntfyDescription": "Publish account notifications to an ntfy topic.",
+			"gotifyTokenHintConfigured": "Ya hay un token de aplicación configurado ({{masked}}). Introduce uno nuevo para sustituirlo.",
+			"gotifyTokenHintRequired": "Obligatorio. Usa un token de aplicación de tu servidor Gotify.",
+			"gotifyTokenLabel": "Token de la aplicación",
+			"gotifyTokenPlaceholder": "Token de la aplicación de Gotify",
+			"noProjectsInWorkspace": "Todavía no hay proyectos en este espacio de trabajo.",
+			"ntfyChannelHintDisabled": "Configura y activa primero ntfy de forma global.",
+			"ntfyChannelHintEnabled": "Enviar a ntfy las notificaciones de este espacio de trabajo.",
+			"ntfyDescription": "Publica las notificaciones de tu cuenta en un tema de ntfy.",
 			"ntfyServerPlaceholder": "https://ntfy.example.com",
 			"ntfyTitle": "ntfy",
-			"ntfyTokenHintConfigured": "A token is already configured ({{masked}}). Enter a new token to replace it.",
-			"ntfyTokenHintOptional": "Optional. Provide a token if your ntfy server requires authentication.",
-			"ntfyTokenPlaceholder": "Optional bearer token",
-			"ntfyTopicPlaceholder": "team-alerts",
-			"pageTitle": "Notifications",
-			"projectScope": "Project scope",
-			"projectScopeDescription": "All projects are included by default. Narrow it down if this workspace should only send notifications from selected projects.",
-			"removeRule": "Remove rule",
-			"saveChanges": "Save changes",
-			"selectedProjects": "Selected projects",
-			"selectedProjectsDescription": "Only deliver notifications from chosen projects.",
-			"serverUrl": "Server URL",
-			"signingSecret": "Signing secret",
-			"statusConnected": "Connected",
-			"statusPaused": "Paused",
-			"subtitle": "Choose how Planner Solverkey delivers your account notifications and which channels to use.",
-			"title": "Notifications",
-			"toastEmailSaved": "Email notification settings saved",
-			"toastEmailSaveFailed": "Failed to save email settings",
-			"toastGotifyDisconnected": "Gotify disconnected",
-			"toastGotifyDisconnectFailed": "Failed to disconnect Gotify",
-			"toastGotifySaved": "Gotify settings saved",
-			"toastGotifySaveFailed": "Failed to save Gotify settings",
-			"toastNtfyDisconnected": "ntfy disconnected",
-			"toastNtfyDisconnectFailed": "Failed to disconnect ntfy",
-			"toastNtfySaved": "ntfy settings saved",
-			"toastNtfySaveFailed": "Failed to save ntfy settings",
-			"toastPreferencesSaved": "Notification preferences saved",
-			"toastPreferencesSaveFailed": "Failed to save notification preferences",
-			"toastRuleRemoved": "Removed notification rule for {{workspaceName}}",
-			"toastRuleRemovedGeneric": "Workspace notification rule removed",
-			"toastRuleRemoveFailed": "Failed to remove workspace notification rule",
-			"toastRuleSaved": "Saved notification rule for {{workspaceName}}",
-			"toastRuleSavedGeneric": "Workspace notification rule saved",
-			"toastRuleSaveFailed": "Failed to save workspace notification rule",
-			"toastWebhookDisconnected": "Webhook disconnected",
-			"toastWebhookDisconnectFailed": "Failed to disconnect webhook",
-			"toastWebhookSaved": "Webhook settings saved",
-			"toastWebhookSaveFailed": "Failed to save webhook settings",
+			"ntfyTokenHintConfigured": "Ya hay un token configurado ({{masked}}). Introduce uno nuevo para sustituirlo.",
+			"ntfyTokenHintOptional": "Opcional. Indica un token si tu servidor ntfy requiere autenticación.",
+			"ntfyTokenPlaceholder": "Token bearer opcional",
+			"ntfyTopicPlaceholder": "alertas-equipo",
+			"pageTitle": "Notificaciones",
+			"projectScope": "Ámbito de proyectos",
+			"projectScopeDescription": "Todos los proyectos se incluyen por defecto. Limítalo si este espacio de trabajo solo debe enviar notificaciones de los proyectos seleccionados.",
+			"removeRule": "Eliminar regla",
+			"saveChanges": "Guardar cambios",
+			"selectedProjects": "Proyectos seleccionados",
+			"selectedProjectsDescription": "Enviar solo notificaciones de los proyectos elegidos.",
+			"serverUrl": "URL del servidor",
+			"signingSecret": "Secreto de firma",
+			"statusConnected": "Conectado",
+			"statusPaused": "En pausa",
+			"subtitle": "Elige cómo entrega Planner Solverkey las notificaciones de tu cuenta y qué canales utilizar.",
+			"title": "Notificaciones",
+			"toastEmailSaved": "Ajustes de notificaciones por correo guardados",
+			"toastEmailSaveFailed": "Error al guardar los ajustes de correo",
+			"toastGotifyDisconnected": "Gotify desconectado",
+			"toastGotifyDisconnectFailed": "Error al desconectar Gotify",
+			"toastGotifySaved": "Ajustes de Gotify guardados",
+			"toastGotifySaveFailed": "Error al guardar los ajustes de Gotify",
+			"toastNtfyDisconnected": "ntfy desconectado",
+			"toastNtfyDisconnectFailed": "Error al desconectar ntfy",
+			"toastNtfySaved": "Ajustes de ntfy guardados",
+			"toastNtfySaveFailed": "Error al guardar los ajustes de ntfy",
+			"toastPreferencesSaved": "Preferencias de notificación guardadas",
+			"toastPreferencesSaveFailed": "Error al guardar las preferencias de notificación",
+			"toastRuleRemoved": "Regla de notificación eliminada para {{workspaceName}}",
+			"toastRuleRemovedGeneric": "Regla de notificación del espacio de trabajo eliminada",
+			"toastRuleRemoveFailed": "Error al eliminar la regla de notificación del espacio de trabajo",
+			"toastRuleSaved": "Regla de notificación guardada para {{workspaceName}}",
+			"toastRuleSavedGeneric": "Regla de notificación del espacio de trabajo guardada",
+			"toastRuleSaveFailed": "Error al guardar la regla de notificación del espacio de trabajo",
+			"toastWebhookDisconnected": "Webhook desconectado",
+			"toastWebhookDisconnectFailed": "Error al desconectar el webhook",
+			"toastWebhookSaved": "Ajustes del webhook guardados",
+			"toastWebhookSaveFailed": "Error al guardar los ajustes del webhook",
 			"token": "Token",
-			"topic": "Topic",
-			"webhookChannelHintDisabled": "Configure and enable the webhook globally first.",
-			"webhookChannelHintEnabled": "Send matching workspace notifications to your webhook.",
-			"webhookDescription": "Send account notifications to your own endpoint as JSON.",
-			"webhookSecretHintConfigured": "A signing secret is already configured ({{masked}}). Enter a new one to replace it.",
-			"webhookSecretHintOptional": "Optional. Planner Solverkey signs the request body when a secret is set.",
-			"webhookSecretPlaceholder": "Optional shared secret",
-			"webhookTitle": "Custom webhook",
+			"topic": "Tema",
+			"webhookChannelHintDisabled": "Configura y activa primero el webhook de forma global.",
+			"webhookChannelHintEnabled": "Enviar a tu webhook las notificaciones de este espacio de trabajo.",
+			"webhookDescription": "Envía las notificaciones de tu cuenta a tu propio endpoint en formato JSON.",
+			"webhookSecretHintConfigured": "Ya hay un secreto de firma configurado ({{masked}}). Introduce uno nuevo para sustituirlo.",
+			"webhookSecretHintOptional": "Opcional. Planner Solverkey firma el cuerpo de la petición cuando se define un secreto.",
+			"webhookSecretPlaceholder": "Secreto compartido opcional",
+			"webhookTitle": "Webhook personalizado",
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
-			"workspaceCardHint": "Choose which channels this workspace can use for account notifications.",
-			"workspaceCardLabelEmail": "Email",
+			"workspaceCardHint": "Elige qué canales puede usar este espacio de trabajo para las notificaciones de la cuenta.",
+			"workspaceCardLabelEmail": "Correo electrónico",
 			"workspaceCardLabelGotify": "Gotify",
 			"workspaceCardLabelNtfy": "ntfy",
-			"workspaceCardLabelWebhook": "Custom webhook",
-			"workspaceRulesDescription": "Reuse your global channels, then decide which workspaces and projects are allowed to send account notifications.",
-			"workspaceRulesTitle": "Workspace delivery rules"
+			"workspaceCardLabelWebhook": "Webhook personalizado",
+			"workspaceRulesDescription": "Reutiliza tus canales globales y decide qué espacios de trabajo y proyectos pueden enviar notificaciones de la cuenta.",
+			"workspaceRulesTitle": "Reglas de entrega por espacio de trabajo"
 		},
 		"telegramIntegration": {
-			"botTokenHint": "Create a bot with BotFather and paste its token here.",
-			"botTokenHintConfigured": "A bot token is already configured ({{token}}). Enter a new one to replace it.",
-			"botTokenLabel": "Bot token",
+			"botTokenHint": "Crea un bot con BotFather y pega aquí su token.",
+			"botTokenHintConfigured": "Ya hay un token de bot configurado ({{token}}). Introduce uno nuevo para sustituirlo.",
+			"botTokenLabel": "Token del bot",
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
-			"chatIdHint": "Enter the Telegram chat ID or channel username where updates should be posted.",
-			"chatIdLabel": "Chat ID",
-			"chatIdPlaceholder": "-1001234567890 or @team_updates",
-			"chatLabelHint": "Optional label for your reference inside Planner Solverkey.",
-			"chatLabelLabel": "Chat label",
-			"chatLabelPlaceholder": "Engineering Updates",
-			"connect": "Connect Telegram",
-			"connected": "Connected",
-			"connectionHint": "Use a Telegram bot token and chat ID to send project task updates into a chat or topic.",
-			"connectionTitle": "Telegram bot connection",
-			"disconnect": "Disconnect",
+			"chatIdHint": "Introduce el ID del chat de Telegram o el nombre de usuario del canal donde se publicarán las actualizaciones.",
+			"chatIdLabel": "ID del chat",
+			"chatIdPlaceholder": "-1001234567890 o @team_updates",
+			"chatLabelHint": "Etiqueta opcional para tu referencia dentro de Planner Solverkey.",
+			"chatLabelLabel": "Etiqueta del chat",
+			"chatLabelPlaceholder": "Novedades de Ingeniería",
+			"connect": "Conectar Telegram",
+			"connected": "Conectado",
+			"connectionHint": "Usa un token de bot de Telegram y un ID de chat para enviar actualizaciones de las tareas del proyecto a un chat o tema.",
+			"connectionTitle": "Conexión con el bot de Telegram",
+			"disconnect": "Desconectar",
 			"events": {
-				"taskCommentCreated": "New comments",
-				"taskCreated": "New tasks",
-				"taskDescriptionChanged": "Description changes",
-				"taskPriorityChanged": "Priority changes",
-				"taskStatusChanged": "Status changes",
-				"taskTitleChanged": "Title changes"
+				"taskCommentCreated": "Nuevos comentarios",
+				"taskCreated": "Nuevas tareas",
+				"taskDescriptionChanged": "Cambios en la descripción",
+				"taskPriorityChanged": "Cambios de prioridad",
+				"taskStatusChanged": "Cambios en el estado",
+				"taskTitleChanged": "Cambios en el título"
 			},
-			"eventsHint": "Choose which project changes should post to Telegram.",
-			"eventsTitle": "Event notifications",
-			"paused": "Paused",
-			"saveChanges": "Save changes",
-			"threadIdHint": "Optional. Use this for forum topics inside Telegram groups.",
-			"threadIdLabel": "Topic thread ID",
-			"threadIdPlaceholder": "Optional topic ID",
+			"eventsHint": "Elige qué cambios en el proyecto deben publicarse en Telegram.",
+			"eventsTitle": "Notificaciones de eventos",
+			"paused": "Pausado",
+			"saveChanges": "Guardar cambios",
+			"threadIdHint": "Opcional. Úsalo para temas de foro dentro de grupos de Telegram.",
+			"threadIdLabel": "ID del hilo del tema",
+			"threadIdPlaceholder": "ID del tema (opcional)",
 			"toast": {
-				"disabled": "Telegram notifications paused",
-				"enabled": "Telegram notifications enabled",
-				"removed": "Telegram integration removed successfully",
-				"removeError": "Failed to remove Telegram integration",
-				"saved": "Telegram integration saved successfully",
-				"saveError": "Failed to save Telegram integration",
-				"updateError": "Failed to update Telegram integration"
+				"disabled": "Notificaciones de Telegram pausadas",
+				"enabled": "Notificaciones de Telegram activadas",
+				"removed": "Integración con Telegram eliminada correctamente",
+				"removeError": "Error al eliminar la integración con Telegram",
+				"saved": "Integración con Telegram guardada correctamente",
+				"saveError": "Error al guardar la integración con Telegram",
+				"updateError": "Error al actualizar la integración con Telegram"
 			},
 			"validation": {
-				"botTokenInvalid": "Enter a valid Telegram bot token",
-				"chatIdRequired": "Chat ID is required",
-				"threadIdInvalid": "Enter a valid Telegram topic thread ID"
+				"botTokenInvalid": "Introduce un token de bot de Telegram válido",
+				"chatIdRequired": "El ID del chat es obligatorio",
+				"threadIdInvalid": "Introduce un ID de hilo de tema de Telegram válido"
+			}
+		},
+		"workspaceRoles": {
+			"title": "Roles",
+			"noPermission": "Necesitas permisos de administrador o propietario para gestionar los roles del espacio de trabajo.",
+			"subtitle": "Define qué acciones pueden realizar los miembros en {{workspace}}.",
+			"thisWorkspace": "este espacio de trabajo",
+			"sectionTitle": "Roles del espacio de trabajo",
+			"sectionHint": "Edita los roles predeterminados o añade uno a medida. Los miembros conservan el nombre del rol asignado aunque lo edites.",
+			"newRole": "Nuevo rol",
+			"loading": "Cargando…",
+			"loadError": "Error al cargar los roles.",
+			"emptyTitle": "Todavía no hay roles",
+			"emptyDescription": "Los roles predeterminados aparecerán aquí cuando se creen para este espacio de trabajo.",
+			"defaultBadge": "Predeterminado",
+			"permissionCount_one": "{{count}} permiso",
+			"permissionCount_other": "{{count}} permisos",
+			"nameLabel": "Nombre",
+			"nameHint": "En minúsculas. No se puede cambiar más adelante.",
+			"namePlaceholder": "p. ej., revisor",
+			"discard": "Descartar",
+			"createRole": "Crear rol",
+			"defaultRoleHint": "Rol predeterminado: el nombre está reservado y no se puede eliminar.",
+			"deleteRole": "Eliminar rol",
+			"unsavedChanges": "Tienes cambios sin guardar",
+			"allSaved": "Todos los cambios guardados",
+			"saveChanges": "Guardar cambios",
+			"deleteDialogTitle": "Eliminar rol",
+			"deleteDialogDescription": "Se eliminará permanentemente el rol \"{{name}}\". Los miembros con este rol perderán sus permisos.",
+			"delete": "Eliminar",
+			"toast": {
+				"nameRequired": "El nombre es obligatorio",
+				"nameExists": "Ya existe un rol con ese nombre",
+				"selectPermission": "Selecciona al menos un permiso",
+				"created": "Rol creado",
+				"createError": "Error al crear el rol",
+				"updated": "Rol actualizado",
+				"updateError": "Error al actualizar el rol",
+				"deleted": "Rol eliminado",
+				"deleteError": "Error al eliminar el rol"
+			},
+			"resources": {
+				"project": "Proyectos",
+				"task": "Tareas",
+				"label": "Etiquetas",
+				"workspace": "Espacio de trabajo"
+			},
+			"defaultRoleDescriptions": {
+				"viewer": "Acceso de solo lectura a proyectos, tareas y espacio de trabajo.",
+				"member": "Puede crear y actualizar proyectos y tareas.",
+				"admin": "Gestión completa de proyectos y tareas, además de los ajustes del espacio de trabajo."
+			},
+			"permissions": {
+				"project": {
+					"create": {
+						"label": "Crear proyectos",
+						"description": "Crear nuevos proyectos en este espacio de trabajo."
+					},
+					"read": {
+						"label": "Ver proyectos",
+						"description": "Ver los proyectos y sus detalles."
+					},
+					"update": {
+						"label": "Editar proyectos",
+						"description": "Actualizar el nombre, el icono, la descripción y los ajustes del proyecto."
+					},
+					"delete": {
+						"label": "Eliminar proyectos",
+						"description": "Eliminar permanentemente proyectos de este espacio de trabajo."
+					},
+					"share": {
+						"label": "Compartir proyectos",
+						"description": "Hacer públicos los proyectos mediante enlaces para compartir."
+					}
+				},
+				"task": {
+					"create": {
+						"label": "Crear tareas",
+						"description": "Crear nuevas tareas en cualquier proyecto."
+					},
+					"read": {
+						"label": "Ver tareas",
+						"description": "Ver las tareas de todos los proyectos."
+					},
+					"update": {
+						"label": "Editar tareas",
+						"description": "Editar el contenido, el estado, la prioridad, la fecha de vencimiento y las etiquetas de las tareas."
+					},
+					"delete": {
+						"label": "Eliminar tareas",
+						"description": "Eliminar tareas permanentemente."
+					},
+					"assign": {
+						"label": "Asignar tareas",
+						"description": "Asignar tareas a otros miembros del espacio de trabajo."
+					}
+				},
+				"label": {
+					"create": {
+						"label": "Crear etiquetas",
+						"description": "Añadir nuevas etiquetas a las tareas de este espacio de trabajo."
+					},
+					"read": {
+						"label": "Ver etiquetas",
+						"description": "Ver las etiquetas asignadas a las tareas."
+					},
+					"update": {
+						"label": "Editar etiquetas",
+						"description": "Renombrar, cambiar el color y reasignar etiquetas."
+					},
+					"delete": {
+						"label": "Eliminar etiquetas",
+						"description": "Eliminar permanentemente etiquetas de este espacio de trabajo."
+					}
+				},
+				"workspace": {
+					"read": {
+						"label": "Acceder al espacio de trabajo",
+						"description": "Leer los datos y los miembros del espacio de trabajo."
+					},
+					"update": {
+						"label": "Editar espacio de trabajo",
+						"description": "Editar el nombre y la descripción del espacio de trabajo."
+					},
+					"delete": {
+						"label": "Eliminar espacio de trabajo",
+						"description": "Eliminar permanentemente este espacio de trabajo."
+					},
+					"manage_settings": {
+						"label": "Gestionar ajustes",
+						"description": "Configurar integraciones, reglas de notificación y preferencias del espacio de trabajo."
+					}
+				}
 			}
 		}
 	},
@@ -1068,7 +1245,7 @@
 			"deleteConfirmDescription": "Esto eliminará permanentemente el proyecto y todos sus datos. Esta acción no se puede deshacer.",
 			"deletedToast": "Proyecto eliminado",
 			"deleteProject": "Eliminar proyecto",
-			"projectSettings": "Project settings"
+			"projectSettings": "Ajustes del proyecto"
 		},
 		"search": {
 			"inputPlaceholder": "Busca tareas, proyectos, comentarios...",
@@ -1115,7 +1292,7 @@
 			"searchPlaceholder": "Buscar atajos...",
 			"footer": "Pulsa <kbd>Escape</kbd> para cerrar",
 			"categories": {
-				"general": "General",
+				"general": "Generales",
 				"create": "Crear",
 				"views": "Vistas",
 				"navigation": "Navegación",
@@ -1138,10 +1315,13 @@
 				"openTask": "Abrir tarea seleccionada",
 				"quickSelectNumber": "Seleccionar opción por número"
 			}
+		},
+		"mobileProjectNav": {
+			"view": "Vista"
 		}
 	},
 	"notifications": {
-		"title": "Notificationes",
+		"title": "Notificaciones",
 		"newCount_one": "{{count}} nueva",
 		"newCount_other": "{{count}} nuevas",
 		"emptyTitle": "Ninguna notificación todavía",
@@ -1170,13 +1350,13 @@
 				"content": "Se te ha asignado la tarea: {{taskTitle}}"
 			},
 			"time_entry_created": {
-				"title": "Monitoreo de tiempo activado",
-				"contentWithTask": "El monitoreo de la tarea se ha activado para: {{taskTitle}}",
-				"contentWithoutTask": "Se ha activado el monitoreo de una tarea"
+				"title": "Registro de tiempo iniciado",
+				"contentWithTask": "Se ha iniciado el registro de tiempo de: {{taskTitle}}",
+				"contentWithoutTask": "Se ha iniciado el registro de tiempo de una tarea"
 			},
 			"task_mention": {
-				"content": "{{mentionerName}} mentioned you in: {{taskTitle}}",
-				"title": "{{mentionerName}} mentioned you"
+				"content": "{{mentionerName}} te ha mencionado en: {{taskTitle}}",
+				"title": "{{mentionerName}} te ha mencionado"
 			},
 			"task_title_changed": {
 				"title": "Título de tarea cambiado",
@@ -1196,8 +1376,8 @@
 		"assignedToSelf": "se ha asignado la tarea a sí mismo",
 		"unassigned": "desasignado la tarea",
 		"assignedTo": "asignada la tarea a {{name}}",
-		"changedStatus": "cambio en el estado de {{from}} a {{to}}",
-		"changedPriority": "cambio en la prioridad de {{from}} a {{to}}",
+		"changedStatus": "ha cambiado el estado de {{from}} a {{to}}",
+		"changedPriority": "ha cambiado la prioridad de {{from}} a {{to}}",
 		"clearedDueDate": "eliminada la fecha de vencimiento",
 		"setDueDate": "ha configurado la fecha de vencimiento a {{date}}",
 		"changedDueDate": "ha cambiado la fecha de vencimiento de {{from}} a {{to}}",
@@ -1233,8 +1413,8 @@
 				"slashGroupInsert": "Insertar",
 				"slashParagraph": "Texto",
 				"slashHeading": "Cabecera",
-				"slashBulletList": "Lista con bullets",
-				"slashTaskList": "Lista de To-dos",
+				"slashBulletList": "Lista con viñetas",
+				"slashTaskList": "Lista de tareas",
 				"slashOrderedList": "Lista numerada",
 				"slashQuote": "Cita",
 				"slashCodeBlock": "Bloque de código",
@@ -1242,15 +1422,15 @@
 				"slashFile": "Fichero",
 				"searchParagraph": "párrafo de texto normal",
 				"searchHeading": "cabecera h2",
-				"searchBulletList": "lista de bullets sin orden",
-				"searchTaskList": "lista de todos",
+				"searchBulletList": "lista viñetas bullets sin orden",
+				"searchTaskList": "lista de tareas pendientes checklist casillas todo",
 				"searchOrderedList": "lista numerada",
 				"searchQuote": "cita",
 				"searchCodeBlock": "fragmento de código",
 				"searchTable": "tabla",
 				"searchFile": "fichero adjunto imagen foto",
 				"embedErrorInvalidUrl": "Introduce una URL válida",
-				"embedErrorYoutubeOnly": "Sólo los links de YouTube pueden ser incrustados.",
+				"embedErrorYoutubeOnly": "Solo se pueden incrustar enlaces de YouTube.",
 				"embedVideo": "Incrustar vídeo",
 				"keepAsLink": "Mantener como enlace",
 				"hintTab": "Tab",
@@ -1259,7 +1439,7 @@
 				"asLink": "Como enlace",
 				"embed": "Incrustar",
 				"noCommands": "Sin comandos",
-				"ariaCommentContent": "Comentar contenido",
+				"ariaCommentContent": "Contenido del comentario",
 				"ariaCommentEditor": "Editor de comentarios",
 				"ariaCopyCode": "Copiar código",
 				"ariaCopied": "Copiado",
@@ -1279,13 +1459,22 @@
 					"java": "Java",
 					"javascript": "JavaScript",
 					"markdown": "Markdown",
-					"plaintext": "Plaintext",
+					"plaintext": "Texto plano",
 					"python": "Python",
 					"rust": "Rust",
 					"sql": "SQL",
 					"swift": "Swift",
 					"typescript": "TypeScript",
 					"yaml": "YAML"
+				},
+				"table": {
+					"addColumnBefore": "Insertar columna a la izquierda",
+					"addColumnAfter": "Insertar columna a la derecha",
+					"deleteColumn": "Eliminar columna",
+					"addRowBefore": "Insertar fila encima",
+					"addRowAfter": "Insertar fila debajo",
+					"deleteRow": "Eliminar fila",
+					"deleteTable": "Eliminar tabla"
 				}
 			}
 		},
@@ -1295,7 +1484,7 @@
 	"tasks": {
 		"status": {
 			"label": "Estado",
-			"to-do": "To Do",
+			"to-do": "Pendiente",
 			"in-progress": "En progreso",
 			"in-review": "En revisión",
 			"done": "Hecho",
@@ -1313,7 +1502,10 @@
 		"boardSearchPlaceholder": "Buscar tickets...",
 		"view": {
 			"board": "Tablero",
-			"list": "Lista"
+			"list": "Lista",
+			"backlog": "Backlog",
+			"tasks": "Tareas",
+			"gantt": "Gantt"
 		},
 		"common": {
 			"selectTask": "Seleccionar tarea",
@@ -1326,7 +1518,7 @@
 			"activity": "Actividad",
 			"noActivity": "No hay actividad",
 			"openInFullPage": "Abrir en página completa",
-			"titlePlaceholder": "Click para añadir título",
+			"titlePlaceholder": "Haz clic para añadir un título",
 			"addDescription": "Añadir una descripción...",
 			"editor": {
 				"ariaLabel": "Editor de descripción de tareas",
@@ -1359,9 +1551,9 @@
 					"commands": {
 						"paragraph": "Texto",
 						"heading-2": "Cabecera",
-						"bullet-list": "Lista de bullets",
-						"task-list": "Lista de To-dos",
-						"ordered-list": "List numerada",
+						"bullet-list": "Lista con viñetas",
+						"task-list": "Lista de tareas",
+						"ordered-list": "Lista numerada",
 						"blockquote": "Cita",
 						"code-block": "Bloque de código",
 						"table": "Tabla",
@@ -1392,7 +1584,7 @@
 					"ocaml": "OCaml",
 					"php": "PHP",
 					"perl": "Perl",
-					"plaintext": "Plaintext",
+					"plaintext": "Texto plano",
 					"python": "Python",
 					"r": "R",
 					"reasonml": "ReasonML",
@@ -1420,6 +1612,15 @@
 						"onlyYoutube": "Sólo los enlaces de YouTube pueden ser incrustados."
 					},
 					"onlyYoutubeInline": "Sólo los enlaces de YouTube pueden ser incrustados. Añádelo como enlace."
+				},
+				"table": {
+					"addColumnBefore": "Insertar columna a la izquierda",
+					"addColumnAfter": "Insertar columna a la derecha",
+					"deleteColumn": "Eliminar columna",
+					"addRowBefore": "Insertar fila encima",
+					"addRowAfter": "Insertar fila debajo",
+					"deleteRow": "Eliminar fila",
+					"deleteTable": "Eliminar tabla"
 				}
 			}
 		},
@@ -1441,11 +1642,11 @@
 			"types": {
 				"blocks": "bloquea",
 				"related": "relacionada con",
-				"blocked_by": "blocked by"
+				"blocked_by": "bloqueada por"
 			}
 		},
 		"subtasks": {
-			"title": "Sub-tareas",
+			"title": "Subtareas",
 			"inputPlaceholder": "Título de la subtarea...",
 			"addAction": "Añadir",
 			"empty": "No hay subtareas aún",
@@ -1454,7 +1655,8 @@
 			"deleteError": "Error al eliminar tarea",
 			"deleteDialogTitle": "¿Eliminar tarea?",
 			"deleteDialogDescription": "Esto eliminará permanentemente la tarea y sus datos. Esta acción no puede deshacerse.",
-			"deleteAction": "Eliminar tarea"
+			"deleteAction": "Eliminar tarea",
+			"completeAria": "Marcar subtarea como completada"
 		},
 		"properties": {
 			"title": "Propiedades",
@@ -1478,7 +1680,7 @@
 			},
 			"dueDate": {
 				"updateSuccess": "La fecha de vencimiento de la tarea se ha actualizado correctamente",
-				"updateError": "Error al actualizar la fehca de vencimiento de la tarea",
+				"updateError": "Error al actualizar la fecha de vencimiento de la tarea",
 				"clear": "Eliminar fecha"
 			},
 			"startDate": {
@@ -1512,10 +1714,10 @@
 		"backlog": {
 			"pageTitle": "Backlog de {{name}}",
 			"noTasksToMove": "No hay tareas planeadas para mover",
-			"moveAllConfirm": "Mover las {{count}} tareas planeadas a To Do?",
-			"moveAllSuccess": "{{count}} tareas movidas correctamente a To Do",
+			"moveAllConfirm": "¿Mover las {{count}} tareas planeadas a Pendiente?",
+			"moveAllSuccess": "{{count}} tareas movidas correctamente a Pendiente",
 			"plan": "Planear",
-			"moveAllTooltip": "Mover todas las planeadas a To Do",
+			"moveAllTooltip": "Mover todas las planeadas a Pendiente",
 			"moveAll": "Mover todas",
 			"addTask": "Añadir tarea",
 			"filter": "Filtrar",
@@ -1610,7 +1812,7 @@
 			"open": "Abierta",
 			"label": "Pull Request",
 			"count_one": "{{count}} PR",
-			"count_other": "{{count}} PRs"
+			"count_other": "{{count}} PR"
 		},
 		"assignee": {
 			"label": "Asignado",
@@ -1741,6 +1943,14 @@
 				"startTooltip": "Empezar a imputar tiempo en la siguiente tarea pendiente: {{title}}",
 				"noPendingTask": "No hay tareas pendientes para imputar",
 				"startedOnTask": "Imputando tiempo en «{{title}}»"
+			},
+			"summary": {
+				"title": "Horas del proyecto",
+				"loading": "Cargando horas…",
+				"empty": "Aún no hay horas registradas",
+				"byUser": "Por persona",
+				"byTask": "Por tarea",
+				"taskTotal": "Horas registradas en esta tarea"
 			}
 		},
 		"myTasks": {
@@ -1759,7 +1969,7 @@
 			},
 			"empty": {
 				"title": "No tienes tareas asignadas",
-				"description": "Cuando te asignen tareas en este workspace aparecerán aquí, agrupadas por proyecto."
+				"description": "Cuando te asignen tareas en este espacio de trabajo aparecerán aquí, agrupadas por proyecto."
 			},
 			"untitledProject": "Proyecto sin título",
 			"tooltip": {
@@ -1777,15 +1987,21 @@
 			}
 		},
 		"move": {
-			"action": "Move task",
-			"error": "Failed to move task",
-			"projectLabel": "Destination project",
-			"projectPlaceholder": "Select a project",
-			"statusHintAdjust": "Choose the status to use in the destination project.",
-			"statusHintKeep": "This project's workflow already supports the current status.",
-			"statusLabel": "Destination status",
-			"success": "Task moved successfully",
-			"title": "Move task"
+			"action": "Mover tarea",
+			"error": "Error al mover la tarea",
+			"projectLabel": "Proyecto de destino",
+			"projectPlaceholder": "Selecciona un proyecto",
+			"statusHintAdjust": "Elige el estado que se usará en el proyecto de destino.",
+			"statusHintKeep": "El flujo de trabajo de este proyecto ya admite el estado actual.",
+			"statusLabel": "Estado de destino",
+			"success": "Tarea movida correctamente",
+			"title": "Mover tarea"
+		},
+		"archiveModal": {
+			"title": "Archivar tareas",
+			"description_one": "¿Seguro que quieres archivar {{count}} tarea completada? Se moverá del tablero activo a tu archivo.",
+			"description_other": "¿Seguro que quieres archivar las {{count}} tareas completadas? Se moverán del tablero activo a tu archivo.",
+			"confirm": "Confirmar"
 		}
 	},
 	"invitations": {
@@ -1825,7 +2041,7 @@
 				"inProgress": "En progreso"
 			},
 			"noDueDate": "Sin fecha de vencimiento",
-			"emptyDescriptionReadOnly": "There are no projects in this workspace yet. Ask an admin to create one."
+			"emptyDescriptionReadOnly": "Todavía no hay proyectos en este espacio de trabajo. Pide a un administrador que cree uno."
 		},
 		"search": {
 			"pageTitle": "Buscar",
@@ -1864,17 +2080,18 @@
 	"team": {
 		"roles": {
 			"owner": "Propietario",
-			"admin": "Admin",
+			"admin": "Administrador",
 			"member": "Miembro",
-			"viewer": "Viewer"
+			"viewer": "Lector"
 		},
 		"members": {
 			"pageTitle": "Miembros",
-			"inviteMember": "Invitar miembro"
+			"inviteMember": "Invitar miembro",
+			"you": "Tú"
 		},
 		"inviteModal": {
 			"title": "Invitar miembro al equipo",
-			"emailLabel": "Email",
+			"emailLabel": "Correo electrónico",
 			"emailPlaceholder": "compi@company.com",
 			"sendInvitation": "Enviar invitación",
 			"success": "Invitación enviada correctamente",
@@ -1902,8 +2119,12 @@
 			"removeError": "Error al eliminar miembro del equipo",
 			"cancelInviteSuccess": "Invitación cancelada correctamente",
 			"cancelInviteError": "Error al cancelar invitación",
-			"roleUpdateError": "Failed to update role",
-			"roleUpdateSuccess": "Role updated"
+			"roleUpdateError": "Error al actualizar el rol",
+			"roleUpdateSuccess": "Rol actualizado"
+		},
+		"invitations": {
+			"pendingBadge": "pendiente",
+			"expires": "Caduca el {{date}}"
 		}
 	},
 	"publicProject": {
@@ -1940,7 +2161,7 @@
 			"share": "Compartir"
 		},
 		"branding": {
-			"poweredBy": "Powered by"
+			"poweredBy": "Con la tecnología de"
 		}
 	}
 }

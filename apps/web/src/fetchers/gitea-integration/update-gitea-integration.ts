@@ -21,12 +21,12 @@ async function updateGiteaIntegration(
       .clone()
       .json()
       .catch(async () => ({
-        message: (await response.text()) || "Request failed",
+        message: (await response.text()) || "La petición ha fallado",
       }));
     throw new Error(
       typeof error === "object" && error && "message" in error
         ? String(error.message)
-        : "Request failed",
+        : "La petición ha fallado",
     );
   }
 

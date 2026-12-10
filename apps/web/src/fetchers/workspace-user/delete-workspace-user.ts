@@ -15,7 +15,9 @@ async function deleteWorkspaceUser({
   });
 
   if (error) {
-    throw new Error(error.message || "Failed to remove workspace member");
+    throw new Error(
+      error.message || "Error al eliminar al miembro del espacio de trabajo",
+    );
   }
 
   return data;

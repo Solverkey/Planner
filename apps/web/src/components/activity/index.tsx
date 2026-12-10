@@ -392,7 +392,8 @@ function renderActivityContent({
     }
   }
 
-  if (activity.type === "created") {
+  // "create" is the legacy type used by task imports.
+  if (activity.type === "created" || activity.type === "create") {
     if (eventData) {
       return (
         <span className="text-sm text-muted-foreground">

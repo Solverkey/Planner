@@ -20,11 +20,11 @@ async function verifyGiteaAccess(
   if (!response.ok) {
     const error = await response
       .json()
-      .catch(() => ({ message: "Request failed" }));
+      .catch(() => ({ message: "La petición ha fallado" }));
     throw new Error(
       typeof error === "object" && error && "message" in error
         ? String((error as { message: string }).message)
-        : "Request failed",
+        : "La petición ha fallado",
     );
   }
 

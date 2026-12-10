@@ -16,7 +16,10 @@ function useGetWorkspaceInvites({ workspaceId }: GetWorkspaceInvitesRequest) {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to get workspace invites");
+        throw new Error(
+          error.message ||
+            "Error al obtener las invitaciones del espacio de trabajo",
+        );
       }
 
       return data;

@@ -18,7 +18,10 @@ export const useGetActiveWorkspaceUser = () => {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to get active workspace user");
+        throw new Error(
+          error.message ||
+            "Error al obtener el miembro activo del espacio de trabajo",
+        );
       }
 
       return data.members.find((member) => member.userId === user?.id) ?? null;

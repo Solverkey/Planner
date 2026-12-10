@@ -39,14 +39,14 @@ async function fileToSquareDataUrl(file: File): Promise<string> {
   const dataUrl = await new Promise<string>((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => resolve(reader.result as string);
-    reader.onerror = () => reject(new Error("Failed to read image"));
+    reader.onerror = () => reject(new Error("Error al leer la imagen"));
     reader.readAsDataURL(file);
   });
 
   const image = await new Promise<HTMLImageElement>((resolve, reject) => {
     const el = new Image();
     el.onload = () => resolve(el);
-    el.onerror = () => reject(new Error("Failed to decode image"));
+    el.onerror = () => reject(new Error("Error al procesar la imagen"));
     el.src = dataUrl;
   });
 
@@ -57,7 +57,7 @@ async function fileToSquareDataUrl(file: File): Promise<string> {
   canvas.height = dimension;
   const ctx = canvas.getContext("2d");
   if (!ctx) {
-    throw new Error("Canvas not supported");
+    throw new Error("El navegador no admite canvas");
   }
   const sx = (image.naturalWidth - side) / 2;
   const sy = (image.naturalHeight - side) / 2;

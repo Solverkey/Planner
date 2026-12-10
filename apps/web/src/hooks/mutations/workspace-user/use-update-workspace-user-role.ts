@@ -23,7 +23,8 @@ function useUpdateWorkspaceUserRole() {
 
       if (error) {
         throw new Error(
-          error.message || "Failed to update workspace member role",
+          error.message ||
+            "Error al actualizar el rol del miembro del espacio de trabajo",
         );
       }
 

@@ -99,6 +99,30 @@ export default function TaskTimeTracker({ taskId }: TaskTimeTrackerProps) {
     return finished + inProgress;
   }, [entries, now]);
 
+  const totalsByUser = useMemo(() => {
+    const totals = new Map<
+      string,
+      { userId: string | null; userName: string | null; seconds: number }
+    >();
+    for (const e of entries) {
+      const seconds = e.endTime
+        ? (e.duration ?? 0)
+        : Math.max(
+            0,
+            Math.floor((now - new Date(e.startTime).getTime()) / 1000),
+          );
+      const key = e.userId ?? "";
+      const current = totals.get(key) ?? {
+        userId: e.userId,
+        userName: e.userName,
+        seconds: 0,
+      };
+      current.seconds += seconds;
+      totals.set(key, current);
+    }
+    return [...totals.values()].sort((a, b) => b.seconds - a.seconds);
+  }, [entries, now]);
+
   const handleToggle = async () => {
     try {
       if (isActiveOnThisTask) {
@@ -275,6 +299,27 @@ export default function TaskTimeTracker({ taskId }: TaskTimeTrackerProps) {
             <p className="text-xs text-muted-foreground px-2 py-1">
               {t("tasks:timeTracking.empty")}
             </p>
+          )}
+
+          {totalsByUser.length > 0 && (
+            <div className="flex flex-col gap-1 rounded-md bg-muted/40 px-2.5 py-1.5">
+              <p className="text-[11px] uppercase tracking-wide text-muted-foreground">
+                {t("tasks:timeTracking.summary.byUser")}
+              </p>
+              {totalsByUser.map((row) => (
+                <div
+                  key={row.userId ?? "unknown"}
+                  className="flex items-center justify-between gap-2 text-xs"
+                >
+                  <span className="truncate">
+                    {row.userName ?? t("tasks:timeTracking.unknownUser")}
+                  </span>
+                  <span className="font-mono tabular-nums text-foreground/80">
+                    {formatDuration(row.seconds)}
+                  </span>
+                </div>
+              ))}
+            </div>
           )}
 
           {sortedEntries.map((entry) => {

@@ -37,6 +37,17 @@ const messages = {
       "Falls du damit nicht gerechnet hast, kannst du diese E-Mail einfach ignorieren.",
     footer: "Planner Solverkey Workspace-Einladung",
   },
+  es: {
+    preview: "Te han invitado a {{workspaceName}} en Planner Solverkey",
+    title: "Únete a {{workspaceName}}",
+    subtitle:
+      "{{inviterName}} ({{inviterEmail}}) te ha invitado a colaborar en Planner Solverkey.",
+    cta: "Aceptar invitación",
+    sameEmail:
+      "Puedes aceptarla con la misma dirección de correo que ha recibido este mensaje.",
+    ignore: "Si no lo esperabas, puedes ignorar este correo sin problema.",
+    footer: "Invitación a un espacio de trabajo de Planner Solverkey",
+  },
 } as const;
 
 function interpolate(template: string, values: Record<string, string>) {

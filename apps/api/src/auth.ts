@@ -104,20 +104,31 @@ async function getUserLocale(email: string) {
   return user?.locale ?? null;
 }
 
+// Spanish-first deployment: users without a stored locale get Spanish emails.
 function getLocaleKey(locale?: string | null) {
-  return locale?.toLowerCase().startsWith("de") ? "de" : "en";
+  const normalized = locale?.toLowerCase() ?? "";
+  if (normalized.startsWith("de")) return "de";
+  if (normalized.startsWith("en")) return "en";
+  return "es";
 }
 
+const AUTH_EMAIL_COPY = {
+  de: {
+    magicLinkSubject: "Anmeldelink fuer Planner Solverkey",
+    otpSubject: "Bestaetigungscode fuer Planner Solverkey",
+  },
+  en: {
+    magicLinkSubject: "Login for Planner Solverkey",
+    otpSubject: "Authentication code for Planner Solverkey",
+  },
+  es: {
+    magicLinkSubject: "Inicio de sesión en Planner Solverkey",
+    otpSubject: "Código de verificación de Planner Solverkey",
+  },
+};
+
 function getAuthEmailCopy(locale?: string | null) {
-  return getLocaleKey(locale) === "de"
-    ? {
-        magicLinkSubject: "Anmeldelink fuer Planner Solverkey",
-        otpSubject: "Bestaetigungscode fuer Planner Solverkey",
-      }
-    : {
-        magicLinkSubject: "Login for Planner Solverkey",
-        otpSubject: "Authentication code for Planner Solverkey",
-      };
+  return AUTH_EMAIL_COPY[getLocaleKey(locale)];
 }
 
 function getDeviceAuthClientIds(): Set<string> {
@@ -143,9 +154,14 @@ function getInvitationEmailSubject(
   inviterName: string,
   workspaceName: string,
 ) {
-  return getLocaleKey(locale) === "de"
-    ? `${inviterName} hat dich eingeladen, ${workspaceName} auf Planner Solverkey beizutreten`
-    : `${inviterName} invited you to join ${workspaceName} on Planner Solverkey`;
+  switch (getLocaleKey(locale)) {
+    case "de":
+      return `${inviterName} hat dich eingeladen, ${workspaceName} auf Planner Solverkey beizutreten`;
+    case "en":
+      return `${inviterName} invited you to join ${workspaceName} on Planner Solverkey`;
+    default:
+      return `${inviterName} te ha invitado a unirte a ${workspaceName} en Planner Solverkey`;
+  }
 }
 
 export const auth = betterAuth({

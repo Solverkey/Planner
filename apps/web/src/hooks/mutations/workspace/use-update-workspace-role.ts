@@ -20,7 +20,7 @@ function useUpdateWorkspaceRole() {
         roleName,
         data: { permission },
       });
-      if (error) throw new Error(error.message || "Failed to update role");
+      if (error) throw new Error(error.message || "Error al actualizar el rol");
       return data;
     },
     onSuccess: (_data, variables) => {

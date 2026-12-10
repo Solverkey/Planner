@@ -31,6 +31,16 @@ const messages = {
       "Wenn du das nicht angefordert hast, kannst du diese E-Mail ignorieren.",
     footer: "Planner Solverkey Sicherheits-E-Mail",
   },
+  es: {
+    preview: "Inicia sesión en Planner Solverkey",
+    title: "Tu enlace seguro de inicio de sesión",
+    subtitle:
+      "Usa este enlace para continuar a tu espacio de trabajo de Planner Solverkey.",
+    cta: "Iniciar sesión en Planner Solverkey",
+    expiry: "Por seguridad, este enlace caduca en 5 minutos.",
+    ignore: "Si no lo has solicitado, puedes ignorar este correo.",
+    footer: "Correo de seguridad de Planner Solverkey",
+  },
 } as const;
 
 const MagicLinkEmail = ({ magicLink, locale }: MagicLinkEmailProps) => {

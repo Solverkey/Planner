@@ -1,11 +1,11 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { useNavigate } from "@tanstack/react-router";
-import { format } from "date-fns";
 import {
   Calendar,
   CalendarClock,
   CalendarX,
+  Clock,
   GitMerge,
   GitPullRequest,
 } from "lucide-react";
@@ -28,9 +28,12 @@ import {
 } from "@/components/ui/preview-card";
 import { useDeleteTask } from "@/hooks/mutations/task/use-delete-task";
 import useExternalLinks from "@/hooks/queries/external-link/use-external-links";
+import useGetProjectTimeSummary from "@/hooks/queries/time-entry/use-get-project-time-summary";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
 import { useGetActiveWorkspaceUsers } from "@/hooks/queries/workspace-users/use-get-active-workspace-users";
 import { dueDateStatusColors, getDueDateStatus } from "@/lib/due-date-status";
+import { formatDateShort } from "@/lib/format";
+import { formatHours } from "@/lib/format-hours";
 import { getPriorityIcon } from "@/lib/priority";
 import { toast } from "@/lib/toast";
 import queryClient from "@/query-client";
@@ -70,6 +73,9 @@ function TaskCard({ task }: TaskCardProps) {
   } = useUserPreferencesStore();
   const [isDeleteTaskModalOpen, setIsDeleteTaskModalOpen] = useState(false);
   const { data: externalLinks } = useExternalLinks(task.id);
+  const { data: timeSummary } = useGetProjectTimeSummary(task.projectId);
+  const loggedSeconds =
+    timeSummary?.byTask.find((row) => row.taskId === task.id)?.seconds ?? 0;
   const { toggleSelection, isSelected, isFocused } = useBulkSelectionStore();
   const isTaskSelected = isSelected(task.id);
   const isTaskFocused = isFocused(task.id);
@@ -269,8 +275,20 @@ function TaskCard({ task }: TaskCardProps) {
                     getDueDateStatus(task.dueDate) === "no-due-date") && (
                     <Calendar className="w-3 h-3" />
                   )}
-                  <span>{format(new Date(task.dueDate), "MMM d")}</span>
+                  <span>{formatDateShort(task.dueDate)}</span>
                 </div>
+              )}
+
+              {loggedSeconds > 0 && (
+                <span
+                  className="inline-flex items-center gap-1 rounded border border-border/70 bg-muted/55 px-2 py-1 text-[10px] font-medium text-muted-foreground"
+                  title={t("tasks:timeTracking.summary.taskTotal")}
+                >
+                  <Clock className="w-3 h-3" />
+                  <span className="tabular-nums">
+                    {formatHours(loggedSeconds)}
+                  </span>
+                </span>
               )}
 
               {pullRequests.length === 1 && (

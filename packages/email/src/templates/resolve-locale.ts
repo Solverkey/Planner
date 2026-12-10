@@ -1,8 +1,9 @@
-const supportedLocales = ["en", "de"] as const;
+const supportedLocales = ["en", "de", "es"] as const;
 
 type EmailLocale = (typeof supportedLocales)[number];
 
-const defaultLocale: EmailLocale = "en";
+// Spanish-first deployment: users without a stored locale get Spanish emails.
+const defaultLocale: EmailLocale = "es";
 
 export function resolveEmailLocale(locale?: string | null): EmailLocale {
   if (!locale) return defaultLocale;

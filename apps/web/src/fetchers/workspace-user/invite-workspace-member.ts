@@ -18,7 +18,9 @@ const inviteWorkspaceMember = async ({
   });
 
   if (error) {
-    throw new Error(error.message || "Failed to invite workspace member");
+    throw new Error(
+      error.message || "Error al invitar al miembro del espacio de trabajo",
+    );
   }
 
   return data;

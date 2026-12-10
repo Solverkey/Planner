@@ -27,6 +27,12 @@ const messages = {
     footer: "Planner Solverkey-Benachrichtigung",
     actionLabel: "In Planner Solverkey oeffnen",
   },
+  es: {
+    preview: "Tienes una nueva notificación de Planner Solverkey",
+    subtitle: "Una notificación coincide con tus preferencias de entrega.",
+    footer: "Notificación de Planner Solverkey",
+    actionLabel: "Abrir en Planner Solverkey",
+  },
 } as const;
 
 const NotificationEmail = ({

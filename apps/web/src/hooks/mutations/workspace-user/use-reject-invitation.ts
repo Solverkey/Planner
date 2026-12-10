@@ -13,7 +13,7 @@ function useRejectInvitation() {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to reject invitation");
+        throw new Error(error.message || "Error al rechazar la invitación");
       }
 
       return data;

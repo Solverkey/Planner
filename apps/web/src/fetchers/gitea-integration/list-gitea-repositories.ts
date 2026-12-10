@@ -19,7 +19,7 @@ async function listGiteaRepositories(
 
   if (!response.ok) {
     const err = await response.text();
-    throw new Error(err || "Request failed");
+    throw new Error(err || "La petición ha fallado");
   }
 
   return response.json();

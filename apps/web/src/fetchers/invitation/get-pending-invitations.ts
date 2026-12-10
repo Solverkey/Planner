@@ -7,7 +7,7 @@ export async function getPendingInvitations(): Promise<
   const response = await client.invitation.pending.$get();
 
   if (!response.ok) {
-    throw new Error("Failed to get pending invitations");
+    throw new Error("Error al obtener las invitaciones pendientes");
   }
 
   return response.json();

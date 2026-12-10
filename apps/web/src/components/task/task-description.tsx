@@ -1630,7 +1630,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             variant="ghost"
             size="xs"
             className="kaneo-tiptap-bubble-btn"
-            title={t("tasks:editor.table.addColumnBefore", {
+            title={t("tasks:detail.editor.table.addColumnBefore", {
               defaultValue: "Insert column left",
             })}
             onClick={() => editor.chain().focus().addColumnBefore().run()}
@@ -1642,7 +1642,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             variant="ghost"
             size="xs"
             className="kaneo-tiptap-bubble-btn"
-            title={t("tasks:editor.table.addColumnAfter", {
+            title={t("tasks:detail.editor.table.addColumnAfter", {
               defaultValue: "Insert column right",
             })}
             onClick={() => editor.chain().focus().addColumnAfter().run()}
@@ -1654,7 +1654,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             variant="ghost"
             size="xs"
             className={cn("kaneo-tiptap-bubble-btn", "text-destructive")}
-            title={t("tasks:editor.table.deleteColumn", {
+            title={t("tasks:detail.editor.table.deleteColumn", {
               defaultValue: "Delete column",
             })}
             onClick={() => editor.chain().focus().deleteColumn().run()}
@@ -1667,7 +1667,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             variant="ghost"
             size="xs"
             className="kaneo-tiptap-bubble-btn"
-            title={t("tasks:editor.table.addRowBefore", {
+            title={t("tasks:detail.editor.table.addRowBefore", {
               defaultValue: "Insert row above",
             })}
             onClick={() => editor.chain().focus().addRowBefore().run()}
@@ -1679,7 +1679,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             variant="ghost"
             size="xs"
             className="kaneo-tiptap-bubble-btn"
-            title={t("tasks:editor.table.addRowAfter", {
+            title={t("tasks:detail.editor.table.addRowAfter", {
               defaultValue: "Insert row below",
             })}
             onClick={() => editor.chain().focus().addRowAfter().run()}
@@ -1691,7 +1691,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             variant="ghost"
             size="xs"
             className={cn("kaneo-tiptap-bubble-btn", "text-destructive")}
-            title={t("tasks:editor.table.deleteRow", {
+            title={t("tasks:detail.editor.table.deleteRow", {
               defaultValue: "Delete row",
             })}
             onClick={() => editor.chain().focus().deleteRow().run()}
@@ -1704,7 +1704,7 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
             variant="ghost"
             size="xs"
             className={cn("kaneo-tiptap-bubble-btn", "text-destructive")}
-            title={t("tasks:editor.table.deleteTable", {
+            title={t("tasks:detail.editor.table.deleteTable", {
               defaultValue: "Delete table",
             })}
             onClick={() => editor.chain().focus().deleteTable().run()}

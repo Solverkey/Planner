@@ -928,6 +928,44 @@ export function registerMcpTools(
   );
 
   server.registerTool(
+    "get_project_time_report",
+    {
+      description:
+        "Hours logged on a project by everyone, with the breakdown: total, per person (byUser), per task (byTask) and per person within each task (byTask[].byUser). Seconds and hours (2 decimals) are given. Optional date range filters on each entry's start time (from inclusive; a date-only `to` includes that whole day, UTC). Optional userId to count a single person. Set includeEntries to also get every time entry (date, person, task, description, duration). Running timers count up to now. To report on a whole workspace, call it for each project from list_projects.",
+      inputSchema: z.object({
+        projectId: nonEmptyString.describe("Project ID"),
+        from: optionalNonEmptyString.describe(
+          "Start of range: YYYY-MM-DD or ISO 8601 datetime",
+        ),
+        to: optionalNonEmptyString.describe(
+          "End of range: YYYY-MM-DD (inclusive) or ISO 8601 datetime (exclusive)",
+        ),
+        userId: optionalNonEmptyString.describe(
+          "Only count entries of this user (see list_workspace_members)",
+        ),
+        includeEntries: z
+          .boolean()
+          .optional()
+          .describe("Include the individual time entries"),
+      }),
+    },
+    async (args) => {
+      const qs = new URLSearchParams();
+      if (args.from) qs.set("from", args.from);
+      if (args.to) qs.set("to", args.to);
+      if (args.userId) qs.set("userId", args.userId);
+      if (args.includeEntries === true) qs.set("includeEntries", "true");
+      const query = qs.toString();
+      return run(() =>
+        client.json(
+          `/api/time-entry/project/${encodeURIComponent(args.projectId)}/summary${query ? `?${query}` : ""}`,
+          { method: "GET" },
+        ),
+      );
+    },
+  );
+
+  server.registerTool(
     "get_active_time_entry",
     {
       description:

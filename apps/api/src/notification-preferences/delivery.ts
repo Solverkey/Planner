@@ -59,6 +59,23 @@ function getStringValue(
   return typeof value === "string" ? value : null;
 }
 
+const STATUS_LABELS: Record<string, string> = {
+  "to-do": "Pendiente",
+  "in-progress": "En progreso",
+  "in-review": "En revisión",
+  done: "Hecho",
+  archived: "Archivado",
+  planned: "Planeado",
+};
+
+const PRIORITY_LABELS: Record<string, string> = {
+  "no-priority": "Sin prioridad",
+  low: "Baja",
+  medium: "Media",
+  high: "Alta",
+  urgent: "Urgente",
+};
+
 function buildDeliveryContent(notification: {
   type: string;
   content: string | null;
@@ -76,10 +93,10 @@ function buildDeliveryContent(notification: {
     case "task_created": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       return {
-        title: "New task created",
+        title: "Nueva tarea creada",
         body: taskTitle
-          ? `A new task was created: ${taskTitle}`
-          : "A new task was created in Kaneo.",
+          ? `Se ha creado una nueva tarea: ${taskTitle}`
+          : "Se ha creado una nueva tarea en Planner Solverkey.",
       };
     }
     case "workspace_created": {
@@ -88,10 +105,10 @@ function buildDeliveryContent(notification: {
         "workspaceName",
       );
       return {
-        title: "Workspace created",
+        title: "Espacio de trabajo creado",
         body: workspaceName
-          ? `Workspace created: ${workspaceName}`
-          : "A new workspace was created in Kaneo.",
+          ? `Espacio de trabajo creado: ${workspaceName}`
+          : "Se ha creado un nuevo espacio de trabajo en Planner Solverkey.",
       };
     }
     case "task_status_changed": {
@@ -99,62 +116,62 @@ function buildDeliveryContent(notification: {
       const oldStatus = getStringValue(notification.eventData, "oldStatus");
       const newStatus = getStringValue(notification.eventData, "newStatus");
       return {
-        title: "Task status changed",
+        title: "Estado de la tarea cambiado",
         body:
           taskTitle && oldStatus && newStatus
-            ? `${taskTitle} moved from ${oldStatus} to ${newStatus}.`
-            : "A task status changed in Kaneo.",
+            ? `${taskTitle} ha pasado de ${STATUS_LABELS[oldStatus] ?? oldStatus} a ${STATUS_LABELS[newStatus] ?? newStatus}.`
+            : "Ha cambiado el estado de una tarea en Planner Solverkey.",
       };
     }
     case "task_assignee_changed": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       return {
-        title: "Task assigned to you",
+        title: "Tarea asignada a ti",
         body: taskTitle
-          ? `You were assigned to ${taskTitle}.`
-          : "A task was assigned to you in Kaneo.",
+          ? `Se te ha asignado la tarea ${taskTitle}.`
+          : "Se te ha asignado una tarea en Planner Solverkey.",
       };
     }
     case "task_title_changed": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       const oldTitle = getStringValue(notification.eventData, "oldTitle");
       return {
-        title: "Task title changed",
+        title: "Título de la tarea cambiado",
         body:
           taskTitle && oldTitle
-            ? `A task assigned to you was renamed from "${oldTitle}" to "${taskTitle}".`
-            : "A task assigned to you was updated.",
+            ? `Una tarea asignada a ti ha cambiado de nombre de "${oldTitle}" a "${taskTitle}".`
+            : "Se ha actualizado una tarea asignada a ti.",
       };
     }
     case "task_priority_changed": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       const newPriority = getStringValue(notification.eventData, "newPriority");
       return {
-        title: "Task priority changed",
+        title: "Prioridad de la tarea cambiada",
         body:
           taskTitle && newPriority
-            ? `"${taskTitle}" priority was changed to ${newPriority}.`
-            : "A task assigned to you had its priority changed.",
+            ? `La prioridad de "${taskTitle}" ha cambiado a ${PRIORITY_LABELS[newPriority] ?? newPriority}.`
+            : "Ha cambiado la prioridad de una tarea asignada a ti.",
       };
     }
     case "task_due_date_changed": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       const newDueDate = getStringValue(notification.eventData, "newDueDate");
       return {
-        title: "Task due date changed",
+        title: "Fecha de vencimiento cambiada",
         body:
           taskTitle && newDueDate
-            ? `"${taskTitle}" due date was changed to ${newDueDate}.`
-            : "A task assigned to you had its due date changed.",
+            ? `La fecha de vencimiento de "${taskTitle}" ha cambiado a ${newDueDate}.`
+            : "Ha cambiado la fecha de vencimiento de una tarea asignada a ti.",
       };
     }
     case "time_entry_created": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       return {
-        title: "Time entry created",
+        title: "Registro de tiempo creado",
         body: taskTitle
-          ? `A time entry was created for ${taskTitle}.`
-          : "A time entry was created in Kaneo.",
+          ? `Se ha creado un registro de tiempo para ${taskTitle}.`
+          : "Se ha creado un registro de tiempo en Planner Solverkey.",
       };
     }
     case "due_date_reminder": {
@@ -164,27 +181,29 @@ function buildDeliveryContent(notification: {
         "reminderType",
       );
       const label =
-        reminderType === "one_hour_before" ? "in 1 hour" : "in 1 day";
+        reminderType === "one_hour_before" ? "en 1 hora" : "en 1 día";
       return {
-        title: "Task due soon",
+        title: "Tarea a punto de vencer",
         body: taskTitle
-          ? `"${taskTitle}" is due ${label}.`
-          : `A task is due ${label}.`,
+          ? `"${taskTitle}" vence ${label}.`
+          : `Una tarea vence ${label}.`,
       };
     }
     case "task_overdue": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       return {
-        title: "Task overdue",
+        title: "Tarea vencida",
         body: taskTitle
-          ? `"${taskTitle}" is past its due date.`
-          : "A task is past its due date.",
+          ? `"${taskTitle}" ha superado su fecha de vencimiento.`
+          : "Una tarea ha superado su fecha de vencimiento.",
       };
     }
     default:
       return {
-        title: notification.title ?? "New Kaneo notification",
-        body: notification.content ?? "You have a new notification in Kaneo.",
+        title: notification.title ?? "Nueva notificación de Planner Solverkey",
+        body:
+          notification.content ??
+          "Tienes una nueva notificación en Planner Solverkey.",
       };
   }
 }
@@ -496,7 +515,6 @@ export async function deliverNotification(
         title: content.title,
         message: content.body,
         actionUrl: context.taskUrl,
-        actionLabel: context.taskUrl ? "Open in Kaneo" : undefined,
         locale: user.locale ?? null,
       }),
     );

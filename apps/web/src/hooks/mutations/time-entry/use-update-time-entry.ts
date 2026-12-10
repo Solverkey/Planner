@@ -9,6 +9,7 @@ function useUpdateTimeEntry(taskId: string) {
   return useMutation({
     mutationFn: (data: UpdateTimeEntryRequest) => updateTimeEntry(data),
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["project-time-summary"] });
       queryClient.invalidateQueries({
         queryKey: ["time-entries", taskId],
       });

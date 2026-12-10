@@ -14,7 +14,7 @@ export function parseApiError(error: unknown): ApiError {
     ) {
       return {
         message:
-          "Unable to connect to the server. This might be due to CORS configuration issues.",
+          "No se puede conectar con el servidor. Puede deberse a un problema de configuración de CORS.",
         type: "cors",
         originalError: error,
       };
@@ -27,7 +27,7 @@ export function parseApiError(error: unknown): ApiError {
     ) {
       return {
         message:
-          "Network error. Please check your internet connection and try again.",
+          "Error de red. Comprueba tu conexión a internet e inténtalo de nuevo.",
         type: "network",
         originalError: error,
       };
@@ -39,7 +39,7 @@ export function parseApiError(error: unknown): ApiError {
       error.message.includes("authentication")
     ) {
       return {
-        message: "Authentication failed. Please sign in again.",
+        message: "Error de autenticación. Vuelve a iniciar sesión.",
         type: "auth",
         status: 401,
         originalError: error,
@@ -53,7 +53,7 @@ export function parseApiError(error: unknown): ApiError {
       error.message.includes("internal")
     ) {
       return {
-        message: "Server error. Please try again later.",
+        message: "Error del servidor. Inténtalo de nuevo más tarde.",
         type: "server",
         status: 500,
         originalError: error,
@@ -61,33 +61,33 @@ export function parseApiError(error: unknown): ApiError {
     }
 
     return {
-      message: error.message || "An unexpected error occurred.",
+      message: error.message || "Se ha producido un error inesperado.",
       type: "unknown",
       originalError: error,
     };
   }
 
   return {
-    message: "An unexpected error occurred.",
+    message: "Se ha producido un error inesperado.",
     type: "unknown",
   };
 }
 
 export function getCorsTroubleshootingSteps(): string[] {
   return [
-    "Make sure your API server is running",
-    "Check that VITE_API_URL in your frontend .env matches your API server URL",
-    "Verify CORS_ORIGINS in your API .env includes your frontend URL",
-    "Ensure both frontend and API are using the same protocol (http/https)",
-    "Check that your API server is accessible from your browser",
+    "Asegúrate de que el servidor de la API está en ejecución",
+    "Comprueba que VITE_API_URL en el .env del frontend coincide con la URL del servidor de la API",
+    "Verifica que CORS_ORIGINS en el .env de la API incluye la URL del frontend",
+    "Asegúrate de que el frontend y la API usan el mismo protocolo (http/https)",
+    "Comprueba que el servidor de la API es accesible desde tu navegador",
   ];
 }
 
 export function getNetworkTroubleshootingSteps(): string[] {
   return [
-    "Check your internet connection",
-    "Verify the API server is running and accessible",
-    "Try refreshing the page",
-    "Check if there are any firewall or proxy issues",
+    "Comprueba tu conexión a internet",
+    "Verifica que el servidor de la API está en ejecución y es accesible",
+    "Prueba a recargar la página",
+    "Comprueba si hay problemas con el cortafuegos o el proxy",
   ];
 }

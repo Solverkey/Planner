@@ -19,7 +19,7 @@ async function verifyGithubInstallation(
 
   if (!response.ok) {
     const error = await response.text();
-    throw new Error(error || "Request failed");
+    throw new Error(error || "La petición ha fallado");
   }
 
   const result = await response.json();

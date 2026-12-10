@@ -12,6 +12,7 @@ function useDeleteTimeEntry() {
   return useMutation({
     mutationFn: ({ id }: DeleteTimeEntryVariables) => deleteTimeEntry(id),
     onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["project-time-summary"] });
       queryClient.invalidateQueries({ queryKey: ["time-entry", "active"] });
       if (variables.taskId) {
         queryClient.invalidateQueries({

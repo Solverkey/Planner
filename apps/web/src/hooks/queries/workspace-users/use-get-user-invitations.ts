@@ -9,7 +9,9 @@ function useGetUserInvitations() {
         await authClient.organization.listUserInvitations();
 
       if (error) {
-        throw new Error(error.message || "Failed to get user invitations");
+        throw new Error(
+          error.message || "Error al obtener las invitaciones del usuario",
+        );
       }
 
       return data;

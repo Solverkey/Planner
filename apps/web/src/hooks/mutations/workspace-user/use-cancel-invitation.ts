@@ -15,7 +15,7 @@ function useCancelInvitation() {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to cancel invitation");
+        throw new Error(error.message || "Error al cancelar la invitación");
       }
 
       return data;
