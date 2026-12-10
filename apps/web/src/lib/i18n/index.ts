@@ -1,6 +1,5 @@
 import {
   type AppLocale,
-  defaultLocale,
   isSupportedLocale,
   loadLocale,
   supportedLocales,
@@ -8,20 +7,14 @@ import {
 import i18n from "i18next";
 import resourcesToBackend from "i18next-resources-to-backend";
 import { initReactI18next } from "react-i18next";
+import { instanceLocale } from "./instance-locale";
 
 function getLanguageCode(locale: string) {
   return locale.toLowerCase().split("-")[0];
 }
 
-export function resolveLocale(
-  preferredLocale?: string | null,
-  browserLocale?: string | null,
-): AppLocale {
-  const candidates = [preferredLocale, browserLocale].filter(
-    (value): value is string => Boolean(value),
-  );
-
-  for (const candidate of candidates) {
+export function resolveLocale(candidate?: string | null): AppLocale {
+  if (candidate) {
     const normalizedCandidate = candidate.toLowerCase();
     const exactMatch = supportedLocales.find(
       (locale) => locale.toLowerCase() === normalizedCandidate,
@@ -34,12 +27,7 @@ export function resolveLocale(
     if (languageMatch) return languageMatch;
   }
 
-  return defaultLocale;
-}
-
-export function getBrowserLocale(): string | null {
-  if (typeof navigator === "undefined") return null;
-  return navigator.language || navigator.languages?.[0] || null;
+  return instanceLocale;
 }
 
 // Components subscribe to the default namespace only, so any other namespace
@@ -124,12 +112,12 @@ export function preloadNamespaces(locale: AppLocale): Promise<void> {
   );
 }
 
-const initialLocale = resolveLocale(null, getBrowserLocale());
+const initialLocale = resolveLocale(null);
 
 void i18n
   .use(
     resourcesToBackend((language: string, namespace: string) => {
-      const locale = isSupportedLocale(language) ? language : defaultLocale;
+      const locale = isSupportedLocale(language) ? language : instanceLocale;
       return loadLocaleResources(locale).then(
         (resources) => resources[namespace],
       );
@@ -138,7 +126,7 @@ void i18n
   .use(initReactI18next)
   .init({
     lng: initialLocale,
-    fallbackLng: defaultLocale,
+    fallbackLng: instanceLocale,
     defaultNS: "common",
     interpolation: {
       escapeValue: false,
