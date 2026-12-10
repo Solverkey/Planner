@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it } from "vite-plus/test";
 import db, { schema } from "../../apps/api/src/database";
 import { createApp } from "../../apps/api/src/index";
 import { resetTestDatabase } from "./helpers/database";
@@ -215,6 +215,10 @@ describe("API integration: device authorization (RFC 8628)", () => {
         userCode: devicePayload.user_code,
       }),
     });
+    if (approveRes.status !== 200) {
+      const body = await approveRes.text();
+      console.error("APPROVE ERROR:", approveRes.status, body);
+    }
     expect(approveRes.status).toBe(200);
 
     let accessToken: string | undefined;

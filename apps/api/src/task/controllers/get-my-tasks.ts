@@ -6,6 +6,7 @@ import {
   workspaceTable,
   workspaceUserTable,
 } from "../../database/schema";
+import { projectAccessCondition } from "../../project-access/project-access-condition";
 
 async function getMyTasks(userId: string) {
   const tasks = await db
@@ -34,7 +35,13 @@ async function getMyTasks(userId: string) {
         eq(workspaceUserTable.userId, userId),
       ),
     )
-    .where(and(eq(taskTable.userId, userId), isNull(projectTable.archivedAt)))
+    .where(
+      and(
+        eq(taskTable.userId, userId),
+        isNull(projectTable.archivedAt),
+        projectAccessCondition(userId, projectTable.id),
+      ),
+    )
     .orderBy(desc(taskTable.updatedAt));
 
   return tasks;

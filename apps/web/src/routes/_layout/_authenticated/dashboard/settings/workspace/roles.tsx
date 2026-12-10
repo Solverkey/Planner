@@ -1,7 +1,16 @@
 import { DEFAULT_ROLE_NAMES, statement } from "@kaneo/permissions";
 import { createFileRoute } from "@tanstack/react-router";
-import { Plus, Shield, Trash2, X } from "lucide-react";
-import { useMemo, useState } from "react";
+import {
+  Plus,
+  Shield,
+  Trash2,
+  X,
+  Trash2Icon,
+  ShieldCheckIcon,
+  ShieldPlusIcon,
+} from "lucide-react";
+import { useId, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import PageTitle from "@/components/page-title";
 import {
   Accordion,
@@ -38,6 +47,10 @@ import useWorkspaceRoles, {
 } from "@/hooks/queries/workspace/use-workspace-roles";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { toast } from "@/lib/toast";
+import { SettingsCard } from "@/components/settings/settings-card";
+import { SettingsIconTile } from "@/components/settings/settings-icon-tile";
+import { SettingsPage } from "@/components/settings/settings-page";
+import { SettingsSection } from "@/components/settings/settings-section";
 
 export const Route = createFileRoute(
   "/_layout/_authenticated/dashboard/settings/workspace/roles",
@@ -45,42 +58,81 @@ export const Route = createFileRoute(
   component: RouteComponent,
 });
 
-// Resources our app contributes on top of better-auth's defaults
-// (organization/member/team/invitation). Derive the list from the shared
-// `@kaneo/permissions` statement so adding a new resource there picks it
-// up here automatically.
-// "ac" is better-auth's meta-resource for managing roles themselves; we don't
-// surface it. Organization/member/team/invitation are likewise managed by the
-// org plugin, not by our workspace permissions UI.
-const BUILT_IN_RESOURCES = new Set([
-  "organization",
-  "member",
-  "team",
-  "invitation",
-  "ac",
-]);
-const CUSTOM_RESOURCES = (Object.keys(statement) as string[]).filter(
-  (key) => !BUILT_IN_RESOURCES.has(key),
-);
-
+// Every permission that can be saved must also be visible and removable.
+// Include provider-owned resources and persisted unknown entries in the editor.
 const RESOURCE_LABELS: Record<string, string> = {
+  organization: "Workspace administration",
+  member: "Members",
+  invitation: "Invitations",
+  team: "Teams",
+  ac: "Roles and permissions",
   project: "Projects",
   task: "Tasks",
   label: "Labels",
   workspace: "Workspace",
 };
 
-function resourceLabel(resource: string): string {
-  return (
-    RESOURCE_LABELS[resource] ??
-    resource.charAt(0).toUpperCase() + resource.slice(1)
-  );
-}
-
 const PERMISSION_LABELS: Record<
   string,
   { label: string; description: string }
 > = {
+  "organization:update": {
+    label: "Edit workspace administration",
+    description: "Change workspace settings through the account service.",
+  },
+  "organization:delete": {
+    label: "Delete workspace",
+    description:
+      "Permanently delete the workspace through the account service.",
+  },
+  "member:create": {
+    label: "Add members",
+    description: "Add users to this workspace.",
+  },
+  "member:update": {
+    label: "Change member roles",
+    description: "Change the roles assigned to workspace members.",
+  },
+  "member:delete": {
+    label: "Remove members",
+    description: "Remove users from this workspace.",
+  },
+  "invitation:create": {
+    label: "Invite members",
+    description: "Send workspace invitations.",
+  },
+  "invitation:cancel": {
+    label: "Cancel invitations",
+    description: "Revoke pending workspace invitations.",
+  },
+  "team:create": {
+    label: "Create teams",
+    description: "Create teams in this workspace.",
+  },
+  "team:update": {
+    label: "Edit teams",
+    description: "Change teams and team membership.",
+  },
+  "team:delete": {
+    label: "Delete teams",
+    description: "Delete teams in this workspace.",
+  },
+  "ac:create": {
+    label: "Create roles",
+    description: "Create workspace roles and assign their permissions.",
+  },
+  "ac:read": {
+    label: "View roles",
+    description: "Read the workspace roles and their permissions.",
+  },
+  "ac:update": {
+    label: "Change role permissions",
+    description: "Change role permissions, including administrative access.",
+  },
+  "ac:delete": {
+    label: "Delete roles",
+    description: "Delete custom workspace roles.",
+  },
   "project:create": {
     label: "Create projects",
     description: "Create new projects in this workspace.",
@@ -199,6 +251,7 @@ function permissionCount(permissions: Record<string, string[] | undefined>) {
 }
 
 function RouteComponent() {
+  const { t } = useTranslation();
   const { workspace, isAdmin } = useWorkspacePermission();
   const workspaceId = workspace?.id ?? "";
   const {
@@ -231,43 +284,33 @@ function RouteComponent() {
   if (!isAdmin) {
     return (
       <>
-        <PageTitle title="Roles" />
-        <div className="max-w-4xl mx-auto space-y-8">
-          <div className="space-y-2">
-            <h1 className="text-2xl font-semibold">Roles</h1>
-            <p className="text-muted-foreground">
-              You need admin or owner permissions to manage workspace roles.
-            </p>
-          </div>
-        </div>
+        <PageTitle title={t("settings:workspaceRoles.pageTitle")} />
+        <SettingsPage
+          title={t("settings:workspaceRoles.title")}
+          description={t("settings:workspaceRoles.noAccess")}
+        />
       </>
     );
   }
 
   return (
     <>
-      <PageTitle title="Roles" />
-      <div className="max-w-4xl mx-auto space-y-8">
-        <div className="space-y-2">
-          <h1 className="text-2xl font-semibold">Roles</h1>
-          <p className="text-muted-foreground">
-            Define which actions members can perform in{" "}
-            {workspace?.name ?? "this workspace"}.
-          </p>
-        </div>
-
-        <div className="space-y-6">
-          <div className="flex items-start justify-between gap-4">
-            <div className="space-y-1">
-              <h2 className="text-md font-medium">Workspace roles</h2>
-              <p className="text-xs text-muted-foreground">
-                Edit the default roles or add a tailored one. Members keep their
-                assigned role name across edits.
-              </p>
-            </div>
+      <PageTitle title={t("settings:workspaceRoles.pageTitle")} />
+      <SettingsPage
+        title={t("settings:workspaceRoles.title")}
+        description={t("settings:workspaceRoles.subtitle", {
+          workspaceName:
+            workspace?.name ?? t("settings:workspaceRoles.thisWorkspace"),
+        })}
+      >
+        <SettingsSection
+          title={t("settings:workspaceRoles.sectionTitle")}
+          description={t("settings:workspaceRoles.sectionSubtitle")}
+          action={
             <Button
+              type="button"
+              variant="outline"
               size="sm"
-              className="gap-1.5"
               onClick={() => {
                 setDraftActive(true);
                 setOpenCustom((prev) =>
@@ -276,20 +319,21 @@ function RouteComponent() {
               }}
               disabled={draftActive}
             >
-              <Plus className="w-3.5 h-3.5" />
-              New role
+              <Plus aria-hidden="true" />
+              {t("settings:workspaceRoles.newRole")}
             </Button>
-          </div>
-          <div className="border border-border rounded-md bg-sidebar">
+          }
+        >
+          <SettingsCard>
             {isLoading && !draftActive ? (
               <p className="text-xs text-muted-foreground px-4 py-6">
-                Loading…
+                {t("settings:workspaceRoles.loading")}
               </p>
             ) : customRolesError ? (
               <p className="text-xs text-destructive px-4 py-6">
                 {customRolesErrorValue instanceof Error
                   ? customRolesErrorValue.message
-                  : "Failed to load roles."}
+                  : t("settings:workspaceRoles.loadError")}
               </p>
             ) : sortedRoles.length === 0 && !draftActive ? (
               <Empty>
@@ -297,16 +341,17 @@ function RouteComponent() {
                   <EmptyMedia variant="icon">
                     <Shield />
                   </EmptyMedia>
-                  <EmptyTitle>No roles yet</EmptyTitle>
+                  <EmptyTitle>
+                    {t("settings:workspaceRoles.emptyTitle")}
+                  </EmptyTitle>
                   <EmptyDescription>
-                    Default roles will appear here once they're seeded for this
-                    workspace.
+                    {t("settings:workspaceRoles.emptyDescription")}
                   </EmptyDescription>
                 </EmptyHeader>
               </Empty>
             ) : (
               <Accordion
-                openMultiple
+                multiple
                 value={openCustom}
                 onValueChange={(value) =>
                   setOpenCustom(Array.isArray(value) ? value : [value])
@@ -318,9 +363,13 @@ function RouteComponent() {
                     className="border-b border-border last:border-b-0"
                   >
                     <AccordionTrigger className="px-4">
-                      <div className="flex items-center gap-3 min-w-0">
-                        <Shield className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
-                        <p className="text-sm font-medium italic">New role</p>
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <SettingsIconTile>
+                          <Shield />
+                        </SettingsIconTile>
+                        <p className="text-sm font-medium italic">
+                          {t("settings:workspaceRoles.newRole")}
+                        </p>
                       </div>
                     </AccordionTrigger>
                     <AccordionPanel className="px-0 pt-0 pb-0">
@@ -349,8 +398,19 @@ function RouteComponent() {
                 )}
                 {sortedRoles.map((role) => {
                   const isDefault = isDefaultRole(role.role);
+                  const roleLabel = isDefault
+                    ? t(`team:roles.${role.role}`, {
+                        defaultValue: role.role,
+                      })
+                    : role.role;
                   const description = isDefault
-                    ? DEFAULT_ROLE_DESCRIPTIONS[role.role]
+                    ? t(
+                        `settings:workspaceRoles.defaultRoleDescriptions.${role.role}`,
+                        {
+                          defaultValue:
+                            DEFAULT_ROLE_DESCRIPTIONS[role.role] ?? "",
+                        },
+                      )
                     : undefined;
                   return (
                     <AccordionItem
@@ -360,16 +420,22 @@ function RouteComponent() {
                     >
                       <AccordionTrigger className="px-4">
                         <div className="flex items-center justify-between gap-4 flex-1 min-w-0">
-                          <div className="flex items-center gap-3 min-w-0">
-                            <Shield className="w-3.5 h-3.5 text-muted-foreground shrink-0" />
+                          <div className="flex items-center gap-3.5 min-w-0">
+                            <SettingsIconTile>
+                              <Shield />
+                            </SettingsIconTile>
                             <div className="min-w-0">
                               <div className="flex items-center gap-2">
-                                <p className="text-sm font-medium capitalize truncate">
-                                  {role.role}
+                                <p
+                                  className={`text-sm font-medium truncate ${
+                                    isDefault ? "" : "capitalize"
+                                  }`}
+                                >
+                                  {roleLabel}
                                 </p>
                                 {isDefault && (
                                   <span className="text-[10px] uppercase tracking-wide font-medium px-1.5 py-0.5 rounded bg-muted text-muted-foreground">
-                                    Default
+                                    {t("settings:workspaceRoles.defaultBadge")}
                                   </span>
                                 )}
                               </div>
@@ -380,8 +446,10 @@ function RouteComponent() {
                               )}
                             </div>
                           </div>
-                          <p className="text-xs font-normal text-muted-foreground shrink-0">
-                            {permissionCount(role.permission)} permissions
+                          <p className="hidden text-xs font-normal text-muted-foreground shrink-0 sm:block">
+                            {t("settings:workspaceRoles.permissionCount", {
+                              count: permissionCount(role.permission),
+                            })}
                           </p>
                         </div>
                       </AccordionTrigger>
@@ -399,9 +467,9 @@ function RouteComponent() {
                 })}
               </Accordion>
             )}
-          </div>
-        </div>
-      </div>
+          </SettingsCard>
+        </SettingsSection>
+      </SettingsPage>
 
       <AlertDialog
         open={!!roleToDelete}
@@ -423,7 +491,7 @@ function RouteComponent() {
   );
 }
 
-function PermissionList({
+export function PermissionList({
   permissions,
   selected,
   onToggle,
@@ -436,17 +504,37 @@ function PermissionList({
   readOnly?: boolean;
   disabled?: boolean;
 }) {
-  const groups = useMemo(
-    () =>
-      CUSTOM_RESOURCES.map((resource) => ({
-        resource,
-        actions: [...(statement[resource] ?? [])] as string[],
-      })),
-    [],
-  );
+  const { t } = useTranslation();
+  const id = useId();
+  const groups = useMemo(() => {
+    const known = statement as Record<string, readonly string[]>;
+    const resources = new Set([
+      ...Object.keys(known),
+      ...Object.keys(permissions),
+      ...Object.keys(selected ?? {}),
+    ]);
+    return [...resources].map((resource) => ({
+      resource,
+      actions: [
+        ...new Set([
+          ...(Object.hasOwn(known, resource) ? (known[resource] ?? []) : []),
+          ...(Object.hasOwn(permissions, resource)
+            ? (permissions[resource] ?? [])
+            : []),
+          ...(selected && Object.hasOwn(selected, resource)
+            ? (selected[resource] ?? [])
+            : []),
+        ]),
+      ],
+    }));
+  }, [permissions, selected]);
 
   const isChecked = (resource: string, action: string) => {
-    if (selected) return selected[resource]?.has(action) ?? false;
+    if (selected)
+      return (
+        Object.hasOwn(selected, resource) &&
+        (selected[resource]?.has(action) ?? false)
+      );
     return permissions[resource]?.includes(action) ?? false;
   };
 
@@ -457,7 +545,11 @@ function PermissionList({
           {groupIndex > 0 && <Separator />}
           <div className="space-y-4 p-4">
             <p className="text-sm font-medium capitalize">
-              {resourceLabel(resource)}
+              {t(`settings:workspaceRoles.resources.${resource}`, {
+                defaultValue: Object.hasOwn(RESOURCE_LABELS, resource)
+                  ? RESOURCE_LABELS[resource]
+                  : resource.charAt(0).toUpperCase() + resource.slice(1),
+              })}
             </p>
             <div className="space-y-4">
               {actions.map((action, idx) => {
@@ -465,21 +557,37 @@ function PermissionList({
                   label: `${action} ${resource}`,
                   description: "",
                 };
+                const labelKey = `${resource}.${action}.label`;
+                const descriptionKey = `${resource}.${action}.description`;
                 return (
                   <div key={`${resource}:${action}`}>
                     {idx > 0 && <Separator className="mb-4" />}
                     <div className="flex items-center justify-between gap-6">
                       <div className="space-y-0.5 flex-1 min-w-0">
-                        <Label className="text-sm font-medium">
-                          {meta.label}
+                        <Label
+                          className="text-sm font-medium"
+                          htmlFor={`${id}-${resource}-${action}`}
+                        >
+                          {t(
+                            `settings:workspaceRoles.permissions.${labelKey}`,
+                            {
+                              defaultValue: meta.label,
+                            },
+                          )}
                         </Label>
                         {meta.description && (
                           <p className="text-xs text-muted-foreground">
-                            {meta.description}
+                            {t(
+                              `settings:workspaceRoles.permissions.${descriptionKey}`,
+                              {
+                                defaultValue: meta.description,
+                              },
+                            )}
                           </p>
                         )}
                       </div>
                       <Switch
+                        id={`${id}-${resource}-${action}`}
                         checked={isChecked(resource, action)}
                         onCheckedChange={
                           readOnly || !onToggle
@@ -511,6 +619,7 @@ function DraftEditor({
   onCreated: (roleName: string) => void;
   onDiscard: () => void;
 }) {
+  const { t } = useTranslation();
   const [name, setName] = useState("");
   const [permissions, setPermissions] = useState<Record<string, Set<string>>>(
     {},
@@ -531,11 +640,11 @@ function DraftEditor({
   const handleCreate = async () => {
     const trimmed = name.trim().toLowerCase();
     if (!trimmed) {
-      toast.error("Name is required");
+      toast.error(t("settings:workspaceRoles.validation.nameRequired"));
       return;
     }
     if (existingNames.map((n) => n.toLowerCase()).includes(trimmed)) {
-      toast.error("A role with that name already exists");
+      toast.error(t("settings:workspaceRoles.validation.nameExists"));
       return;
     }
     const permission: Record<string, string[]> = {};
@@ -543,16 +652,20 @@ function DraftEditor({
       if (set.size > 0) permission[r] = Array.from(set);
     }
     if (Object.keys(permission).length === 0) {
-      toast.error("Select at least one permission");
+      toast.error(t("settings:workspaceRoles.validation.permissionRequired"));
       return;
     }
     try {
       await createRole({ workspaceId, role: trimmed, permission });
-      toast.success("Role created");
+      toast.success(t("settings:workspaceRoles.toast.created"), {
+        icon: ShieldPlusIcon,
+      });
       onCreated(trimmed);
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to create role",
+        error instanceof Error
+          ? error.message
+          : t("settings:workspaceRoles.toast.createError"),
       );
     }
   };
@@ -560,18 +673,20 @@ function DraftEditor({
   return (
     <div>
       <div className="border-t border-border">
-        <div className="flex items-center justify-between gap-4 px-4 py-3">
+        <div className="flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
           <div className="space-y-0.5">
-            <Label className="text-sm font-medium">Name</Label>
+            <Label className="text-sm font-medium">
+              {t("settings:workspaceRoles.nameLabel")}
+            </Label>
             <p className="text-xs text-muted-foreground">
-              Lowercase. Cannot be changed later.
+              {t("settings:workspaceRoles.nameHint")}
             </p>
           </div>
           <Input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. reviewer"
-            className="w-64"
+            placeholder={t("settings:workspaceRoles.namePlaceholder")}
+            className="w-full sm:w-64"
             autoFocus
             disabled={isPending}
           />
@@ -594,17 +709,17 @@ function DraftEditor({
           disabled={isPending}
         >
           <X className="w-4 h-4" />
-          Discard
+          {t("settings:workspaceRoles.discard")}
         </Button>
         <Button size="sm" onClick={handleCreate} disabled={isPending}>
-          Create role
+          {t("settings:workspaceRoles.createRole")}
         </Button>
       </div>
     </div>
   );
 }
 
-function CustomRoleEditor({
+export function CustomRoleEditor({
   workspaceId,
   role,
   isDefault,
@@ -615,9 +730,10 @@ function CustomRoleEditor({
   isDefault?: boolean;
   onDelete: () => void;
 }) {
+  const { t } = useTranslation();
   const [permissions, setPermissions] = useState<Record<string, Set<string>>>(
     () => {
-      const out: Record<string, Set<string>> = {};
+      const out: Record<string, Set<string>> = Object.create(null);
       for (const [r, actions] of Object.entries(role.permission)) {
         out[r] = new Set(actions);
       }
@@ -627,7 +743,7 @@ function CustomRoleEditor({
   const { mutateAsync: updateRole, isPending } = useUpdateWorkspaceRole();
 
   const currentPermissions = useMemo(() => {
-    const out: Record<string, string[]> = {};
+    const out: Record<string, string[]> = Object.create(null);
     for (const [r, set] of Object.entries(permissions)) {
       if (set.size > 0) out[r] = Array.from(set);
     }
@@ -648,20 +764,20 @@ function CustomRoleEditor({
   };
 
   const handleSave = async () => {
-    if (Object.keys(currentPermissions).length === 0) {
-      toast.error("Select at least one permission");
-      return;
-    }
     try {
       await updateRole({
         workspaceId,
         roleName: role.role,
         permission: currentPermissions,
       });
-      toast.success("Role updated");
+      toast.success(t("settings:workspaceRoles.toast.updated"), {
+        icon: ShieldCheckIcon,
+      });
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Failed to update role",
+        error instanceof Error
+          ? error.message
+          : t("settings:workspaceRoles.toast.updateError"),
       );
     }
   };
@@ -685,7 +801,7 @@ function CustomRoleEditor({
       <div className="flex items-center justify-between gap-2 px-4 py-3 bg-sidebar">
         {isDefault ? (
           <span className="text-xs text-muted-foreground">
-            Default role — name is reserved and the row can't be deleted.
+            {t("settings:workspaceRoles.defaultRoleHelp")}
           </span>
         ) : (
           <Button
@@ -696,15 +812,17 @@ function CustomRoleEditor({
             disabled={isPending}
           >
             <Trash2 className="w-4 h-4" />
-            Delete role
+            {t("settings:workspaceRoles.deleteRole")}
           </Button>
         )}
         <div className="flex items-center gap-3">
           <p className="text-xs text-muted-foreground">
-            {dirty ? "You have unsaved changes" : "All changes saved"}
+            {dirty
+              ? t("settings:workspaceRoles.unsavedChanges")
+              : t("settings:workspaceRoles.allChangesSaved")}
           </p>
           <Button size="sm" onClick={handleSave} disabled={isPending || !dirty}>
-            Save changes
+            {t("settings:workspaceRoles.saveChanges")}
           </Button>
         </div>
       </div>
@@ -723,28 +841,35 @@ function DeleteRoleConfirm({
   onDeleted: () => void;
   onCancel: () => void;
 }) {
+  const { t } = useTranslation();
   const { mutateAsync: deleteRole, isPending } = useDeleteWorkspaceRole();
 
   return (
     <AlertDialogContent>
       <AlertDialogHeader>
-        <AlertDialogTitle>Delete role</AlertDialogTitle>
+        <AlertDialogTitle>
+          {t("settings:workspaceRoles.deleteDialog.title")}
+        </AlertDialogTitle>
         <AlertDialogDescription>
           {role
-            ? `This will permanently delete the role "${role.role}". Members assigned to this role will lose its permissions.`
+            ? t("settings:workspaceRoles.deleteDialog.description", {
+                role: role.role,
+              })
             : ""}
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogClose disabled={isPending}>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={isPending}
-            onClick={onCancel}
-          >
-            Cancel
-          </Button>
+        <AlertDialogClose
+          render={
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={isPending}
+              onClick={onCancel}
+            />
+          }
+        >
+          {t("common:actions.cancel")}
         </AlertDialogClose>
         <Button
           variant="destructive"
@@ -754,7 +879,9 @@ function DeleteRoleConfirm({
             if (!role) return;
             try {
               await deleteRole({ workspaceId, roleName: role.role });
-              toast.success("Role deleted");
+              toast.success(t("settings:workspaceRoles.toast.deleted"), {
+                icon: Trash2Icon,
+              });
               // Caller closes the dialog after the mutation succeeds so a
               // failed delete leaves the confirmation visible.
               onDeleted();
@@ -762,13 +889,13 @@ function DeleteRoleConfirm({
               toast.error(
                 error instanceof Error
                   ? error.message
-                  : "Failed to delete role",
+                  : t("settings:workspaceRoles.toast.deleteError"),
               );
             }
           }}
         >
           <Trash2 className="w-4 h-4 mr-2" />
-          Delete
+          {t("common:actions.delete")}
         </Button>
       </AlertDialogFooter>
     </AlertDialogContent>

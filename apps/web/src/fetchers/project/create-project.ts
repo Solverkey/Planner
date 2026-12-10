@@ -1,5 +1,6 @@
 import { client } from "@kaneo/libs";
 import type { InferRequestType } from "hono/client";
+import { HttpError } from "@/lib/http-error";
 
 export type CreateProjectRequest = InferRequestType<
   (typeof client)["project"]["$post"]
@@ -10,15 +11,13 @@ async function createProject({
   slug,
   workspaceId,
   icon,
-  columns,
 }: CreateProjectRequest) {
   const response = await client.project.$post({
-    json: { name, slug, icon, workspaceId, columns },
+    json: { name, slug, icon, workspaceId },
   });
 
   if (!response.ok) {
-    const error = await response.text();
-    throw new Error(error);
+    throw await HttpError.fromResponse(response);
   }
 
   const data = await response.json();

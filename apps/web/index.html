@@ -3,24 +3,24 @@
 
 <head>
   <meta charset="UTF-8" />
-  <title>Planner Solverkey — All you need. Nothing you don't.</title>
-  <meta name="title" content="Planner Solverkey — All you need. Nothing you don't.">
+  <title>Planner Solverkey</title>
+  <meta name="title" content="Planner Solverkey">
   <meta name="description"
-    content="All you need. Nothing you don't. Open source project management that works for you, not against you.">
-  <meta name="keywords" content="project management, open source, task management, team collaboration, kanban, self-hosted">
+    content="Project management that doesn't become the project. Boards, Gantt charts, and GitHub integration for your team.">
+  <meta name="keywords" content="project management, task management, kanban, issue tracking, team collaboration">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kaneo.app">
-  <meta property="og:title" content="Planner Solverkey — All you need. Nothing you don't.">
+  <meta property="og:title" content="Planner Solverkey">
   <meta property="og:description"
-    content="Open source project management that works for you, not against you. Self-hosted, simple, and powerful.">
+    content="Gestión de proyectos de Solverkey.">
   <meta property="og:image" content="https://assets.kaneo.app/readme.png">
 
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://kaneo.app">
-  <meta property="twitter:title" content="Planner Solverkey — All you need. Nothing you don't.">
+  <meta property="twitter:title" content="Planner Solverkey">
   <meta property="twitter:description"
-    content="Open source project management that works for you, not against you. Self-hosted, simple, and powerful.">
+    content="Gestión de proyectos de Solverkey.">
   <meta property="twitter:image" content="https://assets.kaneo.app/readme.png">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -43,6 +43,9 @@
     }
 
     if (window.location.hostname === 'cloud.kaneo.app') {
+      window.plausible = window.plausible || function () {
+        (window.plausible.q = window.plausible.q || []).push(arguments);
+      };
       const script = document.createElement('script');
       script.defer = true;
       script.setAttribute('data-domain', 'cloud.kaneo.app');

@@ -1,9 +1,21 @@
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
 import { z } from "zod";
-import type { KaneoClient } from "../kaneo/client.js";
+import { encodeCustomFieldValue } from "../kaneo/custom-field-value.js";
 import { buildFullTaskUpdateBody } from "../kaneo/task-helpers.js";
 import { errorResult, textResult } from "../utils/mcp-result.js";
+import { getCurrentUser } from "./get-current-user.js";
+
+export type ToolClient = {
+  readonly usingApiKey?: boolean;
+  json<T = unknown>(path: string, init?: RequestInit): Promise<T>;
+};
+export type ToolRegistrar = {
+  registerTool(
+    name: string,
+    config: { description: string; inputSchema: z.ZodObject },
+    callback: (args: unknown) => Promise<CallToolResult>,
+  ): unknown;
+};
 
 const prioritySchema = z.enum([
   "no-priority",
@@ -37,23 +49,32 @@ function run(fn: () => Promise<unknown>): Promise<CallToolResult> {
 }
 
 export function registerTools(
-  server: McpServer,
-  ctx: { client: KaneoClient },
+  server: ToolRegistrar,
+  ctx: { client: ToolClient },
 ): void {
   const { client } = ctx;
+  const registerTool = <S extends z.ZodObject>(
+    name: string,
+    config: { description: string; inputSchema: S },
+    callback: (args: z.output<S>) => Promise<CallToolResult>,
+  ) =>
+    server.registerTool(name, config, async (args) => {
+      const parsed = config.inputSchema.safeParse(args);
+      if (!parsed.success) return errorResult(z.prettifyError(parsed.error));
+      return callback(parsed.data);
+    });
 
-  server.registerTool(
+  registerTool(
     "whoami",
     {
       description:
-        "Return the current Kaneo session and user for the cached device token.",
+        "Return the current Kaneo user for the configured authentication method.",
       inputSchema: z.object({}),
     },
-    async () =>
-      run(() => client.json("/api/auth/get-session", { method: "GET" })),
+    async () => run(() => getCurrentUser(client)),
   );
 
-  server.registerTool(
+  registerTool(
     "list_workspaces",
     {
       description:
@@ -64,7 +85,7 @@ export function registerTools(
       run(() => client.json("/api/auth/organization/list", { method: "GET" })),
   );
 
-  server.registerTool(
+  registerTool(
     "list_projects",
     {
       description: "List projects in a workspace.",
@@ -88,7 +109,7 @@ export function registerTools(
     },
   );
 
-  server.registerTool(
+  registerTool(
     "get_project",
     {
       description: "Get a single project by ID.",
@@ -98,7 +119,7 @@ export function registerTools(
       run(() => client.json(`/api/project/${encodeURIComponent(args.id)}`)),
   );
 
-  server.registerTool(
+  registerTool(
     "create_project",
     {
       description: "Create a project in a workspace.",
@@ -123,7 +144,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "update_project",
     {
       description:
@@ -190,8 +211,9 @@ export function registerTools(
     status: optionalNonEmptyString,
     priority: prioritySchema.optional(),
     assigneeId: optionalNonEmptyString,
-    page: z.number().int().positive().optional(),
-    limit: z.number().int().positive().optional(),
+    page: z.number().int().min(1).max(1_000_000).optional(),
+    relatedPage: z.number().int().min(1).max(1_000_000).optional(),
+    limit: z.number().int().min(1).max(100).optional(),
     sortBy: z
       .enum(["createdAt", "priority", "dueDate", "position", "title", "number"])
       .optional(),
@@ -200,10 +222,11 @@ export function registerTools(
     dueAfter: optionalIsoDateTimeSchema,
   });
 
-  server.registerTool(
+  registerTool(
     "list_tasks",
     {
-      description: "List tasks for a project (optionally filtered/sorted).",
+      description:
+        "List a bounded page of tasks for a project (50 by default, maximum 100). Use pagination.totalPages and page to retrieve the rest; filters and sorting apply before pagination. For every task page, also follow relatedPage through pagination.relatedTotalPages for complete labels, links and column metadata. Custom field values are not included; use get_task_custom_field_values.",
       inputSchema: listTasksSchema,
     },
     async (args) => {
@@ -221,10 +244,11 @@ export function registerTools(
     },
   );
 
-  server.registerTool(
+  registerTool(
     "get_task",
     {
-      description: "Get a task by ID.",
+      description:
+        "Get a task by ID. Custom field values are not included; use get_task_custom_field_values.",
       inputSchema: z.object({ taskId: nonEmptyString }),
     },
     async (args) =>
@@ -235,7 +259,32 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
+    "get_task_by_ticket_id",
+    {
+      description:
+        "Get one task by its ticket ID (project key and number, e.g. KAN-12). If multiple accessible tasks share the ID, provide workspaceId or projectId.",
+      inputSchema: z.object({
+        ticketId: nonEmptyString,
+        workspaceId: optionalNonEmptyString,
+        projectId: optionalNonEmptyString,
+      }),
+    },
+    async ({ ticketId, workspaceId, projectId }) => {
+      const query = new URLSearchParams();
+      if (workspaceId) query.set("workspaceId", workspaceId);
+      if (projectId) query.set("projectId", projectId);
+      const suffix = query.toString();
+      return run(() =>
+        client.json(
+          `/api/task/by-ticket-id/${encodeURIComponent(ticketId)}${suffix ? `?${suffix}` : ""}`,
+          { method: "GET" },
+        ),
+      );
+    },
+  );
+
+  registerTool(
     "create_task",
     {
       description: "Create a task in a project.",
@@ -275,6 +324,30 @@ export function registerTools(
     },
   );
 
+  registerTool(
+    "duplicate_task",
+    {
+      description:
+        "Duplicate a task in the same project, copying its fields and labels. Pass title to rename the copy.",
+      inputSchema: z.object({
+        taskId: nonEmptyString,
+        title: optionalNonEmptyString,
+      }),
+    },
+    async (args) => {
+      const body: Record<string, string> = {};
+      if (args.title !== undefined) {
+        body.title = args.title;
+      }
+      return run(() =>
+        client.json(`/api/task/duplicate/${encodeURIComponent(args.taskId)}`, {
+          method: "POST",
+          body: JSON.stringify(body),
+        }),
+      );
+    },
+  );
+
   const updateTaskSchema = z.object({
     taskId: nonEmptyString,
     title: optionalNonEmptyString,
@@ -288,7 +361,7 @@ export function registerTools(
     userId: nullableOptionalNonEmptyString,
   });
 
-  server.registerTool(
+  registerTool(
     "update_task",
     {
       description:
@@ -311,7 +384,7 @@ export function registerTools(
     },
   );
 
-  server.registerTool(
+  registerTool(
     "move_task",
     {
       description:
@@ -336,7 +409,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "update_task_status",
     {
       description: "Update only the status (column) of a task.",
@@ -354,7 +427,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "list_task_comments",
     {
       description: "List comments on a task.",
@@ -368,7 +441,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "create_task_comment",
     {
       description: "Add a comment to a task.",
@@ -386,7 +459,39 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
+    "update_task_comment",
+    {
+      description: "Update one of your comments on a task.",
+      inputSchema: z.object({
+        commentId: nonEmptyString,
+        content: nonEmptyString,
+      }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/comment/${encodeURIComponent(args.commentId)}`, {
+          method: "PUT",
+          body: JSON.stringify({ content: args.content }),
+        }),
+      ),
+  );
+
+  registerTool(
+    "delete_task_comment",
+    {
+      description: "Delete one of your comments from a task.",
+      inputSchema: z.object({ commentId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/comment/${encodeURIComponent(args.commentId)}`, {
+          method: "DELETE",
+        }),
+      ),
+  );
+
+  registerTool(
     "list_workspace_labels",
     {
       description: "List labels defined in a workspace.",
@@ -401,7 +506,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "create_label",
     {
       description:
@@ -427,7 +532,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "attach_label_to_task",
     {
       description: "Attach an existing label to a task.",
@@ -445,7 +550,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "detach_label_from_task",
     {
       description: "Detach a label from its current task.",
@@ -459,7 +564,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "create_task_relation",
     {
       description:
@@ -483,7 +588,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "get_task_relations",
     {
       description:
@@ -498,7 +603,7 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "delete_task_relation",
     {
       description: "Delete a task relation by its relation ID.",
@@ -512,27 +617,606 @@ export function registerTools(
       ),
   );
 
-  server.registerTool(
+  registerTool(
     "delete_label",
     {
       description:
-        "Delete a label by ID. Only task-associated labels can be deleted; workspace-level labels (taskId null) are rejected by the API.",
+        "Delete a task or workspace label by ID. Workspace-label cascades resume automatically; repeat the tool if pendingDeletion remains true.",
       inputSchema: z.object({ id: nonEmptyString }),
     },
     async (args) =>
       run(async () => {
-        const label = (await client.json(
-          `/api/label/${encodeURIComponent(args.id)}`,
-          { method: "GET" },
-        )) as { taskId?: string | null };
-        if (!label?.taskId) {
-          throw new Error(
-            "Label is not associated with a task and cannot be deleted (workspace-level labels are not deletable via this endpoint).",
-          );
+        let result: unknown;
+        const signal = AbortSignal.timeout(10_000);
+        // Bound work per tool call. The API persists the continuation boundary.
+        for (let page = 0; page < 100; page++) {
+          if (page > 0 && signal.aborted) break;
+          try {
+            result = await client.json(
+              `/api/label/${encodeURIComponent(args.id)}`,
+              { method: "DELETE", signal },
+            );
+          } catch (error) {
+            if (signal.aborted && result) break;
+            throw error;
+          }
+          if (
+            !result ||
+            typeof result !== "object" ||
+            !("pendingDeletion" in result) ||
+            !result.pendingDeletion
+          )
+            break;
         }
-        return client.json(`/api/label/${encodeURIComponent(args.id)}`, {
-          method: "DELETE",
-        });
+        return result;
       }),
+  );
+
+  registerTool(
+    "list_workspace_members",
+    {
+      description:
+        "List the members of a workspace. Use this to resolve the user ID an assignee tool expects.",
+      inputSchema: z.object({ workspaceId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(
+          `/api/workspace/${encodeURIComponent(args.workspaceId)}/members`,
+        ),
+      ),
+  );
+
+  registerTool(
+    "search",
+    {
+      description:
+        "Search across tasks, projects, workspaces, comments, and activities.",
+      inputSchema: z.object({
+        q: nonEmptyString.describe("Search query"),
+        type: z
+          .enum([
+            "all",
+            "tasks",
+            "projects",
+            "workspaces",
+            "comments",
+            "activities",
+          ])
+          .optional()
+          .describe("Restrict results to one kind. Defaults to all."),
+        workspaceId: optionalNonEmptyString.describe("Limit to one workspace"),
+        projectId: optionalNonEmptyString.describe("Limit to one project"),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(50)
+          .optional()
+          .describe("Maximum results, 1 to 50. Defaults to 20."),
+      }),
+    },
+    async (args) => {
+      const qs = new URLSearchParams({ q: args.q });
+      if (args.type) qs.set("type", args.type);
+      if (args.workspaceId) qs.set("workspaceId", args.workspaceId);
+      if (args.projectId) qs.set("projectId", args.projectId);
+      if (args.limit !== undefined) qs.set("limit", String(args.limit));
+      return run(() => client.json(`/api/search?${qs.toString()}`));
+    },
+  );
+
+  registerTool(
+    "list_project_columns",
+    {
+      description:
+        "List a project's columns. Their slugs are the values update_task_status and create_task accept as a status.",
+      inputSchema: z.object({ projectId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/column/${encodeURIComponent(args.projectId)}`),
+      ),
+  );
+
+  registerTool(
+    "list_project_custom_fields",
+    {
+      description:
+        "List a project's custom field definitions: id, name, type (text, number, date, dropdown, boolean, multiselect), required, options, and defaultValue.",
+      inputSchema: z.object({ projectId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(
+          `/api/custom-field/project/${encodeURIComponent(args.projectId)}`,
+        ),
+      ),
+  );
+
+  registerTool(
+    "get_task_custom_field_values",
+    {
+      description:
+        "List a task's custom field values with each field's name, type, and options. Fields without a value are omitted. Multiselect values are JSON array strings.",
+      inputSchema: z.object({ taskId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(
+          `/api/custom-field/task/${encodeURIComponent(args.taskId)}`,
+        ),
+      ),
+  );
+
+  registerTool(
+    "set_task_custom_field_value",
+    {
+      description:
+        "Set or clear one custom field value on a task. Get fieldId from list_project_custom_fields. Pass dates as YYYY-MM-DD, a dropdown value as one of its options, multiselect values as an array of options, and null to clear the value (required fields can't be cleared).",
+      inputSchema: z.object({
+        taskId: nonEmptyString,
+        fieldId: nonEmptyString,
+        value: z
+          .union([z.string(), z.number(), z.boolean(), z.array(z.string())])
+          .nullable()
+          .describe("New value, or null to clear it"),
+      }),
+    },
+    async (args) =>
+      run(() =>
+        client.json("/api/custom-field/value", {
+          method: "PUT",
+          body: JSON.stringify({
+            taskId: args.taskId,
+            fieldId: args.fieldId,
+            value: encodeCustomFieldValue(args.value),
+          }),
+        }),
+      ),
+  );
+
+  registerTool(
+    "delete_task",
+    {
+      description: "Delete a task by ID.",
+      inputSchema: z.object({ taskId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/task/${encodeURIComponent(args.taskId)}`, {
+          method: "DELETE",
+        }),
+      ),
+  );
+
+  registerTool(
+    "update_task_assignee",
+    {
+      description:
+        "Assign a task to a workspace member, or pass a null userId to unassign it.",
+      inputSchema: z.object({
+        taskId: nonEmptyString,
+        userId: nonEmptyString
+          .nullable()
+          .describe("Member user ID, or null to unassign"),
+      }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/task/assignee/${encodeURIComponent(args.taskId)}`, {
+          method: "PUT",
+          body: JSON.stringify({ userId: args.userId }),
+        }),
+      ),
+  );
+
+  registerTool(
+    "update_task_due_date",
+    {
+      description: "Set a task's due date. Omit dueDate to clear it.",
+      inputSchema: z.object({
+        taskId: nonEmptyString,
+        dueDate: optionalIsoDateTimeSchema,
+      }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/task/due-date/${encodeURIComponent(args.taskId)}`, {
+          method: "PUT",
+          body: JSON.stringify(
+            args.dueDate === undefined ? {} : { dueDate: args.dueDate },
+          ),
+        }),
+      ),
+  );
+
+  registerTool(
+    "update_task_recurrence",
+    {
+      description:
+        "Make a task repeat, or omit frequency to stop it repeating. When a repeating task moves into a final column, the next task is created in the first open column, due one step after the completed task's due date.",
+      inputSchema: z.object({
+        taskId: nonEmptyString,
+        frequency: z.enum(["daily", "weekly", "monthly", "yearly"]).optional(),
+        interval: z.number().int().min(1).max(99).default(1),
+        weekdays: z
+          .array(z.number().int().min(0).max(6))
+          .min(1)
+          .max(7)
+          .optional()
+          .describe(
+            "Weekly only: days to repeat on, 0 for Sunday to 6 for Saturday.",
+          ),
+        timeZone: nonEmptyString
+          .optional()
+          .describe(
+            "Required with frequency: the user's IANA time zone, such as Europe/Madrid. Weekdays and month ends are matched in this zone, so a wrong one moves the next task to another local day.",
+          ),
+      }),
+    },
+    async (args) => {
+      if (args.frequency && !args.timeZone)
+        return errorResult("timeZone is required with frequency");
+      return run(() =>
+        client.json(`/api/task/recurrence/${encodeURIComponent(args.taskId)}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            recurrence: args.frequency
+              ? {
+                  frequency: args.frequency,
+                  interval: args.interval,
+                  ...(args.weekdays ? { weekdays: args.weekdays } : {}),
+                  timeZone: args.timeZone,
+                }
+              : null,
+          }),
+        }),
+      );
+    },
+  );
+
+  registerTool(
+    "list_task_time_entries",
+    {
+      description: "List the time entries logged against a task.",
+      inputSchema: z.object({ taskId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/time-entry/task/${encodeURIComponent(args.taskId)}`),
+      ),
+  );
+
+  registerTool(
+    "get_time_entry",
+    {
+      description: "Get a single time entry by ID.",
+      inputSchema: z.object({ id: nonEmptyString }),
+    },
+    async (args) =>
+      run(() => client.json(`/api/time-entry/${encodeURIComponent(args.id)}`)),
+  );
+
+  registerTool(
+    "create_time_entry",
+    {
+      description:
+        "Log time against a task. Omit endTime to leave the entry running.",
+      inputSchema: z.object({
+        taskId: nonEmptyString,
+        startTime: isoDateTimeSchema,
+        endTime: optionalIsoDateTimeSchema,
+        description: optionalNonEmptyString,
+      }),
+    },
+    async (args) =>
+      run(() =>
+        client.json("/api/time-entry", {
+          method: "POST",
+          body: JSON.stringify({
+            taskId: args.taskId,
+            startTime: args.startTime,
+            ...(args.endTime ? { endTime: args.endTime } : {}),
+            ...(args.description ? { description: args.description } : {}),
+          }),
+        }),
+      ),
+  );
+
+  registerTool(
+    "update_time_entry",
+    {
+      description:
+        "Update a time entry. startTime is required; omitting endTime keeps the stored one. startTime cannot be later than the end time.",
+      inputSchema: z.object({
+        id: nonEmptyString,
+        startTime: isoDateTimeSchema,
+        endTime: optionalIsoDateTimeSchema,
+        description: optionalNonEmptyString,
+      }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/time-entry/${encodeURIComponent(args.id)}`, {
+          method: "PUT",
+          body: JSON.stringify({
+            startTime: args.startTime,
+            ...(args.endTime ? { endTime: args.endTime } : {}),
+            ...(args.description ? { description: args.description } : {}),
+          }),
+        }),
+      ),
+  );
+
+  registerTool(
+    "list_task_activity",
+    {
+      description: "List a task's activity history.",
+      inputSchema: z.object({ taskId: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/activity/${encodeURIComponent(args.taskId)}`),
+      ),
+  );
+
+  registerTool(
+    "list_notifications",
+    {
+      description: "List the signed-in user's notifications.",
+      inputSchema: z.object({}),
+    },
+    async () => run(() => client.json("/api/notification")),
+  );
+  // ===========================================================================
+  // Planner Solverkey additions: tools upstream Kaneo does not provide.
+  // ===========================================================================
+
+  registerTool(
+    "list_subtasks",
+    {
+      description:
+        "List the subtasks of a task (relations of type 'subtask' where it is the parent).",
+      inputSchema: z.object({ taskId: nonEmptyString }),
+    },
+    async (args) =>
+      run(async () => {
+        const relations = (await client.json(
+          `/api/task-relation/${encodeURIComponent(args.taskId)}`,
+        )) as Array<Record<string, unknown>>;
+        return relations.filter(
+          (rel) =>
+            rel.relationType === "subtask" && rel.sourceTaskId === args.taskId,
+        );
+      }),
+  );
+
+  registerTool(
+    "create_subtask",
+    {
+      description:
+        "Create a child task in a project and link it to a parent task as a subtask. Returns { task, relation }.",
+      inputSchema: z.object({
+        parentTaskId: nonEmptyString,
+        projectId: nonEmptyString,
+        title: nonEmptyString,
+        description: z.string().optional(),
+        priority: prioritySchema.optional(),
+        status: optionalNonEmptyString,
+        startDate: optionalIsoDateTimeSchema,
+        dueDate: optionalIsoDateTimeSchema,
+        userId: optionalNonEmptyString,
+      }),
+    },
+    async (args) =>
+      run(async () => {
+        const taskBody: Record<string, string> = {
+          title: args.title,
+          description: args.description ?? "",
+          priority: args.priority ?? "low",
+          status: args.status ?? "to-do",
+        };
+        if (args.startDate !== undefined) taskBody.startDate = args.startDate;
+        if (args.dueDate !== undefined) taskBody.dueDate = args.dueDate;
+        if (args.userId !== undefined) taskBody.userId = args.userId;
+        const childTask = (await client.json(
+          `/api/task/${encodeURIComponent(args.projectId)}`,
+          { method: "POST", body: JSON.stringify(taskBody) },
+        )) as { id?: string };
+        if (!childTask.id) {
+          throw new Error("Subtask creation: the new task returned no id.");
+        }
+        const relation = await client.json("/api/task-relation", {
+          method: "POST",
+          body: JSON.stringify({
+            sourceTaskId: args.parentTaskId,
+            targetTaskId: childTask.id,
+            relationType: "subtask",
+          }),
+        });
+        return { task: childTask, relation };
+      }),
+  );
+
+  registerTool(
+    "delete_subtask",
+    {
+      description:
+        "Unlink a subtask from its parent. Pass deleteTask=true to also delete the child task.",
+      inputSchema: z.object({
+        subtaskId: nonEmptyString.describe("ID of the child task"),
+        parentTaskId: nonEmptyString,
+        deleteTask: z.boolean().optional(),
+      }),
+    },
+    async (args) =>
+      run(async () => {
+        const relations = (await client.json(
+          `/api/task-relation/${encodeURIComponent(args.parentTaskId)}`,
+        )) as Array<{
+          id: string;
+          sourceTaskId: string;
+          targetTaskId: string;
+          relationType: string;
+        }>;
+        const rel = relations.find(
+          (r) =>
+            r.relationType === "subtask" &&
+            r.sourceTaskId === args.parentTaskId &&
+            r.targetTaskId === args.subtaskId,
+        );
+        const deletedRelation = rel
+          ? await client.json(
+              `/api/task-relation/${encodeURIComponent(rel.id)}`,
+              {
+                method: "DELETE",
+              },
+            )
+          : null;
+        const deletedTask =
+          args.deleteTask === true
+            ? await client.json(
+                `/api/task/${encodeURIComponent(args.subtaskId)}`,
+                { method: "DELETE" },
+              )
+            : null;
+        return { deletedRelation, deletedTask };
+      }),
+  );
+
+  registerTool(
+    "get_active_time_entry",
+    {
+      description:
+        "Get the signed-in user's running timer (with task title), or null.",
+      inputSchema: z.object({}),
+    },
+    async () => run(() => client.json("/api/time-entry/active")),
+  );
+
+  registerTool(
+    "start_timer",
+    {
+      description:
+        "Start the timer on a task. Any other running timer of the user is stopped first.",
+      inputSchema: z.object({
+        taskId: nonEmptyString,
+        description: z.string().optional(),
+      }),
+    },
+    async (args) =>
+      run(() =>
+        client.json("/api/time-entry/start", {
+          method: "POST",
+          body: JSON.stringify({
+            taskId: args.taskId,
+            ...(args.description !== undefined
+              ? { description: args.description }
+              : {}),
+          }),
+        }),
+      ),
+  );
+
+  registerTool(
+    "stop_timer",
+    {
+      description:
+        "Stop the signed-in user's running timer. Optionally pass a specific time entry id.",
+      inputSchema: z.object({ timeEntryId: optionalNonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json("/api/time-entry/stop", {
+          method: "POST",
+          body: JSON.stringify(
+            args.timeEntryId !== undefined ? { id: args.timeEntryId } : {},
+          ),
+        }),
+      ),
+  );
+
+  registerTool(
+    "delete_time_entry",
+    {
+      description: "Delete a time entry by its ID.",
+      inputSchema: z.object({ id: nonEmptyString }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(`/api/time-entry/${encodeURIComponent(args.id)}`, {
+          method: "DELETE",
+        }),
+      ),
+  );
+
+  registerTool(
+    "get_project_time_report",
+    {
+      description:
+        "Hours logged on a project by everyone, with the breakdown: total, per person (byUser), per task (byTask) and per person within each task (byTask[].byUser). Seconds and hours (2 decimals) are given. Optional date range filters on each entry's start time (from inclusive; a date-only `to` includes that whole day, UTC). Optional userId to count a single person. Set includeEntries to also get every time entry (date, person, task, description, duration). Running timers count up to now. To report on a whole workspace, call it for each project from list_projects.",
+      inputSchema: z.object({
+        projectId: nonEmptyString.describe("Project ID"),
+        from: optionalNonEmptyString.describe(
+          "Start of range: YYYY-MM-DD or ISO 8601 datetime",
+        ),
+        to: optionalNonEmptyString.describe(
+          "End of range: YYYY-MM-DD (inclusive) or ISO 8601 datetime (exclusive)",
+        ),
+        userId: optionalNonEmptyString.describe(
+          "Only count entries of this user (see list_workspace_members)",
+        ),
+        includeEntries: z
+          .boolean()
+          .optional()
+          .describe("Include the individual time entries"),
+      }),
+    },
+    async (args) => {
+      const qs = new URLSearchParams();
+      if (args.from) qs.set("from", args.from);
+      if (args.to) qs.set("to", args.to);
+      if (args.userId) qs.set("userId", args.userId);
+      if (args.includeEntries === true) qs.set("includeEntries", "true");
+      const query = qs.toString();
+      return run(() =>
+        client.json(
+          `/api/time-entry/project/${encodeURIComponent(args.projectId)}/summary${query ? `?${query}` : ""}`,
+        ),
+      );
+    },
+  );
+
+  registerTool(
+    "update_project_due_date",
+    {
+      description:
+        "Set or clear a project's due date (overrides the date derived from its tasks). Pass null to clear.",
+      inputSchema: z.object({
+        projectId: nonEmptyString,
+        dueDate: nullableOptionalIsoDateTimeSchema,
+      }),
+    },
+    async (args) =>
+      run(() =>
+        client.json(
+          `/api/project/${encodeURIComponent(args.projectId)}/due-date`,
+          {
+            method: "PUT",
+            body: JSON.stringify({ dueDate: args.dueDate ?? null }),
+          },
+        ),
+      ),
+  );
+
+  registerTool(
+    "list_my_tasks",
+    {
+      description:
+        "List every task assigned to the signed-in user across all accessible workspaces (excludes archived projects). Useful to find what to work on next or to switch the running timer.",
+      inputSchema: z.object({}),
+    },
+    async () => run(() => client.json("/api/task/me")),
   );
 }
