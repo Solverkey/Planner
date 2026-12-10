@@ -18,7 +18,7 @@ function useChangePassword() {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to change password");
+        throw new Error(error.message || "Error al cambiar la contraseña");
       }
 
       return data;

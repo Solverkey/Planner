@@ -23,6 +23,7 @@ import { LabelChips } from "@/components/task-chips/label-chips";
 import { PriorityChip } from "@/components/task-chips/priority-chip";
 import { SubtasksChip } from "@/components/task-chips/subtasks-chip";
 import { taskChipClass } from "@/components/task-chips/task-chip-class";
+import { TimeLoggedChip } from "@/components/task-chips/time-logged-chip";
 import { useTaskCardFields } from "@/components/custom-fields/use-task-card-fields";
 import { useDeleteTask } from "@/hooks/mutations/task/use-delete-task";
 import useActiveWorkspace from "@/hooks/queries/workspace/use-active-workspace";
@@ -214,6 +215,12 @@ function TaskCardContent({
                   max={2}
                   className="contents"
                 />
+                <TimeLoggedChip task={task} />
+              </div>
+            )}
+            {taskIsCompleted && (
+              <div className="mt-2.5 flex flex-wrap items-center gap-1 empty:hidden">
+                <TimeLoggedChip task={task} />
               </div>
             )}
           </div>

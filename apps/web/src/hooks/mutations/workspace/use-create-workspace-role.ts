@@ -21,7 +21,7 @@ function useCreateWorkspaceRole() {
         permission,
       });
       if (error) {
-        throw new Error(error.message || "Failed to create role");
+        throw new Error(error.message || "Error al crear el rol");
       }
       return data;
     },

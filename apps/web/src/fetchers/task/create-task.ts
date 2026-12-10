@@ -21,7 +21,9 @@ async function createTask(
   recurrence?: CreateTaskRequest["recurrence"],
 ) {
   if (!projectId) {
-    throw new Error("No project selected for task creation");
+    throw new Error(
+      "No se ha seleccionado ningún proyecto para crear la tarea",
+    );
   }
 
   const response = await client.task[":projectId"].$post({

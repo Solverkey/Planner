@@ -6,6 +6,7 @@ import MobileProjectNav from "@/components/common/header/mobile-project-nav";
 import ProjectCrumbSelect from "@/components/common/header/project-crumb-select";
 import WorkspaceCrumbSelect from "@/components/common/header/workspace-crumb-select";
 import Layout from "@/components/common/layout";
+import ProjectTimeSummaryButton from "@/components/project/project-time-summary-button";
 import { ProjectScopeToggle } from "@/components/project/views/project-scope-toggle";
 import {
   PROJECT_ROUTE_PATHS,
@@ -161,6 +162,7 @@ export default function ProjectLayout({
             )}
             {summary}
             <div className="ml-auto flex shrink-0 items-center gap-1">
+              <ProjectTimeSummaryButton projectId={projectId} />
               {toolbar}
             </div>
           </div>

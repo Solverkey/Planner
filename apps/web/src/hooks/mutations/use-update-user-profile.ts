@@ -18,7 +18,9 @@ function useUpdateUserProfile() {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to update user profile");
+        throw new Error(
+          error.message || "Error al actualizar el perfil de usuario",
+        );
       }
 
       return data;

@@ -12,6 +12,7 @@ function useStopTimeEntry() {
   return useMutation({
     mutationFn: ({ id }: StopTimeEntryVariables = {}) => stopTimeEntry({ id }),
     onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["project-time-summary"] });
       queryClient.invalidateQueries({ queryKey: ["time-entry", "active"] });
       if (variables?.taskId) {
         queryClient.invalidateQueries({

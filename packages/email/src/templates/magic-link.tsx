@@ -84,6 +84,16 @@ const messages = {
       "你可以忽略這封郵件。沒有開啟此連結，任何人都無法進入你的帳號。Kaneo 絕不會要求你轉寄此連結。",
     footer: "Kaneo 安全性通知",
   },
+  es: {
+    preview: "Inicia sesión en Planner Solverkey",
+    title: "Tu enlace seguro de inicio de sesión",
+    subtitle:
+      "Usa este enlace para continuar a tu espacio de trabajo de Planner Solverkey.",
+    cta: "Iniciar sesión en Planner Solverkey",
+    expiry: "Por seguridad, este enlace caduca en 5 minutos.",
+    ignore: "Si no lo has solicitado, puedes ignorar este correo.",
+    footer: "Correo de seguridad de Planner Solverkey",
+  },
 } as const;
 
 const MagicLinkEmail = ({

@@ -9,6 +9,7 @@ function useStartTimeEntry() {
   return useMutation({
     mutationFn: (data: StartTimeEntryRequest) => startTimeEntry(data),
     onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({ queryKey: ["project-time-summary"] });
       queryClient.invalidateQueries({
         queryKey: ["time-entries", variables.taskId],
       });

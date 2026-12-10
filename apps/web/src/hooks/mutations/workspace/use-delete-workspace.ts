@@ -13,7 +13,9 @@ function useDeleteWorkspace() {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to delete workspace");
+        throw new Error(
+          error.message || "Error al eliminar el espacio de trabajo",
+        );
       }
 
       return data;

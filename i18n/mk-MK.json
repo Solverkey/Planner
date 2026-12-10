@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Planner Solverkey",
+		"appName": "Kaneo",
 		"actions": {
 			"cancel": "Откажи",
 			"close": "Затвори",
@@ -13,7 +13,9 @@
 			"filter": "Филтрирај"
 		},
 		"a11y": {
-			"toggleSidebar": "Вклучи/исклучи странична лента"
+			"toggleSidebar": "Вклучи/исклучи странична лента",
+			"loading": "Loading",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Странична лента",
@@ -96,7 +98,7 @@
 				"errorToast": "Неуспешно креирање на проект"
 			},
 			"createWorkspace": {
-				"breadcrumbKaneo": "PLANNER SOLVERKEY",
+				"breadcrumbKaneo": "KANEO",
 				"title": "Креирај нов работен простор",
 				"description": "Креирај нов работен простор со внесување на име.",
 				"namePlaceholder": "Име на работен простор",
@@ -180,8 +182,8 @@
 			"guestError": "Неуспешна најава како гостин",
 			"errors": {
 				"account_not_linked": "Овој идентитет не можеше да се поврзе со постоечката сметка. Најави се преку е-пошта за да ја потврдиш сметката, па обиди се повторно со SSO. Ако најавата преку е-пошта не е достапна, контактирај го твојот администратор.",
-				"oauth_code_verification_failed": "OAuth verification failed. Please try again.",
-				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registration is currently disabled. You need a valid invitation to create an account.",
+				"oauth_code_verification_failed": "OAuth верификацијата не успеа. Обиди се повторно.",
+				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Регистрацијата е моментално оневозможена. Потребна ти е валидна покана за да креираш сметка.",
 				"use_a_permanent_email_address_disposable_addresses_cannot_create_accounts_": "Користи трајна адреса за е-пошта. Со привремени адреси не може да се креираат сметки."
 			},
 			"instanceStatusError": "Не можеше да се воспостави врска со серверот. Обиди се повторно за момент.",
@@ -329,11 +331,10 @@
 			"loadFailed": {
 				"title": "Поканата не можеше да се вчита",
 				"description": "Провери ја врската и освежи ја страницата."
-			},
-			"inviteBodySignedOut": "<inviter>{{inviterName}}</inviter> те покани да се приклучиш на нивниот работен простор на Planner Solverkey."
+			}
 		},
 		"onboarding": {
-			"pageTitle": "Добредојде на Planner Solverkey",
+			"pageTitle": "Добредојде на Kaneo",
 			"workspaceName": "Име на работен простор",
 			"workspaceNamePlaceholder": "пр. Acme Inc, Мојот тим",
 			"toast": {
@@ -607,22 +608,12 @@
 				"title": "Delete account",
 				"sessionTooOld": "For security, sign out and sign back in before deleting your account."
 			},
-			"emailHint": "Со оваа адреса се најавуваш.",
-			"photo": {
-				"change": "Change photo",
-				"error": "Failed to update profile photo",
-				"hint": "Square image, up to 5 MB. It is resized automatically.",
-				"invalidType": "Please choose an image file",
-				"remove": "Remove photo",
-				"removed": "Profile photo removed",
-				"tooLarge": "Image is too large (max 5 MB)",
-				"updated": "Profile photo updated"
-			}
+			"emailHint": "Со оваа адреса се најавуваш."
 		},
 		"notificationsPage": {
 			"pageTitle": "Известувања",
 			"title": "Известувања",
-			"subtitle": "Choose how Planner Solverkey delivers your account notifications and which channels to use.",
+			"subtitle": "За што те известува Kaneo и каде.",
 			"statusConnected": "Connected",
 			"statusPaused": "Paused",
 			"emailTitle": "Email",
@@ -655,7 +646,7 @@
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
 			"webhookSecretPlaceholder": "Опционална заедничка тајна",
 			"webhookSecretHintConfigured": "Тајна за потпис веќе е конфигурирана ({{masked}}). Внеси нова за да ја замениш.",
-			"webhookSecretHintOptional": "Optional. Planner Solverkey signs the request body when a secret is set.",
+			"webhookSecretHintOptional": "Kaneo го потпишува телото на барањето кога е поставена тајна.",
 			"connectWebhook": "Поврзи webhook",
 			"allProjects": "All projects",
 			"noProjectsInWorkspace": "Сè уште нема достапни проекти за овој работен простор.",
@@ -742,7 +733,7 @@
 		},
 		"preferencesPage": {
 			"title": "Преференции",
-			"subtitle": "Прилагоди го твоето Planner Solverkey искуство.",
+			"subtitle": "Како Kaneo изгледа и работи за тебе.",
 			"appearanceTitle": "Општо",
 			"theme": "Тема",
 			"selectTheme": "Избери тема",
@@ -794,8 +785,7 @@
 			"keysNote": "Клучот може да прави сè што можеш и ти. Избриши ги клучевите што повеќе не ги користиш.",
 			"keysTitle": "Клучеви",
 			"loadError": "Не може да се вчитаат API клучевите. Обиди се повторно.",
-			"newKey": "Нов клуч",
-			"apiKeysCardDescription": "Креирај и управувај со API клучеви за програмски пристап до Planner Solverkey."
+			"newKey": "Нов клуч"
 		},
 		"apiKey": {
 			"createdModal": {
@@ -816,7 +806,7 @@
 			},
 			"createDialog": {
 				"title": "Нов API клуч",
-				"description": "Креирај нов API клуч за програмски пристап до Planner Solverkey API.",
+				"description": "Клучот може да прави сè што можеш и ти.",
 				"nameLabel": "Име",
 				"namePlaceholder": "Мојот API клуч",
 				"nameDescription": "За да запомниш каде се користи.",
@@ -1032,12 +1022,12 @@
 				"removeError": "Неуспешно отстранување на GitHub интеграцијата",
 				"issuesImported": "Issues се успешно увезени",
 				"importError": "Неуспешен увоз на issues",
-				"commentOnEnabled": "Planner Solverkey ќе коментира со линк до задачата на новите issues",
+				"commentOnEnabled": "Kaneo ќе коментира со линк до задачата на новите issues",
 				"commentOnDisabled": "Коментарите со линк до задачата на новите issues се исклучени",
 				"settingsUpdateError": "Неуспешно ажурирање на GitHub интеграцијата"
 			},
-			"commentTaskLinkTitle": "Коментирај Planner Solverkey линк на нови issues",
-			"commentTaskLinkHint": "Кога е вклучено, Planner Solverkey објавува коментар на секој нов GitHub issue со линк до задачата.",
+			"commentTaskLinkTitle": "Коментирај Kaneo линк на нови issues",
+			"commentTaskLinkHint": "За луѓето на GitHub да можат брзо да стигнат до задачата.",
 			"updatePermissions": "Ажурирај дозволи",
 			"installGithubApp": "Инсталирај GitHub апликација",
 			"importSectionHint": "Увези ги отворените issues од репозиториумот како задачи.",
@@ -1073,12 +1063,12 @@
 				"removeError": "Неуспешно отстранување на Gitea интеграцијата",
 				"issuesImported": "Issues се успешно увезени",
 				"importError": "Неуспешен увоз на issues",
-				"commentOnEnabled": "Planner Solverkey will comment with a task link on new issues",
+				"commentOnEnabled": "Kaneo ќе коментира со линк до задачата на новите issues",
 				"commentOnDisabled": "Коментарите со линк до задачата на новите issues се исклучени",
 				"settingsUpdateError": "Неуспешно ажурирање на Gitea интеграцијата"
 			},
-			"commentTaskLinkTitle": "Comment Planner Solverkey link on new issues",
-			"commentTaskLinkHint": "When enabled, Planner Solverkey posts a comment on each new issue with a link to the task.",
+			"commentTaskLinkTitle": "Коментирај Kaneo линк на нови issues",
+			"commentTaskLinkHint": "За луѓето на Gitea да можат брзо да стигнат до задачата.",
 			"webhookHint": "Додај го овој webhook во поставките на репозиториумот за промените да се враќаат во Kaneo.",
 			"baseUrlLabel": "Gitea URL",
 			"tokenLabel": "Личен пристапен токен",
@@ -1144,10 +1134,10 @@
 			},
 			"webhookLabel": "URL на endpoint",
 			"webhookPlaceholder": "https://example.com/webhooks/kaneo",
-			"webhookHint": "Planner Solverkey испраќа POST барања со JSON за секој овозможен настан.",
+			"webhookHint": "Kaneo испраќа POST барања со JSON за секој овозможен настан.",
 			"secretLabel": "Тајна за потпис",
 			"secretPlaceholder": "Заедничка тајна",
-			"secretHint": "Опционално. Ако е поставена, Planner Solverkey го потпишува телото на барањето и го испраќа hex-от во X-Kaneo-Signature.",
+			"secretHint": "Kaneo го потпишува секое барање со неа и го испраќа дајџестот во заглавието X-Kaneo-Signature.",
 			"secretHintConfigured": "Тековна тајна: {{secret}}. Залепи нова за да ја замениш.",
 			"eventsTitle": "Кога да се испраќа",
 			"events": {
@@ -1199,8 +1189,7 @@
 			"chatLabelPlaceholder": "Тимски ажурирања",
 			"connect": "Поврзи Telegram",
 			"botTokenSavedPlaceholder": "Зачувано. Залепи нов токен за да го замениш.",
-			"loadError": "Не може да се вчитаат поставките за Telegram.",
-			"chatLabelHint": "Опционална ознака за твоја референца во Planner Solverkey."
+			"loadError": "Не може да се вчитаат поставките за Telegram."
 		},
 		"repositoryBrowser": {
 			"title": "Избери репозиториум",
@@ -1257,9 +1246,7 @@
 			"dontMove": "Не преместувај",
 			"emptyDescription": "Автоматизациите бараат поврзан GitHub, Gitea или GitLab репозиториум.",
 			"emptyTitle": "Нема поврзани репозиториуми",
-			"openIntegrations": "Отвори интеграции",
-			"giteaHeading": "Gitea",
-			"giteaHint": "When a Gitea webhook event occurs, move the linked task to a column."
+			"openIntegrations": "Отвори интеграции"
 		},
 		"externalLinks": {
 			"resources": "Ресурси",
@@ -3086,8 +3073,8 @@
 				"contentWithoutTask": "Следењето на време е започнато на задача"
 			},
 			"task_mention": {
-				"title": "{{mentionerName}} mentioned you",
-				"content": "{{mentionerName}} mentioned you in: {{taskTitle}}"
+				"title": "{{mentionerName}} те спомна",
+				"content": "{{mentionerName}} те спомна во: {{taskTitle}}"
 			},
 			"task_comment": {
 				"title": "{{commenterName}} коментираше на твојата задача",
@@ -3101,17 +3088,17 @@
 				"title": "Задачата е задоцнета",
 				"content": "{{taskTitle}} го помина крајниот рок"
 			},
-			"task_due_date_changed": {
-				"content": "Task \"{{taskTitle}}\" due date was updated",
-				"title": "Task due date changed"
+			"task_title_changed": {
+				"title": "Task title changed",
+				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\""
 			},
 			"task_priority_changed": {
-				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\"",
-				"title": "Task priority changed"
+				"title": "Task priority changed",
+				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\""
 			},
-			"task_title_changed": {
-				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\"",
-				"title": "Task title changed"
+			"task_due_date_changed": {
+				"title": "Task due date changed",
+				"content": "Task \"{{taskTitle}}\" due date was updated"
 			}
 		},
 		"reminderLeadTime": {
@@ -3443,7 +3430,7 @@
 			"types": {
 				"blocks": "блокира",
 				"related": "е поврзана со",
-				"blocked_by": "blocked by"
+				"blocked_by": "блокирана од"
 			},
 			"blockedBy": "Блокирана од",
 			"parentPlaceholder": "Постави матична задача…"
@@ -3871,7 +3858,7 @@
 			"afterDue": "{{date}} е по рокот"
 		},
 		"timeTracking": {
-			"empty": "No time entries yet. Press Start to begin tracking.",
+			"empty": "Сè уште нема забележано време.",
 			"loadError": "Неуспешно вчитување на временските записи.",
 			"retry": "Обиди се повторно",
 			"running": "Во тек",
@@ -3879,108 +3866,83 @@
 			"startError": "Неуспешно стартување на тајмерот.",
 			"stop": "Запри го тајмерот",
 			"stopError": "Неуспешно запирање на тајмерот.",
-			"title": "Time tracking",
-			"unknownUser": "Unknown user",
+			"title": "Следење на време",
+			"unknownUser": "Непознат",
 			"durationSeconds": "{{seconds, number}} с",
 			"durationMinutes": "{{minutes, number}} мин",
 			"durationHoursMinutes": "{{hours, number}} ч {{minutes, number}} мин",
-			"actions": {
-				"pause": "Pause",
-				"start": "Start",
-				"switchAndStart": "Switch & start"
-			},
-			"deleteEntry": "Delete entry",
-			"floating": {
-				"activeTask": "Active task",
-				"ariaLabel": "Active time tracker",
-				"ariaPause": "Pause timer",
-				"ariaSwitch": "Switch task",
-				"empty": {
-					"noMatches": "No matching tasks",
-					"noTasks": "No other tasks assigned to you"
-				},
-				"openTask": "Open active task",
-				"searchPlaceholder": "Search your tasks…",
-				"switchTask": "Switch task"
-			},
 			"live": "live",
-			"loadingEntries": "Loading entries…",
-			"toast": {
-				"deleteFailed": "Failed to delete time entry",
-				"entryDeleted": "Time entry deleted",
-				"paused": "Timer paused",
-				"pauseFailed": "Failed to pause timer",
-				"started": "Timer started",
-				"switched": "Switched timer to this task",
-				"switchedShort": "Switched timer",
-				"switchFailed": "Failed to switch timer",
-				"updateFailed": "Failed to update timer"
-			},
-			"tooltip": {
-				"pause": "Pause the timer",
-				"start": "Start tracking time on this task",
-				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
-			},
 			"trackingOn": "tracking on {{title}}",
+			"loadingEntries": "Loading entries…",
+			"deleteEntry": "Delete entry",
 			"manual": {
-				"descriptionLabel": "Description",
-				"descriptionPlaceholder": "What did you work on? (optional)",
-				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
-				"dialogTitle": "Add manual time entry",
-				"durationLabel": "Duration",
-				"endLabel": "End",
-				"errors": {
-					"endBeforeStart": "End time must be after start time.",
-					"future": "Start and end time cannot be in the future.",
-					"missingTimes": "Please set both start and end times."
-				},
 				"openLabel": "Add manual entry",
 				"openTooltip": "Add a time entry manually",
+				"dialogTitle": "Add manual time entry",
+				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
 				"startLabel": "Start",
+				"endLabel": "End",
+				"descriptionLabel": "Description",
+				"descriptionPlaceholder": "What did you work on? (optional)",
+				"durationLabel": "Duration",
 				"submit": "Add entry",
+				"errors": {
+					"missingTimes": "Please set both start and end times.",
+					"endBeforeStart": "End time must be after start time.",
+					"future": "Start and end time cannot be in the future."
+				},
 				"toast": {
-					"failed": "Failed to add time entry",
-					"success": "Time entry added"
+					"success": "Time entry added",
+					"failed": "Failed to add time entry"
 				}
 			},
-			"project": {
-				"noPendingTask": "No pending tasks to track",
-				"start": "Track",
-				"startedOnTask": "Tracking time on \"{{title}}\"",
-				"startTooltip": "Start tracking the next pending task: {{title}}"
-			}
-		},
-		"myTasks": {
-			"aria": {
-				"pauseTimer": "Pause timer",
-				"startTimer": "Start timer"
-			},
-			"empty": {
-				"description": "When you get assigned to tasks in this workspace they will show up here, grouped by project.",
-				"title": "No tasks assigned to you"
-			},
-			"filter": {
-				"hideCompleted": "Hide completed",
-				"noMatches": "No tasks match the current filter.",
-				"showCompleted": "Show completed"
-			},
-			"pageTitle": "My tasks",
-			"summary": {
-				"across": "across",
-				"projects_one": "{{count}} project",
-				"projects_other": "{{count}} projects",
-				"tasks_one": "{{count}} task",
-				"tasks_other": "{{count}} tasks"
-			},
-			"tooltip": {
+			"actions": {
+				"start": "Start",
 				"pause": "Pause",
-				"start": "Start timer",
 				"switchAndStart": "Switch & start"
 			},
-			"untitledProject": "Untitled project",
-			"sort": {
-				"date": "Date",
-				"datePriority": "Date & priority"
+			"tooltip": {
+				"start": "Start tracking time on this task",
+				"pause": "Pause the timer",
+				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
+			},
+			"toast": {
+				"started": "Timer started",
+				"paused": "Timer paused",
+				"switched": "Switched timer to this task",
+				"switchedShort": "Switched timer",
+				"entryDeleted": "Time entry deleted",
+				"updateFailed": "Failed to update timer",
+				"pauseFailed": "Failed to pause timer",
+				"switchFailed": "Failed to switch timer",
+				"deleteFailed": "Failed to delete time entry"
+			},
+			"floating": {
+				"ariaLabel": "Active time tracker",
+				"openTask": "Open active task",
+				"activeTask": "Active task",
+				"switchTask": "Switch task",
+				"searchPlaceholder": "Search your tasks…",
+				"empty": {
+					"noTasks": "No other tasks assigned to you",
+					"noMatches": "No matching tasks"
+				},
+				"ariaPause": "Pause timer",
+				"ariaSwitch": "Switch task"
+			},
+			"project": {
+				"start": "Track",
+				"startTooltip": "Start tracking the next pending task: {{title}}",
+				"noPendingTask": "No pending tasks to track",
+				"startedOnTask": "Tracking time on \"{{title}}\""
+			},
+			"summary": {
+				"byTask": "By task",
+				"byUser": "By person",
+				"empty": "No hours logged yet",
+				"loading": "Loading hours…",
+				"taskTotal": "Hours logged on this task",
+				"title": "Project hours"
 			}
 		}
 	},
@@ -4040,7 +4002,7 @@
 			"noDueDate": "Без краен рок",
 			"reorderHandle": "Прередување на проектот",
 			"reorderError": "Прередувањето на проектите не успеа",
-			"emptyDescriptionReadOnly": "There are no projects in this workspace yet. Ask an admin to create one.",
+			"emptyDescriptionReadOnly": "Сè уште нема проекти во овој работен простор. Замоли администратор да креира еден.",
 			"unavailable": {
 				"backToWorkspace": "Back to workspace",
 				"noAccessDescription": "Ask a workspace admin to give you access.",
@@ -4150,7 +4112,7 @@
 			"owner": "Сопственик",
 			"admin": "Администратор",
 			"member": "Член",
-			"viewer": "Viewer"
+			"viewer": "Прегледувач"
 		},
 		"members": {
 			"pageTitle": "Членови",
@@ -4200,8 +4162,8 @@
 			"cancelInviteSuccess": "Поканата е успешно откажана",
 			"cancelInviteError": "Неуспешно откажување на покана",
 			"ariaInvitationActions": "Акции за поканата",
-			"roleUpdateSuccess": "Role updated",
-			"roleUpdateError": "Failed to update role"
+			"roleUpdateSuccess": "Улогата е ажурирана",
+			"roleUpdateError": "Неуспешно ажурирање на улогата"
 		},
 		"projectAccess": {
 			"allProjects": "All projects",

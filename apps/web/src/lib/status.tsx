@@ -12,8 +12,8 @@ export function getStatusIcon(status: "active" | "pending") {
 export function getStatusText(status: "active" | "pending") {
   switch (status) {
     case "active":
-      return "Active";
+      return "Activo";
     case "pending":
-      return "Pending";
+      return "Pendiente";
   }
 }

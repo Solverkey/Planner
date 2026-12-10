@@ -87,6 +87,16 @@ const messages = {
       "你可以忽略這封郵件。沒有這組驗證碼，任何人都無法進入你的帳號。Kaneo 絕不會要求你分享驗證碼。",
     footer: "Kaneo 安全性通知",
   },
+  es: {
+    preview: "Tu código de verificación de Planner Solverkey",
+    title: "Tu código de verificación",
+    subtitle:
+      "Introduce este código de un solo uso para terminar de iniciar sesión.",
+    code: "es tu código de verificación de Planner Solverkey.",
+    expiry: "Este código caduca en 15 minutos.",
+    ignore: "Si no lo has solicitado, puedes ignorar este correo.",
+    footer: "Correo de seguridad de Planner Solverkey",
+  },
 } as const;
 
 const OtpEmail = ({

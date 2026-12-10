@@ -1,5 +1,8 @@
 import i18n from "i18next";
-import { DEFAULT_COLUMNS } from "@/constants/columns";
+import {
+  DEFAULT_COLUMNS,
+  LEGACY_DEFAULT_COLUMN_NAMES,
+} from "@/constants/columns";
 
 export function getStatusLabel(status: string) {
   return i18n.t(`tasks:status.${status}`, {
@@ -13,7 +16,10 @@ export function getStatusDisplayLabel(status: string, columnName?: string) {
   )?.name;
 
   if (columnName) {
-    if (defaultName && columnName === defaultName) {
+    if (
+      (defaultName && columnName === defaultName) ||
+      LEGACY_DEFAULT_COLUMN_NAMES[status] === columnName
+    ) {
       return getStatusLabel(status);
     }
 

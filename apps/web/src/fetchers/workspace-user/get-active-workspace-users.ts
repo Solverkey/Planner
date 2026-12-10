@@ -14,7 +14,9 @@ async function getActiveWorkspaceUsers({
   });
 
   if (error) {
-    throw new Error(error.message || "Failed to fetch workspace users");
+    throw new Error(
+      error.message || "Error al obtener los miembros del espacio de trabajo",
+    );
   }
 
   return data || [];

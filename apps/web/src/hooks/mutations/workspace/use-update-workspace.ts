@@ -54,7 +54,9 @@ function useUpdateWorkspace() {
       });
 
       if (error) {
-        throw new Error(error.message || "Failed to update workspace");
+        throw new Error(
+          error.message || "Error al actualizar el espacio de trabajo",
+        );
       }
 
       return data;

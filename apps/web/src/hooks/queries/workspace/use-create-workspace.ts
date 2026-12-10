@@ -50,7 +50,7 @@ function useCreateWorkspace() {
         }
 
         const createError = new Error(
-          error.message || "Failed to create workspace",
+          error.message || "Error al crear el espacio de trabajo",
         );
 
         if (slug || !isWorkspaceSlugCollisionError(createError)) {
@@ -63,7 +63,7 @@ function useCreateWorkspace() {
         ]);
       }
 
-      throw new Error("Failed to create workspace");
+      throw new Error("Error al crear el espacio de trabajo");
     },
   });
 }

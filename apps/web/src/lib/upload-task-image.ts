@@ -63,7 +63,7 @@ export async function uploadTaskImage({
   });
 
   if (!response.ok) {
-    throw new Error("Failed to upload file to storage.");
+    throw new Error("Error al subir el archivo al almacenamiento.");
   }
 
   const asset = await finalizeImageUpload({

@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Planner Solverkey",
+		"appName": "Kaneo",
 		"actions": {
 			"cancel": "Ακύρωση",
 			"close": "Κλείσιμο",
@@ -13,7 +13,9 @@
 			"filter": "Φίλτρο"
 		},
 		"a11y": {
-			"toggleSidebar": "Εναλλαγή πλαϊνής μπάρας"
+			"toggleSidebar": "Εναλλαγή πλαϊνής μπάρας",
+			"loading": "Loading",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Πλαϊνή μπάρα",
@@ -96,7 +98,7 @@
 				"errorToast": "Αποτυχία δημιουργίας έργου"
 			},
 			"createWorkspace": {
-				"breadcrumbKaneo": "PLANNER SOLVERKEY",
+				"breadcrumbKaneo": "KANEO",
 				"title": "Δημιουργία νέου χώρου εργασίας",
 				"description": "Δημιουργήστε έναν νέο χώρο εργασίας ορίζοντας ένα όνομα.",
 				"namePlaceholder": "Όνομα χώρου εργασίας",
@@ -180,8 +182,8 @@
 			"guestError": "Αποτυχία σύνδεσης ως επισκέπτης",
 			"errors": {
 				"account_not_linked": "Αυτή η ταυτότητα δεν ήταν δυνατό να συνδεθεί με τον υπάρχοντα λογαριασμό. Συνδεθείτε με email για να επαληθεύσετε τον λογαριασμό και έπειτα δοκιμάστε ξανά το SSO. Αν η σύνδεση με email δεν είναι διαθέσιμη, επικοινωνήστε με τον διαχειριστή σας.",
-				"oauth_code_verification_failed": "OAuth verification failed. Please try again.",
-				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registration is currently disabled. You need a valid invitation to create an account.",
+				"oauth_code_verification_failed": "Η επαλήθευση OAuth απέτυχε. Δοκιμάστε ξανά.",
+				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Η εγγραφή είναι προς το παρόν απενεργοποιημένη. Χρειάζεστε έγκυρη πρόσκληση για να δημιουργήσετε λογαριασμό.",
 				"use_a_permanent_email_address_disposable_addresses_cannot_create_accounts_": "Χρησιμοποιήστε μια μόνιμη διεύθυνση email. Με προσωρινές διευθύνσεις δεν μπορούν να δημιουργηθούν λογαριασμοί."
 			},
 			"instanceStatusError": "Δεν ήταν δυνατή η επικοινωνία με τον διακομιστή. Δοκιμάστε ξανά σε λίγο.",
@@ -329,11 +331,10 @@
 			"loadFailed": {
 				"title": "Δεν ήταν δυνατή η φόρτωση της πρόσκλησης",
 				"description": "Ελέγξτε τη σύνδεσή σας και ανανεώστε τη σελίδα."
-			},
-			"inviteBodySignedOut": "Ο/Η <inviter>{{inviterName}}</inviter> σας προσκάλεσε να συμμετάσχετε στον χώρο εργασίας του/της στο Planner Solverkey."
+			}
 		},
 		"onboarding": {
-			"pageTitle": "Καλώς ήρθατε στο Planner Solverkey",
+			"pageTitle": "Καλώς ήρθατε στο Kaneo",
 			"workspaceName": "Όνομα χώρου εργασίας",
 			"workspaceNamePlaceholder": "π.χ. Acme Inc, My Team",
 			"toast": {
@@ -607,22 +608,12 @@
 				"title": "Delete account",
 				"sessionTooOld": "For security, sign out and sign back in before deleting your account."
 			},
-			"emailHint": "Συνδέεστε με αυτήν τη διεύθυνση.",
-			"photo": {
-				"change": "Change photo",
-				"error": "Failed to update profile photo",
-				"hint": "Square image, up to 5 MB. It is resized automatically.",
-				"invalidType": "Please choose an image file",
-				"remove": "Remove photo",
-				"removed": "Profile photo removed",
-				"tooLarge": "Image is too large (max 5 MB)",
-				"updated": "Profile photo updated"
-			}
+			"emailHint": "Συνδέεστε με αυτήν τη διεύθυνση."
 		},
 		"notificationsPage": {
 			"pageTitle": "Ειδοποιήσεις",
 			"title": "Ειδοποιήσεις",
-			"subtitle": "Choose how Planner Solverkey delivers your account notifications and which channels to use.",
+			"subtitle": "Για τι σας ειδοποιεί το Kaneo και πού.",
 			"statusConnected": "Connected",
 			"statusPaused": "Paused",
 			"emailTitle": "Email",
@@ -655,7 +646,7 @@
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
 			"webhookSecretPlaceholder": "Προαιρετικό κοινόχρηστο μυστικό",
 			"webhookSecretHintConfigured": "Ένα μυστικό υπογραφής έχει ήδη ρυθμιστεί ({{masked}}). Εισαγάγετε νέο για να το αντικαταστήσετε.",
-			"webhookSecretHintOptional": "Optional. Planner Solverkey signs the request body when a secret is set.",
+			"webhookSecretHintOptional": "Το Kaneo υπογράφει το σώμα του αιτήματος όταν έχει οριστεί μυστικό.",
 			"connectWebhook": "Σύνδεση webhook",
 			"allProjects": "All projects",
 			"noProjectsInWorkspace": "Δεν υπάρχουν ακόμα διαθέσιμα έργα για αυτόν τον χώρο εργασίας.",
@@ -742,7 +733,7 @@
 		},
 		"preferencesPage": {
 			"title": "Προτιμήσεις",
-			"subtitle": "Προσαρμόστε την εμπειρία σας στο Planner Solverkey.",
+			"subtitle": "Πώς φαίνεται και λειτουργεί το Kaneo για εσάς.",
 			"appearanceTitle": "Γενικά",
 			"theme": "Θέμα",
 			"selectTheme": "Επιλέξτε θέμα",
@@ -794,8 +785,7 @@
 			"keysNote": "Ένα κλειδί μπορεί να κάνει ό,τι μπορείτε κι εσείς. Διαγράψτε τα κλειδιά που δεν χρησιμοποιείτε πλέον.",
 			"keysTitle": "Κλειδιά",
 			"loadError": "Δεν ήταν δυνατή η φόρτωση των κλειδιών API. Δοκιμάστε ξανά.",
-			"newKey": "Νέο κλειδί",
-			"apiKeysCardDescription": "Δημιουργήστε και διαχειριστείτε κλειδιά API για προγραμματιστική πρόσβαση στο Planner Solverkey."
+			"newKey": "Νέο κλειδί"
 		},
 		"apiKey": {
 			"createdModal": {
@@ -816,7 +806,7 @@
 			},
 			"createDialog": {
 				"title": "Νέο κλειδί API",
-				"description": "Δημιουργήστε ένα νέο κλειδί API για πρόσβαση στο Planner Solverkey API προγραμματιστικά.",
+				"description": "Το κλειδί μπορεί να κάνει ό,τι μπορείτε κι εσείς.",
 				"nameLabel": "Όνομα",
 				"namePlaceholder": "Το κλειδί API μου",
 				"nameDescription": "Για να θυμάστε πού χρησιμοποιείται.",
@@ -1032,12 +1022,12 @@
 				"removeError": "Αποτυχία αφαίρεσης ενσωμάτωσης GitHub",
 				"issuesImported": "Τα issues εισήχθησαν με επιτυχία",
 				"importError": "Αποτυχία εισαγωγής issues",
-				"commentOnEnabled": "Το Planner Solverkey θα δημοσιεύει σχόλιο με σύνδεσμο εργασίας στα νέα issues",
+				"commentOnEnabled": "Το Kaneo θα δημοσιεύει σχόλιο με σύνδεσμο εργασίας στα νέα issues",
 				"commentOnDisabled": "Τα σχόλια με σύνδεσμο εργασίας στα νέα issues είναι απενεργοποιημένα",
 				"settingsUpdateError": "Αποτυχία ενημέρωσης ενσωμάτωσης GitHub"
 			},
-			"commentTaskLinkTitle": "Σχολιασμός με σύνδεσμο Planner Solverkey σε νέα issues",
-			"commentTaskLinkHint": "Όταν είναι ενεργό, το Planner Solverkey δημοσιεύει σχόλιο σε κάθε νέο GitHub issue με σύνδεσμο προς την εργασία.",
+			"commentTaskLinkTitle": "Σχόλιο με σύνδεσμο Kaneo σε νέα issues",
+			"commentTaskLinkHint": "Για να μπορούν όσοι είναι στο GitHub να μεταβαίνουν στην εργασία.",
 			"updatePermissions": "Ενημέρωση δικαιωμάτων",
 			"installGithubApp": "Εγκατάσταση εφαρμογής GitHub",
 			"importSectionHint": "Εισαγάγετε τα ανοιχτά issues του αποθετηρίου ως εργασίες.",
@@ -1073,12 +1063,12 @@
 				"removeError": "Αποτυχία αφαίρεσης ενσωμάτωσης Gitea",
 				"issuesImported": "Τα issues εισήχθησαν με επιτυχία",
 				"importError": "Αποτυχία εισαγωγής issues",
-				"commentOnEnabled": "Planner Solverkey will comment with a task link on new issues",
+				"commentOnEnabled": "Το Kaneo θα δημοσιεύει σχόλιο με σύνδεσμο εργασίας στα νέα issues",
 				"commentOnDisabled": "Τα σχόλια με σύνδεσμο εργασίας στα νέα issues είναι απενεργοποιημένα",
 				"settingsUpdateError": "Αποτυχία ενημέρωσης ενσωμάτωσης Gitea"
 			},
-			"commentTaskLinkTitle": "Comment Planner Solverkey link on new issues",
-			"commentTaskLinkHint": "When enabled, Planner Solverkey posts a comment on each new issue with a link to the task.",
+			"commentTaskLinkTitle": "Σχόλιο με σύνδεσμο Kaneo σε νέα issues",
+			"commentTaskLinkHint": "Για να μπορούν όσοι είναι στο Gitea να μεταβαίνουν στην εργασία.",
 			"webhookHint": "Προσθέστε αυτό το webhook στις ρυθμίσεις του αποθετηρίου, ώστε οι αλλαγές να επιστρέφουν στο Kaneo.",
 			"baseUrlLabel": "Gitea URL",
 			"tokenLabel": "Προσωπικό token πρόσβασης",
@@ -1145,7 +1135,7 @@
 				"dueDateReminder": "Υπενθύμιση ημερομηνίας λήξης"
 			},
 			"eventsTitle": "Αποστολή όταν",
-			"secretHint": "Προαιρετικό. Αν δοθεί, το Planner Solverkey υπογράφει το σώμα του αιτήματος και στέλνει το hex digest στην κεφαλίδα X-Kaneo-Signature.",
+			"secretHint": "Το Kaneo υπογράφει κάθε αίτημα με αυτό και στέλνει το digest στην κεφαλίδα X-Kaneo-Signature.",
 			"secretHintConfigured": "Τρέχον μυστικό: {{secret}}. Επικολλήστε νέο για να το αντικαταστήσετε.",
 			"secretLabel": "Μυστικό υπογραφής",
 			"secretPlaceholder": "Κοινόχρηστο μυστικό",
@@ -1162,7 +1152,7 @@
 				"webhookInvalid": "Εισαγάγετε ένα έγκυρο URL webhook",
 				"leadTimeRange": "Επιλέξτε χρόνο μεταξύ 5 λεπτών και 720 ωρών."
 			},
-			"webhookHint": "Το Planner Solverkey στέλνει αιτήματα POST με JSON payload για κάθε ενεργοποιημένο γεγονός.",
+			"webhookHint": "Το Kaneo στέλνει αιτήματα POST με JSON payload για κάθε ενεργοποιημένο γεγονός.",
 			"webhookLabel": "URL endpoint",
 			"webhookPlaceholder": "https://example.com/webhooks/kaneo",
 			"reminderLeadTimeLabel": "Ώρες πριν από τη λήξη μιας εργασίας",
@@ -1199,8 +1189,7 @@
 			"chatLabelPlaceholder": "Ενημερώσεις ομάδας μηχανικών",
 			"connect": "Σύνδεση Telegram",
 			"botTokenSavedPlaceholder": "Αποθηκεύτηκε. Επικολλήστε νέο token για να το αντικαταστήσετε.",
-			"loadError": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων Telegram.",
-			"chatLabelHint": "Προαιρετική ετικέτα για δική σας αναφορά μέσα στο Planner Solverkey."
+			"loadError": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων Telegram."
 		},
 		"repositoryBrowser": {
 			"title": "Επιλέξτε αποθετήριο",
@@ -1257,9 +1246,7 @@
 			"dontMove": "Χωρίς μετακίνηση",
 			"emptyDescription": "Οι αυτοματισμοί απαιτούν συνδεδεμένο αποθετήριο GitHub, Gitea ή GitLab.",
 			"emptyTitle": "Δεν υπάρχουν συνδεδεμένα αποθετήρια",
-			"openIntegrations": "Άνοιγμα ενσωματώσεων",
-			"giteaHeading": "Gitea",
-			"giteaHint": "When a Gitea webhook event occurs, move the linked task to a column."
+			"openIntegrations": "Άνοιγμα ενσωματώσεων"
 		},
 		"externalLinks": {
 			"resources": "Πόροι",
@@ -3086,8 +3073,8 @@
 				"contentWithoutTask": "Η χρονομέτρηση ξεκίνησε για μια εργασία"
 			},
 			"task_mention": {
-				"title": "{{mentionerName}} mentioned you",
-				"content": "{{mentionerName}} mentioned you in: {{taskTitle}}"
+				"title": "Ο/Η {{mentionerName}} σας ανέφερε",
+				"content": "Ο/Η {{mentionerName}} σας ανέφερε στην εργασία: {{taskTitle}}"
 			},
 			"task_comment": {
 				"title": "Ο/Η {{commenterName}} σχολίασε την εργασία σας",
@@ -3101,17 +3088,17 @@
 				"title": "Εκπρόθεσμη εργασία",
 				"content": "Η εργασία {{taskTitle}} έχει ξεπεράσει την ημερομηνία λήξης της"
 			},
-			"task_due_date_changed": {
-				"content": "Task \"{{taskTitle}}\" due date was updated",
-				"title": "Task due date changed"
+			"task_title_changed": {
+				"title": "Task title changed",
+				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\""
 			},
 			"task_priority_changed": {
-				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\"",
-				"title": "Task priority changed"
+				"title": "Task priority changed",
+				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\""
 			},
-			"task_title_changed": {
-				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\"",
-				"title": "Task title changed"
+			"task_due_date_changed": {
+				"title": "Task due date changed",
+				"content": "Task \"{{taskTitle}}\" due date was updated"
 			}
 		},
 		"reminderLeadTime": {
@@ -3443,7 +3430,7 @@
 			"types": {
 				"blocks": "μπλοκάρει",
 				"related": "σχετίζεται με",
-				"blocked_by": "blocked by"
+				"blocked_by": "μπλοκάρεται από"
 			},
 			"blockedBy": "Μπλοκάρεται από",
 			"parentPlaceholder": "Ορισμός γονικής εργασίας…"
@@ -3871,7 +3858,7 @@
 			"afterDue": "Η {{date}} είναι μετά την προθεσμία"
 		},
 		"timeTracking": {
-			"empty": "No time entries yet. Press Start to begin tracking.",
+			"empty": "Δεν έχει καταγραφεί χρόνος ακόμη.",
 			"loadError": "Αποτυχία φόρτωσης των καταχωρίσεων χρόνου.",
 			"retry": "Δοκιμή ξανά",
 			"running": "Σε εξέλιξη",
@@ -3879,108 +3866,83 @@
 			"startError": "Αποτυχία εκκίνησης του χρονομέτρου.",
 			"stop": "Διακοπή χρονομέτρου",
 			"stopError": "Αποτυχία διακοπής του χρονομέτρου.",
-			"title": "Time tracking",
-			"unknownUser": "Unknown user",
+			"title": "Παρακολούθηση χρόνου",
+			"unknownUser": "Άγνωστος",
 			"durationSeconds": "{{seconds, number}} δ",
 			"durationMinutes": "{{minutes, number}} λ",
 			"durationHoursMinutes": "{{hours, number}} ώ {{minutes, number}} λ",
-			"actions": {
-				"pause": "Pause",
-				"start": "Start",
-				"switchAndStart": "Switch & start"
-			},
-			"deleteEntry": "Delete entry",
-			"floating": {
-				"activeTask": "Active task",
-				"ariaLabel": "Active time tracker",
-				"ariaPause": "Pause timer",
-				"ariaSwitch": "Switch task",
-				"empty": {
-					"noMatches": "No matching tasks",
-					"noTasks": "No other tasks assigned to you"
-				},
-				"openTask": "Open active task",
-				"searchPlaceholder": "Search your tasks…",
-				"switchTask": "Switch task"
-			},
 			"live": "live",
-			"loadingEntries": "Loading entries…",
-			"toast": {
-				"deleteFailed": "Failed to delete time entry",
-				"entryDeleted": "Time entry deleted",
-				"paused": "Timer paused",
-				"pauseFailed": "Failed to pause timer",
-				"started": "Timer started",
-				"switched": "Switched timer to this task",
-				"switchedShort": "Switched timer",
-				"switchFailed": "Failed to switch timer",
-				"updateFailed": "Failed to update timer"
-			},
-			"tooltip": {
-				"pause": "Pause the timer",
-				"start": "Start tracking time on this task",
-				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
-			},
 			"trackingOn": "tracking on {{title}}",
+			"loadingEntries": "Loading entries…",
+			"deleteEntry": "Delete entry",
 			"manual": {
-				"descriptionLabel": "Description",
-				"descriptionPlaceholder": "What did you work on? (optional)",
-				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
-				"dialogTitle": "Add manual time entry",
-				"durationLabel": "Duration",
-				"endLabel": "End",
-				"errors": {
-					"endBeforeStart": "End time must be after start time.",
-					"future": "Start and end time cannot be in the future.",
-					"missingTimes": "Please set both start and end times."
-				},
 				"openLabel": "Add manual entry",
 				"openTooltip": "Add a time entry manually",
+				"dialogTitle": "Add manual time entry",
+				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
 				"startLabel": "Start",
+				"endLabel": "End",
+				"descriptionLabel": "Description",
+				"descriptionPlaceholder": "What did you work on? (optional)",
+				"durationLabel": "Duration",
 				"submit": "Add entry",
+				"errors": {
+					"missingTimes": "Please set both start and end times.",
+					"endBeforeStart": "End time must be after start time.",
+					"future": "Start and end time cannot be in the future."
+				},
 				"toast": {
-					"failed": "Failed to add time entry",
-					"success": "Time entry added"
+					"success": "Time entry added",
+					"failed": "Failed to add time entry"
 				}
 			},
-			"project": {
-				"noPendingTask": "No pending tasks to track",
-				"start": "Track",
-				"startedOnTask": "Tracking time on \"{{title}}\"",
-				"startTooltip": "Start tracking the next pending task: {{title}}"
-			}
-		},
-		"myTasks": {
-			"aria": {
-				"pauseTimer": "Pause timer",
-				"startTimer": "Start timer"
-			},
-			"empty": {
-				"description": "When you get assigned to tasks in this workspace they will show up here, grouped by project.",
-				"title": "No tasks assigned to you"
-			},
-			"filter": {
-				"hideCompleted": "Hide completed",
-				"noMatches": "No tasks match the current filter.",
-				"showCompleted": "Show completed"
-			},
-			"pageTitle": "My tasks",
-			"summary": {
-				"across": "across",
-				"projects_one": "{{count}} project",
-				"projects_other": "{{count}} projects",
-				"tasks_one": "{{count}} task",
-				"tasks_other": "{{count}} tasks"
-			},
-			"tooltip": {
+			"actions": {
+				"start": "Start",
 				"pause": "Pause",
-				"start": "Start timer",
 				"switchAndStart": "Switch & start"
 			},
-			"untitledProject": "Untitled project",
-			"sort": {
-				"date": "Date",
-				"datePriority": "Date & priority"
+			"tooltip": {
+				"start": "Start tracking time on this task",
+				"pause": "Pause the timer",
+				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
+			},
+			"toast": {
+				"started": "Timer started",
+				"paused": "Timer paused",
+				"switched": "Switched timer to this task",
+				"switchedShort": "Switched timer",
+				"entryDeleted": "Time entry deleted",
+				"updateFailed": "Failed to update timer",
+				"pauseFailed": "Failed to pause timer",
+				"switchFailed": "Failed to switch timer",
+				"deleteFailed": "Failed to delete time entry"
+			},
+			"floating": {
+				"ariaLabel": "Active time tracker",
+				"openTask": "Open active task",
+				"activeTask": "Active task",
+				"switchTask": "Switch task",
+				"searchPlaceholder": "Search your tasks…",
+				"empty": {
+					"noTasks": "No other tasks assigned to you",
+					"noMatches": "No matching tasks"
+				},
+				"ariaPause": "Pause timer",
+				"ariaSwitch": "Switch task"
+			},
+			"project": {
+				"start": "Track",
+				"startTooltip": "Start tracking the next pending task: {{title}}",
+				"noPendingTask": "No pending tasks to track",
+				"startedOnTask": "Tracking time on \"{{title}}\""
+			},
+			"summary": {
+				"byTask": "By task",
+				"byUser": "By person",
+				"empty": "No hours logged yet",
+				"loading": "Loading hours…",
+				"taskTotal": "Hours logged on this task",
+				"title": "Project hours"
 			}
 		}
 	},
@@ -4040,7 +4002,7 @@
 			"noDueDate": "Χωρίς ημερομηνία λήξης",
 			"reorderHandle": "Αναδιάταξη έργου",
 			"reorderError": "Η αναδιάταξη των έργων απέτυχε",
-			"emptyDescriptionReadOnly": "There are no projects in this workspace yet. Ask an admin to create one.",
+			"emptyDescriptionReadOnly": "Δεν υπάρχουν ακόμα έργα σε αυτόν τον χώρο εργασίας. Ζητήστε από έναν διαχειριστή να δημιουργήσει ένα.",
 			"unavailable": {
 				"backToWorkspace": "Back to workspace",
 				"noAccessDescription": "Ask a workspace admin to give you access.",
@@ -4150,7 +4112,7 @@
 			"owner": "Ιδιοκτήτης",
 			"admin": "Διαχειριστής",
 			"member": "Μέλος",
-			"viewer": "Viewer"
+			"viewer": "Θεατής"
 		},
 		"members": {
 			"pageTitle": "Μέλη",
@@ -4200,8 +4162,8 @@
 			"cancelInviteSuccess": "Η πρόσκληση ακυρώθηκε με επιτυχία",
 			"cancelInviteError": "Αποτυχία ακύρωσης πρόσκλησης",
 			"ariaInvitationActions": "Ενέργειες πρόσκλησης",
-			"roleUpdateSuccess": "Role updated",
-			"roleUpdateError": "Failed to update role"
+			"roleUpdateSuccess": "Ο ρόλος ενημερώθηκε",
+			"roleUpdateError": "Αποτυχία ενημέρωσης ρόλου"
 		},
 		"projectAccess": {
 			"allProjects": "All projects",

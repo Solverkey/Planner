@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Planner Solverkey",
+		"appName": "Kaneo",
 		"actions": {
 			"cancel": "Annuler",
 			"close": "Fermer",
@@ -13,7 +13,9 @@
 			"filter": "Filtrer"
 		},
 		"a11y": {
-			"toggleSidebar": "Basculer la barre latérale"
+			"toggleSidebar": "Basculer la barre latérale",
+			"loading": "Loading",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Barre latérale",
@@ -96,7 +98,7 @@
 				"errorToast": "Échec de la création du projet"
 			},
 			"createWorkspace": {
-				"breadcrumbKaneo": "PLANNER SOLVERKEY",
+				"breadcrumbKaneo": "KANEO",
 				"title": "Créer un nouvel espace de travail",
 				"description": "Créez un nouvel espace de travail en lui donnant un nom.",
 				"namePlaceholder": "Nom de l'espace de travail",
@@ -180,8 +182,8 @@
 			"guestError": "Échec de la connexion en tant qu'invité",
 			"errors": {
 				"account_not_linked": "Cette identité n'a pas pu être associée au compte existant. Connectez-vous par e-mail pour vérifier le compte, puis réessayez la connexion SSO. Si la connexion par e-mail n'est pas disponible, contactez votre administrateur.",
-				"oauth_code_verification_failed": "OAuth verification failed. Please try again.",
-				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registration is currently disabled. You need a valid invitation to create an account.",
+				"oauth_code_verification_failed": "La vérification d'OAuth a échoué. Veuillez réessayer.",
+				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "L'inscription est actuellement désactivée. Vous avez besoin d'une invitation valide pour créer un compte.",
 				"use_a_permanent_email_address_disposable_addresses_cannot_create_accounts_": "Utilisez une adresse e-mail permanente. Les adresses jetables ne permettent pas de créer un compte."
 			},
 			"instanceStatusError": "Impossible de joindre le serveur. Veuillez réessayer dans un instant.",
@@ -329,11 +331,10 @@
 			"loadFailed": {
 				"title": "Impossible de charger cette invitation",
 				"description": "Vérifiez votre connexion et rechargez la page."
-			},
-			"inviteBodySignedOut": "<inviter>{{inviterName}}</inviter> vous a invité à rejoindre son espace de travail sur Planner Solverkey."
+			}
 		},
 		"onboarding": {
-			"pageTitle": "Bienvenue sur Planner Solverkey",
+			"pageTitle": "Bienvenue sur Kaneo",
 			"workspaceName": "Nom de l'espace de travail",
 			"workspaceNamePlaceholder": "ex: Acme Inc, Mon équipe",
 			"toast": {
@@ -612,22 +613,12 @@
 				"title": "Supprimer le compte",
 				"sessionTooOld": "Pour des raisons de sécurité, déconnectez-vous puis reconnectez-vous avant de supprimer votre compte."
 			},
-			"emailHint": "Vous vous connectez avec cette adresse.",
-			"photo": {
-				"change": "Change photo",
-				"error": "Failed to update profile photo",
-				"hint": "Square image, up to 5 MB. It is resized automatically.",
-				"invalidType": "Please choose an image file",
-				"remove": "Remove photo",
-				"removed": "Profile photo removed",
-				"tooLarge": "Image is too large (max 5 MB)",
-				"updated": "Profile photo updated"
-			}
+			"emailHint": "Vous vous connectez avec cette adresse."
 		},
 		"notificationsPage": {
 			"pageTitle": "Notifications",
 			"title": "Notifications",
-			"subtitle": "Choose how Planner Solverkey delivers your account notifications and which channels to use.",
+			"subtitle": "Ce dont Kaneo vous informe, et où vous le recevez.",
 			"statusConnected": "Connecté",
 			"statusPaused": "En pause",
 			"emailTitle": "E-mail",
@@ -660,7 +651,7 @@
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
 			"webhookSecretPlaceholder": "Secret partagé facultatif",
 			"webhookSecretHintConfigured": "Un secret de signature est déjà configuré ({{masked}}). Saisissez-en un nouveau pour le remplacer.",
-			"webhookSecretHintOptional": "Optional. Planner Solverkey signs the request body when a secret is set.",
+			"webhookSecretHintOptional": "Kaneo signe le corps de la requête lorsqu'un secret est défini.",
 			"connectWebhook": "Connecter le webhook",
 			"allProjects": "Tous les projets",
 			"noProjectsInWorkspace": "Aucun projet n'est encore disponible dans cet espace de travail.",
@@ -750,7 +741,7 @@
 		},
 		"preferencesPage": {
 			"title": "Préférences",
-			"subtitle": "Personnalisez votre expérience Planner Solverkey.",
+			"subtitle": "L'apparence et le fonctionnement de Kaneo pour vous.",
 			"appearanceTitle": "Général",
 			"theme": "Thème",
 			"selectTheme": "Sélectionnez un thème",
@@ -802,8 +793,7 @@
 			"keysNote": "Une clé peut faire tout ce que vous pouvez faire. Supprimez les clés que vous n'utilisez plus.",
 			"keysTitle": "Clés",
 			"loadError": "Impossible de charger les clés API. Veuillez réessayer.",
-			"newKey": "Nouvelle clé",
-			"apiKeysCardDescription": "Créez et gérez des clés API pour un accès programmatique à Planner Solverkey."
+			"newKey": "Nouvelle clé"
 		},
 		"apiKey": {
 			"createdModal": {
@@ -824,7 +814,7 @@
 			},
 			"createDialog": {
 				"title": "Nouvelle clé API",
-				"description": "Créez une nouvelle clé API pour accéder à l'API Planner Solverkey par programme.",
+				"description": "La clé peut faire tout ce que vous pouvez faire.",
 				"nameLabel": "Nom",
 				"namePlaceholder": "Ma clé API",
 				"nameDescription": "Pour vous rappeler où elle est utilisée.",
@@ -1040,12 +1030,12 @@
 				"removeError": "Échec de la suppression de l'intégration GitHub",
 				"issuesImported": "Problèmes importés avec succès",
 				"importError": "Échec de l'importation des problèmes",
-				"commentOnEnabled": "Planner Solverkey laissera un commentaire avec un lien de tâche sur les nouveaux problèmes",
+				"commentOnEnabled": "Kaneo laissera un commentaire avec un lien de tâche sur les nouveaux problèmes",
 				"commentOnDisabled": "Les commentaires de lien de tâche sur les nouveaux problèmes sont désactivés",
 				"settingsUpdateError": "Échec de la mise à jour de l'intégration GitHub"
 			},
-			"commentTaskLinkTitle": "Commenter le lien Planner Solverkey sur les nouveaux problèmes",
-			"commentTaskLinkHint": "Lorsque cette option est activée, Planner Solverkey publie un commentaire avec un lien de tâche sur chaque nouveau problème GitHub.",
+			"commentTaskLinkTitle": "Commenter avec un lien Kaneo sur les nouvelles issues",
+			"commentTaskLinkHint": "Pour que les personnes sur GitHub puissent accéder directement à la tâche.",
 			"updatePermissions": "Mettre à jour les permissions",
 			"installGithubApp": "Installer l'application GitHub",
 			"importSectionHint": "Importez les issues ouvertes du dépôt en tant que tâches.",
@@ -1081,12 +1071,12 @@
 				"removeError": "Échec de la suppression de l'intégration Gitea",
 				"issuesImported": "Issues importées avec succès",
 				"importError": "Échec de l'importation des issues",
-				"commentOnEnabled": "Planner Solverkey will comment with a task link on new issues",
+				"commentOnEnabled": "Kaneo commentera les nouvelles issues avec un lien vers la tâche",
 				"commentOnDisabled": "Les commentaires de lien de tâche sur les nouvelles issues sont désactivés",
 				"settingsUpdateError": "Échec de la mise à jour de l'intégration Gitea"
 			},
-			"commentTaskLinkTitle": "Comment Planner Solverkey link on new issues",
-			"commentTaskLinkHint": "When enabled, Planner Solverkey posts a comment on each new issue with a link to the task.",
+			"commentTaskLinkTitle": "Commenter avec un lien Kaneo sur les nouvelles issues",
+			"commentTaskLinkHint": "Pour que les personnes sur Gitea puissent accéder directement à la tâche.",
 			"webhookHint": "Ajoutez ce webhook dans les paramètres du dépôt pour que les modifications remontent dans Kaneo.",
 			"baseUrlLabel": "URL de Gitea",
 			"tokenLabel": "Jeton d'accès personnel",
@@ -1152,10 +1142,10 @@
 			},
 			"webhookLabel": "URL du point de terminaison",
 			"webhookPlaceholder": "https://example.com/webhooks/kaneo",
-			"webhookHint": "Planner Solverkey envoie des requêtes POST avec une charge JSON pour chaque événement activé.",
+			"webhookHint": "Kaneo envoie des requêtes POST avec une charge JSON pour chaque événement activé.",
 			"secretLabel": "Secret de signature",
 			"secretPlaceholder": "Secret partagé",
-			"secretHint": "Facultatif. Si défini, Planner Solverkey signe le corps de la requête et envoie le digest hexadécimal dans l'en-tête X-Kaneo-Signature.",
+			"secretHint": "Kaneo signe chaque requête avec ce secret et envoie le digest dans l'en-tête X-Kaneo-Signature.",
 			"secretHintConfigured": "Secret actuel : {{secret}}. Collez-en un nouveau pour le remplacer.",
 			"eventsTitle": "Envoyer quand",
 			"events": {
@@ -1207,8 +1197,7 @@
 			"chatLabelPlaceholder": "Mises à jour engineering",
 			"connect": "Connecter Telegram",
 			"botTokenSavedPlaceholder": "Enregistré. Collez un nouveau jeton pour le remplacer.",
-			"loadError": "Impossible de charger les paramètres Telegram.",
-			"chatLabelHint": "Libellé facultatif pour votre référence dans Planner Solverkey."
+			"loadError": "Impossible de charger les paramètres Telegram."
 		},
 		"repositoryBrowser": {
 			"title": "Choisissez un dépôt",
@@ -1265,9 +1254,7 @@
 			"dontMove": "Ne pas déplacer",
 			"emptyDescription": "Les automatisations nécessitent un dépôt GitHub, Gitea ou GitLab connecté.",
 			"emptyTitle": "Aucun dépôt connecté",
-			"openIntegrations": "Ouvrir les intégrations",
-			"giteaHeading": "Gitea",
-			"giteaHint": "When a Gitea webhook event occurs, move the linked task to a column."
+			"openIntegrations": "Ouvrir les intégrations"
 		},
 		"externalLinks": {
 			"resources": "Ressources",
@@ -2934,7 +2921,7 @@
 			"home": "Accueil",
 			"inbox": "Boîte de réception",
 			"invitePeople": "Inviter des personnes",
-			"myTasks": "My tasks"
+			"myTasks": "Mes tâches"
 		},
 		"projectList": {
 			"viewProject": "Voir le projet",
@@ -3131,8 +3118,8 @@
 				"content": "Vous avez été assigné à la tâche : {{taskTitle}}"
 			},
 			"task_mention": {
-				"title": "{{mentionerName}} mentioned you",
-				"content": "{{mentionerName}} mentioned you in: {{taskTitle}}"
+				"title": "{{mentionerName}} vous a mentionné",
+				"content": "{{mentionerName}} vous a mentionné dans : {{taskTitle}}"
 			},
 			"time_entry_created": {
 				"title": "Suivi du temps démarré",
@@ -3151,17 +3138,17 @@
 				"title": "Tâche en retard",
 				"content": "{{taskTitle}} a dépassé sa date d'échéance"
 			},
-			"task_due_date_changed": {
-				"content": "Task \"{{taskTitle}}\" due date was updated",
-				"title": "Task due date changed"
+			"task_title_changed": {
+				"title": "Task title changed",
+				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\""
 			},
 			"task_priority_changed": {
-				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\"",
-				"title": "Task priority changed"
+				"title": "Task priority changed",
+				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\""
 			},
-			"task_title_changed": {
-				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\"",
-				"title": "Task title changed"
+			"task_due_date_changed": {
+				"title": "Task due date changed",
+				"content": "Task \"{{taskTitle}}\" due date was updated"
 			}
 		},
 		"reminderLeadTime": {
@@ -3496,7 +3483,7 @@
 			"selectTask": "Sélectionnez une tâche à lier",
 			"types": {
 				"blocks": "bloqué",
-				"blocked_by": "blocked by",
+				"blocked_by": "bloqué par",
 				"related": "relatif à"
 			},
 			"blockedBy": "Bloquée par",
@@ -3943,7 +3930,7 @@
 			"afterDue": "{{date}} est après l’échéance"
 		},
 		"timeTracking": {
-			"empty": "No time entries yet. Press Start to begin tracking.",
+			"empty": "Aucun temps enregistré pour le moment.",
 			"loadError": "Impossible de charger les entrées de temps.",
 			"retry": "Réessayer",
 			"running": "En cours",
@@ -3951,108 +3938,83 @@
 			"startError": "Impossible de démarrer le minuteur.",
 			"stop": "Arrêter le minuteur",
 			"stopError": "Impossible d’arrêter le minuteur.",
-			"title": "Time tracking",
-			"unknownUser": "Unknown user",
+			"title": "Suivi du temps",
+			"unknownUser": "Inconnu",
 			"durationSeconds": "{{seconds, number}} s",
 			"durationMinutes": "{{minutes, number}} min",
 			"durationHoursMinutes": "{{hours, number}} h {{minutes, number}} min",
-			"actions": {
-				"pause": "Pause",
-				"start": "Start",
-				"switchAndStart": "Switch & start"
-			},
-			"deleteEntry": "Delete entry",
-			"floating": {
-				"activeTask": "Active task",
-				"ariaLabel": "Active time tracker",
-				"ariaPause": "Pause timer",
-				"ariaSwitch": "Switch task",
-				"empty": {
-					"noMatches": "No matching tasks",
-					"noTasks": "No other tasks assigned to you"
-				},
-				"openTask": "Open active task",
-				"searchPlaceholder": "Search your tasks…",
-				"switchTask": "Switch task"
-			},
 			"live": "live",
-			"loadingEntries": "Loading entries…",
-			"toast": {
-				"deleteFailed": "Failed to delete time entry",
-				"entryDeleted": "Time entry deleted",
-				"paused": "Timer paused",
-				"pauseFailed": "Failed to pause timer",
-				"started": "Timer started",
-				"switched": "Switched timer to this task",
-				"switchedShort": "Switched timer",
-				"switchFailed": "Failed to switch timer",
-				"updateFailed": "Failed to update timer"
-			},
-			"tooltip": {
-				"pause": "Pause the timer",
-				"start": "Start tracking time on this task",
-				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
-			},
 			"trackingOn": "tracking on {{title}}",
+			"loadingEntries": "Loading entries…",
+			"deleteEntry": "Delete entry",
 			"manual": {
-				"descriptionLabel": "Description",
-				"descriptionPlaceholder": "What did you work on? (optional)",
-				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
-				"dialogTitle": "Add manual time entry",
-				"durationLabel": "Duration",
-				"endLabel": "End",
-				"errors": {
-					"endBeforeStart": "End time must be after start time.",
-					"future": "Start and end time cannot be in the future.",
-					"missingTimes": "Please set both start and end times."
-				},
 				"openLabel": "Add manual entry",
 				"openTooltip": "Add a time entry manually",
+				"dialogTitle": "Add manual time entry",
+				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
 				"startLabel": "Start",
+				"endLabel": "End",
+				"descriptionLabel": "Description",
+				"descriptionPlaceholder": "What did you work on? (optional)",
+				"durationLabel": "Duration",
 				"submit": "Add entry",
+				"errors": {
+					"missingTimes": "Please set both start and end times.",
+					"endBeforeStart": "End time must be after start time.",
+					"future": "Start and end time cannot be in the future."
+				},
 				"toast": {
-					"failed": "Failed to add time entry",
-					"success": "Time entry added"
+					"success": "Time entry added",
+					"failed": "Failed to add time entry"
 				}
 			},
-			"project": {
-				"noPendingTask": "No pending tasks to track",
-				"start": "Track",
-				"startedOnTask": "Tracking time on \"{{title}}\"",
-				"startTooltip": "Start tracking the next pending task: {{title}}"
-			}
-		},
-		"myTasks": {
-			"aria": {
-				"pauseTimer": "Pause timer",
-				"startTimer": "Start timer"
-			},
-			"empty": {
-				"description": "When you get assigned to tasks in this workspace they will show up here, grouped by project.",
-				"title": "No tasks assigned to you"
-			},
-			"filter": {
-				"hideCompleted": "Hide completed",
-				"noMatches": "No tasks match the current filter.",
-				"showCompleted": "Show completed"
-			},
-			"pageTitle": "My tasks",
-			"summary": {
-				"across": "across",
-				"projects_one": "{{count}} project",
-				"projects_other": "{{count}} projects",
-				"tasks_one": "{{count}} task",
-				"tasks_other": "{{count}} tasks"
-			},
-			"tooltip": {
+			"actions": {
+				"start": "Start",
 				"pause": "Pause",
-				"start": "Start timer",
 				"switchAndStart": "Switch & start"
 			},
-			"untitledProject": "Untitled project",
-			"sort": {
-				"date": "Date",
-				"datePriority": "Date & priority"
+			"tooltip": {
+				"start": "Start tracking time on this task",
+				"pause": "Pause the timer",
+				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
+			},
+			"toast": {
+				"started": "Timer started",
+				"paused": "Timer paused",
+				"switched": "Switched timer to this task",
+				"switchedShort": "Switched timer",
+				"entryDeleted": "Time entry deleted",
+				"updateFailed": "Failed to update timer",
+				"pauseFailed": "Failed to pause timer",
+				"switchFailed": "Failed to switch timer",
+				"deleteFailed": "Failed to delete time entry"
+			},
+			"floating": {
+				"ariaLabel": "Active time tracker",
+				"openTask": "Open active task",
+				"activeTask": "Active task",
+				"switchTask": "Switch task",
+				"searchPlaceholder": "Search your tasks…",
+				"empty": {
+					"noTasks": "No other tasks assigned to you",
+					"noMatches": "No matching tasks"
+				},
+				"ariaPause": "Pause timer",
+				"ariaSwitch": "Switch task"
+			},
+			"project": {
+				"start": "Track",
+				"startTooltip": "Start tracking the next pending task: {{title}}",
+				"noPendingTask": "No pending tasks to track",
+				"startedOnTask": "Tracking time on \"{{title}}\""
+			},
+			"summary": {
+				"byTask": "By task",
+				"byUser": "By person",
+				"empty": "No hours logged yet",
+				"loading": "Loading hours…",
+				"taskTotal": "Hours logged on this task",
+				"title": "Project hours"
 			}
 		}
 	},
@@ -4104,7 +4066,7 @@
 			"status": "Statut",
 			"emptyTitle": "Aucun projet pour le moment",
 			"emptyDescription": "Commencez par créer votre premier projet.",
-			"emptyDescriptionReadOnly": "There are no projects in this workspace yet. Ask an admin to create one.",
+			"emptyDescriptionReadOnly": "Il n'y a pas encore de projets dans cet espace de travail. Demandez à un administrateur d'en créer un.",
 			"projectStatus": {
 				"notStarted": "Non commencé",
 				"complete": "Terminé",
@@ -4226,7 +4188,7 @@
 			"owner": "Propriétaire",
 			"admin": "Administrateur",
 			"member": "Membre",
-			"viewer": "Viewer"
+			"viewer": "Observateur"
 		},
 		"members": {
 			"pageTitle": "Membres",
@@ -4275,8 +4237,8 @@
 			"removeError": "Échec de la suppression du membre de l'équipe",
 			"cancelInviteSuccess": "Invitation annulée avec succès",
 			"cancelInviteError": "Échec de l'annulation de l'invitation",
-			"roleUpdateSuccess": "Role updated",
-			"roleUpdateError": "Failed to update role",
+			"roleUpdateSuccess": "Rôle mis à jour",
+			"roleUpdateError": "Échec de la mise à jour du rôle",
 			"ariaInvitationActions": "Actions de l'invitation"
 		},
 		"projectAccess": {

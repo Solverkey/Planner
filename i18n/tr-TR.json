@@ -13,7 +13,9 @@
 			"filter": "Filtrele"
 		},
 		"a11y": {
-			"toggleSidebar": "Kenar çubuğunu aç/kapat"
+			"toggleSidebar": "Kenar çubuğunu aç/kapat",
+			"loading": "Loading",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Kenar çubuğu",
@@ -3085,6 +3087,18 @@
 			"task_overdue": {
 				"title": "Talep gecikti",
 				"content": "{{taskTitle}} talebinin bitiş tarihi geçti"
+			},
+			"task_due_date_changed": {
+				"content": "Task \"{{taskTitle}}\" due date was updated",
+				"title": "Task due date changed"
+			},
+			"task_priority_changed": {
+				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\"",
+				"title": "Task priority changed"
+			},
+			"task_title_changed": {
+				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\"",
+				"title": "Task title changed"
 			}
 		},
 		"reminderLeadTime": {
@@ -3856,7 +3870,80 @@
 			"unknownUser": "Bilinmiyor",
 			"durationSeconds": "{{seconds, number}} sn",
 			"durationMinutes": "{{minutes, number}} dk",
-			"durationHoursMinutes": "{{hours, number}} sa {{minutes, number}} dk"
+			"durationHoursMinutes": "{{hours, number}} sa {{minutes, number}} dk",
+			"summary": {
+				"byTask": "By task",
+				"byUser": "By person",
+				"empty": "No hours logged yet",
+				"loading": "Loading hours…",
+				"taskTotal": "Hours logged on this task",
+				"title": "Project hours"
+			},
+			"actions": {
+				"pause": "Pause",
+				"start": "Start",
+				"switchAndStart": "Switch & start"
+			},
+			"deleteEntry": "Delete entry",
+			"floating": {
+				"activeTask": "Active task",
+				"ariaLabel": "Active time tracker",
+				"ariaPause": "Pause timer",
+				"ariaSwitch": "Switch task",
+				"empty": {
+					"noMatches": "No matching tasks",
+					"noTasks": "No other tasks assigned to you"
+				},
+				"openTask": "Open active task",
+				"searchPlaceholder": "Search your tasks…",
+				"switchTask": "Switch task"
+			},
+			"live": "live",
+			"loadingEntries": "Loading entries…",
+			"manual": {
+				"descriptionLabel": "Description",
+				"descriptionPlaceholder": "What did you work on? (optional)",
+				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
+				"dialogTitle": "Add manual time entry",
+				"durationLabel": "Duration",
+				"endLabel": "End",
+				"errors": {
+					"endBeforeStart": "End time must be after start time.",
+					"future": "Start and end time cannot be in the future.",
+					"missingTimes": "Please set both start and end times."
+				},
+				"openLabel": "Add manual entry",
+				"openTooltip": "Add a time entry manually",
+				"startLabel": "Start",
+				"submit": "Add entry",
+				"toast": {
+					"failed": "Failed to add time entry",
+					"success": "Time entry added"
+				}
+			},
+			"project": {
+				"noPendingTask": "No pending tasks to track",
+				"start": "Track",
+				"startedOnTask": "Tracking time on \"{{title}}\"",
+				"startTooltip": "Start tracking the next pending task: {{title}}"
+			},
+			"toast": {
+				"deleteFailed": "Failed to delete time entry",
+				"entryDeleted": "Time entry deleted",
+				"paused": "Timer paused",
+				"pauseFailed": "Failed to pause timer",
+				"started": "Timer started",
+				"switched": "Switched timer to this task",
+				"switchedShort": "Switched timer",
+				"switchFailed": "Failed to switch timer",
+				"updateFailed": "Failed to update timer"
+			},
+			"tooltip": {
+				"pause": "Pause the timer",
+				"start": "Start tracking time on this task",
+				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
+			},
+			"trackingOn": "tracking on {{title}}"
 		}
 	},
 	"invitations": {

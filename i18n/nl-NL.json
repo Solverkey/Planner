@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Planner Solverkey",
+		"appName": "Kaneo",
 		"actions": {
 			"cancel": "Annuleren",
 			"close": "Sluiten",
@@ -13,7 +13,9 @@
 			"filter": "Filteren"
 		},
 		"a11y": {
-			"toggleSidebar": "Zijbalk in-/uitschakelen"
+			"toggleSidebar": "Zijbalk in-/uitschakelen",
+			"loading": "Loading",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Zijbalk",
@@ -44,7 +46,7 @@
 			"korean": "Koreaans",
 			"chinese": "Chinees",
 			"italian": "Italiaans",
-			"spanish": "Spanish"
+			"spanish": "Spaans"
 		},
 		"people": {
 			"someone": "Iemand",
@@ -96,7 +98,7 @@
 				"errorToast": "Aanmaken van project mislukt"
 			},
 			"createWorkspace": {
-				"breadcrumbKaneo": "PLANNER SOLVERKEY",
+				"breadcrumbKaneo": "KANEO",
 				"title": "Een nieuwe werkruimte aanmaken",
 				"description": "Maak een nieuwe werkruimte aan door een naam op te geven.",
 				"namePlaceholder": "Naam werkruimte",
@@ -180,8 +182,8 @@
 			"guestError": "Inloggen als gast mislukt",
 			"errors": {
 				"account_not_linked": "Deze identiteit kon niet aan het bestaande account worden gekoppeld. Log in met e-mail om het account te verifiëren en probeer SSO daarna opnieuw. Als inloggen met e-mail niet beschikbaar is, neem dan contact op met je beheerder.",
-				"oauth_code_verification_failed": "OAuth verification failed. Please try again.",
-				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registration is currently disabled. You need a valid invitation to create an account.",
+				"oauth_code_verification_failed": "OAuth-verificatie mislukt. Probeer het opnieuw.",
+				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registratie is momenteel uitgeschakeld. Je hebt een geldige uitnodiging nodig om een account aan te maken.",
 				"use_a_permanent_email_address_disposable_addresses_cannot_create_accounts_": "Gebruik een permanent e-mailadres. Met wegwerpadressen kun je geen account aanmaken."
 			},
 			"instanceStatusError": "Kan de server niet bereiken. Probeer het over een moment opnieuw.",
@@ -329,11 +331,10 @@
 			"loadFailed": {
 				"title": "Kan deze uitnodiging niet laden",
 				"description": "Controleer je verbinding en laad de pagina opnieuw."
-			},
-			"inviteBodySignedOut": "<inviter>{{inviterName}}</inviter> heeft je uitgenodigd om deel te nemen aan hun werkruimte op Planner Solverkey."
+			}
 		},
 		"onboarding": {
-			"pageTitle": "Welkom bij Planner Solverkey",
+			"pageTitle": "Welkom bij Kaneo",
 			"workspaceName": "Werkruimtenaam",
 			"workspaceNamePlaceholder": "bijv. Acme Inc, Mijn Team",
 			"toast": {
@@ -606,21 +607,11 @@
 				"title": "Delete account",
 				"sessionTooOld": "For security, sign out and sign back in before deleting your account."
 			},
-			"emailHint": "Met dit adres log je in.",
-			"photo": {
-				"change": "Change photo",
-				"error": "Failed to update profile photo",
-				"hint": "Square image, up to 5 MB. It is resized automatically.",
-				"invalidType": "Please choose an image file",
-				"remove": "Remove photo",
-				"removed": "Profile photo removed",
-				"tooLarge": "Image is too large (max 5 MB)",
-				"updated": "Profile photo updated"
-			}
+			"emailHint": "Met dit adres log je in."
 		},
 		"preferencesPage": {
 			"title": "Voorkeuren",
-			"subtitle": "Pas je Planner Solverkey-ervaring aan.",
+			"subtitle": "Hoe Kaneo eruitziet en werkt voor jou.",
 			"appearanceTitle": "Algemeen",
 			"theme": "Thema",
 			"selectTheme": "Selecteer een thema",
@@ -672,8 +663,7 @@
 			"keysNote": "Een sleutel kan alles wat jij kunt. Verwijder sleutels die je niet meer gebruikt.",
 			"keysTitle": "Sleutels",
 			"loadError": "API-sleutels konden niet worden geladen. Probeer het opnieuw.",
-			"newKey": "Nieuwe sleutel",
-			"apiKeysCardDescription": "Maak en beheer API-sleutels voor programmatische toegang tot Planner Solverkey."
+			"newKey": "Nieuwe sleutel"
 		},
 		"apiKey": {
 			"createdModal": {
@@ -694,7 +684,7 @@
 			},
 			"createDialog": {
 				"title": "Nieuwe API-sleutel",
-				"description": "Maak een nieuwe API-sleutel aan om programmatisch toegang te krijgen tot de Planner Solverkey API.",
+				"description": "De sleutel kan alles wat jij kunt.",
 				"nameLabel": "Naam",
 				"namePlaceholder": "Mijn API-sleutel",
 				"nameDescription": "Zodat je weet waar deze wordt gebruikt.",
@@ -828,10 +818,10 @@
 			"genericWebhookSectionSubtitle": "Verstuur updates van projecttaken als JSON naar elk gewenst HTTP-eindpunt.",
 			"slackSectionTitle": "Slack Integratie",
 			"slackSectionSubtitle": "Verstuur updates van projecttaken naar een Slack-kanaal met een binnenkomende webhook.",
-			"giteaSectionTitle": "Gitea Integration",
-			"giteaSectionSubtitle": "Synchronize tasks with a self-hosted Gitea instance (issues, PRs, webhooks).",
-			"telegramSectionTitle": "Telegram Integration",
-			"telegramSectionSubtitle": "Send project task updates into a Telegram chat or topic with a bot.",
+			"giteaSectionTitle": "Gitea Integratie",
+			"giteaSectionSubtitle": "Synchroniseer taken met een zelf-gehoste Gitea-instantie (issues, PR's, webhooks).",
+			"telegramSectionTitle": "Telegram Integratie",
+			"telegramSectionSubtitle": "Verstuur updates van projecttaken naar een Telegram-chat of -topic met een bot.",
 			"mattermostSectionSubtitle": "Send project task updates into a Mattermost channel with an incoming webhook.",
 			"mattermostSectionTitle": "Mattermost Integration",
 			"gitlabSectionSubtitle": "Synchroniseer taken met GitLab.com of een zelfbeheerde instantie.",
@@ -910,12 +900,12 @@
 				"removeError": "Verwijderen GitHub integratie mislukt",
 				"issuesImported": "Issues succesvol geïmporteerd",
 				"importError": "Importeren issues mislukt",
-				"commentOnEnabled": "Planner Solverkey zal reageren met een taaklink op nieuwe issues",
+				"commentOnEnabled": "Kaneo zal reageren met een taaklink op nieuwe issues",
 				"commentOnDisabled": "Reacties met taaklinks op nieuwe issues staan uit",
 				"settingsUpdateError": "Bijwerken GitHub integratie mislukt"
 			},
-			"commentTaskLinkTitle": "Reageer met Planner Solverkey-link op nieuwe issues",
-			"commentTaskLinkHint": "Wanneer ingeschakeld, plaatst Planner Solverkey een reactie op elke nieuwe GitHub issue met een link naar de taak.",
+			"commentTaskLinkTitle": "Reageer met een Kaneo-link op nieuwe issues",
+			"commentTaskLinkHint": "Zodat mensen op GitHub direct naar de taak kunnen gaan.",
 			"updatePermissions": "Permissies bijwerken",
 			"installGithubApp": "GitHub App installeren",
 			"importSectionHint": "Importeer de open issues van de repository als taken.",
@@ -989,10 +979,10 @@
 			},
 			"webhookLabel": "Eindpunt-URL (Endpoint URL)",
 			"webhookPlaceholder": "https://voorbeeld.nl/webhooks/kaneo",
-			"webhookHint": "Planner Solverkey verzendt POST-verzoeken met een JSON-payload voor elke ingeschakelde gebeurtenis.",
+			"webhookHint": "Kaneo verzendt POST-verzoeken met een JSON-payload voor elke ingeschakelde gebeurtenis.",
 			"secretLabel": "Ondertekeningsgeheim (Signing secret)",
 			"secretPlaceholder": "Gedeeld geheim",
-			"secretHint": "Optioneel. Indien opgegeven, ondertekent Planner Solverkey de verzoektekst en verzendt de hex-digest in de 'X-Kaneo-Signature' header.",
+			"secretHint": "Kaneo ondertekent elk verzoek hiermee en stuurt de digest mee in de header X-Kaneo-Signature.",
 			"secretHintConfigured": "Huidig geheim: {{secret}}. Plak een nieuw geheim om het te vervangen.",
 			"eventsTitle": "Versturen bij",
 			"events": {
@@ -1072,9 +1062,7 @@
 			"dontMove": "Niet verplaatsen",
 			"emptyDescription": "Automatiseringen vereisen een gekoppelde GitHub-, Gitea- of GitLab-repository.",
 			"emptyTitle": "Geen gekoppelde repositories",
-			"openIntegrations": "Integraties openen",
-			"giteaHeading": "Gitea",
-			"giteaHint": "When a Gitea webhook event occurs, move the linked task to a column."
+			"openIntegrations": "Integraties openen"
 		},
 		"externalLinks": {
 			"resources": "Bronnen",
@@ -1092,45 +1080,45 @@
 			"remove": "Remove {{title}}",
 			"removeError": "Failed to remove the resource link."
 		},
-		"notifications": "Notifications",
+		"notifications": "Meldingen",
 		"notificationsPage": {
-			"pageTitle": "Notifications",
-			"title": "Notifications",
-			"subtitle": "Choose how Planner Solverkey delivers your account notifications and which channels to use.",
-			"statusConnected": "Connected",
-			"statusPaused": "Paused",
-			"emailTitle": "Email",
-			"accountEmailNoAddress": "No account email available",
-			"saveChanges": "Save changes",
-			"disconnect": "Disconnect",
+			"pageTitle": "Meldingen",
+			"title": "Meldingen",
+			"subtitle": "Waarover Kaneo je informeert en waar je de meldingen ontvangt.",
+			"statusConnected": "Verbonden",
+			"statusPaused": "Gepauzeerd",
+			"emailTitle": "E-mail",
+			"accountEmailNoAddress": "Geen account-e-mailadres beschikbaar",
+			"saveChanges": "Wijzigingen opslaan",
+			"disconnect": "Ontkoppelen",
 			"ntfyTitle": "ntfy",
-			"ntfyDescription": "Publish account notifications to an ntfy topic.",
-			"serverUrl": "Server URL",
+			"ntfyDescription": "Publiceer naar een ntfy-topic op je telefoon of computer.",
+			"serverUrl": "Server-URL",
 			"topic": "Topic",
 			"token": "Token",
 			"ntfyServerPlaceholder": "https://ntfy.example.com",
 			"ntfyTopicPlaceholder": "team-alerts",
-			"ntfyTokenPlaceholder": "Optional bearer token",
-			"ntfyTokenHintConfigured": "A token is already configured ({{masked}}). Enter a new token to replace it.",
-			"ntfyTokenHintOptional": "Optional. Provide a token if your ntfy server requires authentication.",
-			"connectNtfy": "Connect ntfy",
+			"ntfyTokenPlaceholder": "Alleen als je server er een vereist",
+			"ntfyTokenHintConfigured": "Er is al een token geconfigureerd ({{masked}}). Voer een nieuw token in om het te vervangen.",
+			"ntfyTokenHintOptional": "Gebruik er een als je ntfy-server authenticatie vereist.",
+			"connectNtfy": "Verbind ntfy",
 			"gotifyTitle": "Gotify",
-			"gotifyDescription": "Send account notifications to your Gotify server.",
-			"gotifyTokenLabel": "App token",
+			"gotifyDescription": "Stuur meldingen naar je Gotify-server.",
+			"gotifyTokenLabel": "App-token",
 			"gotifyServerPlaceholder": "https://gotify.example.com",
-			"gotifyTokenPlaceholder": "Gotify app token",
-			"gotifyTokenHintConfigured": "An app token is already configured ({{masked}}). Enter a new token to replace it.",
-			"gotifyTokenHintRequired": "Required. Use an application token from your Gotify server.",
-			"connectGotify": "Connect Gotify",
-			"webhookTitle": "Custom webhook",
-			"webhookDescription": "Send account notifications to your own endpoint as JSON.",
-			"endpointUrl": "Endpoint URL",
-			"signingSecret": "Signing secret",
+			"gotifyTokenPlaceholder": "Gotify app-token",
+			"gotifyTokenHintConfigured": "Er is al een app-token geconfigureerd ({{masked}}). Voer een nieuw token in om het te vervangen.",
+			"gotifyTokenHintRequired": "Verplicht. Gebruik een applicatietoken van je Gotify-server.",
+			"connectGotify": "Verbind Gotify",
+			"webhookTitle": "Aangepaste webhook",
+			"webhookDescription": "Stuur elke melding als JSON naar je eigen eindpunt.",
+			"endpointUrl": "Eindpunt-URL",
+			"signingSecret": "Ondertekeningsgeheim",
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
-			"webhookSecretPlaceholder": "Optional shared secret",
-			"webhookSecretHintConfigured": "A signing secret is already configured ({{masked}}). Enter a new one to replace it.",
-			"webhookSecretHintOptional": "Optional. Planner Solverkey signs the request body when a secret is set.",
-			"connectWebhook": "Connect webhook",
+			"webhookSecretPlaceholder": "Optioneel gedeeld geheim",
+			"webhookSecretHintConfigured": "Er is al een ondertekeningsgeheim geconfigureerd ({{masked}}). Voer een nieuwe in om deze te vervangen.",
+			"webhookSecretHintOptional": "Kaneo ondertekent de verzoektekst wanneer er een geheim is ingesteld.",
+			"connectWebhook": "Webhook verbinden",
 			"eventPreferencesTitle": "Stuur mij meldingen over",
 			"eventPreferencesDescription": "Je krijgt nooit meldingen over je eigen reacties, vermeldingen en statuswijzigingen.",
 			"eventTaskAssignments": "Toewijzingen",
@@ -1141,30 +1129,30 @@
 			"reminderLeadTimeLabel": "Herinner mij vóór de einddatum",
 			"reminderLeadTimeInvalid": "Voer een geheel getal in tussen 1 en {{max}}.",
 			"saveEventPreferences": "Meldingstypen opslaan",
-			"allProjects": "All projects",
-			"noProjectsInWorkspace": "No projects available for this workspace yet.",
-			"toastEmailSaved": "Email notification settings saved",
-			"toastEmailSaveFailed": "Failed to save email settings",
-			"toastNtfySaved": "ntfy settings saved",
-			"toastNtfySaveFailed": "Failed to save ntfy settings",
-			"toastNtfyDisconnected": "ntfy disconnected",
-			"toastNtfyDisconnectFailed": "Failed to disconnect ntfy",
-			"toastGotifySaved": "Gotify settings saved",
-			"toastGotifySaveFailed": "Failed to save Gotify settings",
-			"toastGotifyDisconnected": "Gotify disconnected",
-			"toastGotifyDisconnectFailed": "Failed to disconnect Gotify",
-			"toastWebhookSaved": "Webhook settings saved",
-			"toastWebhookSaveFailed": "Failed to save webhook settings",
-			"toastWebhookDisconnected": "Webhook disconnected",
-			"toastWebhookDisconnectFailed": "Failed to disconnect webhook",
-			"toastRuleSaved": "Saved notification rule for {{workspaceName}}",
-			"toastRuleSaveFailed": "Failed to save workspace notification rule",
-			"toastRuleRemoved": "Removed notification rule for {{workspaceName}}",
-			"toastRuleRemoveFailed": "Failed to remove workspace notification rule",
-			"toastPreferencesSaved": "Notification preferences saved",
-			"toastPreferencesSaveFailed": "Failed to save notification preferences",
-			"toastRuleSavedGeneric": "Workspace notification rule saved",
-			"toastRuleRemovedGeneric": "Workspace notification rule removed",
+			"allProjects": "Alle projecten",
+			"noProjectsInWorkspace": "Nog geen projecten beschikbaar voor deze werkruimte.",
+			"toastEmailSaved": "E-mailmeldingsinstellingen opgeslagen",
+			"toastEmailSaveFailed": "Opslaan e-mailinstellingen mislukt",
+			"toastNtfySaved": "ntfy-instellingen opgeslagen",
+			"toastNtfySaveFailed": "Opslaan ntfy-instellingen mislukt",
+			"toastNtfyDisconnected": "ntfy ontkoppeld",
+			"toastNtfyDisconnectFailed": "Ontkoppelen ntfy mislukt",
+			"toastGotifySaved": "Gotify-instellingen opgeslagen",
+			"toastGotifySaveFailed": "Opslaan Gotify-instellingen mislukt",
+			"toastGotifyDisconnected": "Gotify ontkoppeld",
+			"toastGotifyDisconnectFailed": "Ontkoppelen Gotify mislukt",
+			"toastWebhookSaved": "Webhook-instellingen opgeslagen",
+			"toastWebhookSaveFailed": "Opslaan webhook-instellingen mislukt",
+			"toastWebhookDisconnected": "Webhook ontkoppeld",
+			"toastWebhookDisconnectFailed": "Ontkoppelen webhook mislukt",
+			"toastRuleSaved": "Meldingsregel opgeslagen voor {{workspaceName}}",
+			"toastRuleSaveFailed": "Opslaan werkruimte-meldingsregel mislukt",
+			"toastRuleRemoved": "Meldingsregel verwijderd voor {{workspaceName}}",
+			"toastRuleRemoveFailed": "Verwijderen werkruimte-meldingsregel mislukt",
+			"toastPreferencesSaved": "Meldingsvoorkeuren opgeslagen",
+			"toastPreferencesSaveFailed": "Opslaan meldingsvoorkeuren mislukt",
+			"toastRuleSavedGeneric": "Werkruimte-meldingsregel opgeslagen",
+			"toastRuleRemovedGeneric": "Werkruimte-meldingsregel verwijderd",
 			"channelNotConnected": "Niet verbonden",
 			"channelOff": "Uit",
 			"channelsDescription": "Meldingen worden altijd in Kaneo getoond. Verbind een kanaal om ze ook ergens anders te ontvangen.",
@@ -1212,32 +1200,7 @@
 			"stopSendingDescription": "Meldingen uit deze werkruimte worden dan alleen in Kaneo getoond.",
 			"stopSendingTitle": "Stoppen met versturen vanuit {{workspaceName}}?",
 			"workspacesDescription": "Kies welke werkruimtes en projecten je kanalen mogen gebruiken.",
-			"workspacesTitle": "Werkruimtes",
-			"accountEmailHint": "Email delivery always goes to the signed-in account email.",
-			"accountEmailLabel": "Account email",
-			"allProjectsDescription": "Deliver notifications from every project in this workspace.",
-			"createRule": "Create rule",
-			"emailChannelHintDisabled": "Configure and enable email globally first.",
-			"emailChannelHintEnabled": "Send matching workspace notifications by email.",
-			"emailDescription": "Use your account email as the destination for notifications.",
-			"gotifyChannelHintDisabled": "Configure and enable Gotify globally first.",
-			"gotifyChannelHintEnabled": "Send matching workspace notifications to Gotify.",
-			"ntfyChannelHintDisabled": "Configure and enable ntfy globally first.",
-			"ntfyChannelHintEnabled": "Send matching workspace notifications to ntfy.",
-			"projectScope": "Project scope",
-			"projectScopeDescription": "All projects are included by default. Narrow it down if this workspace should only send notifications from selected projects.",
-			"removeRule": "Remove rule",
-			"selectedProjects": "Selected projects",
-			"selectedProjectsDescription": "Only deliver notifications from chosen projects.",
-			"webhookChannelHintDisabled": "Configure and enable the webhook globally first.",
-			"webhookChannelHintEnabled": "Send matching workspace notifications to your webhook.",
-			"workspaceCardHint": "Choose which channels this workspace can use for account notifications.",
-			"workspaceCardLabelEmail": "Email",
-			"workspaceCardLabelGotify": "Gotify",
-			"workspaceCardLabelNtfy": "ntfy",
-			"workspaceCardLabelWebhook": "Custom webhook",
-			"workspaceRulesDescription": "Reuse your global channels, then decide which workspaces and projects are allowed to send account notifications.",
-			"workspaceRulesTitle": "Workspace delivery rules"
+			"workspacesTitle": "Werkruimtes"
 		},
 		"workspaceRoles": {
 			"pageTitle": "Rollen",
@@ -1486,128 +1449,65 @@
 		},
 		"giteaIntegration": {
 			"validation": {
-				"baseUrlRequired": "Gitea base URL is required",
-				"baseUrlInvalid": "Enter a valid URL (e.g. https://gitea.example.com)",
-				"nameInvalid": "Invalid repository name format",
-				"nameRequired": "Repository name is required",
-				"ownerInvalid": "Invalid repository owner format",
-				"ownerRequired": "Repository owner is required"
+				"baseUrlRequired": "Gitea basis-URL is verplicht",
+				"baseUrlInvalid": "Voer een geldige URL in (bijv. https://gitea.example.com)"
 			},
 			"toast": {
-				"verifyError": "Failed to verify Gitea access",
-				"verifyFirst": "Verify access failed — check URL, token, and repository",
-				"updated": "Gitea integration saved",
-				"updateError": "Failed to save Gitea integration",
-				"removed": "Gitea integration removed",
-				"removeError": "Failed to remove Gitea integration",
-				"issuesImported": "Issues imported successfully",
-				"importError": "Failed to import issues",
-				"commentOnEnabled": "Planner Solverkey will comment with a task link on new issues",
-				"commentOnDisabled": "Task link comments on new issues are turned off",
-				"settingsUpdateError": "Failed to update Gitea integration",
-				"repoNotFound": "Repository not found or not accessible",
-				"secretCopied": "Copied",
-				"tokenRequired": "Personal access token is required",
-				"tokenRequiredVerify": "Enter a token to verify",
-				"unableToCopySecret": "Unable to copy secret",
-				"verifyOk": "Gitea token can access this repository",
-				"verifyWarning": "Check token permissions or repository access"
+				"verifyError": "Verifiëren van Gitea-toegang mislukt",
+				"verifyFirst": "Toegangsverificatie mislukt. Controleer URL, token en repository",
+				"updated": "Gitea-integratie opgeslagen",
+				"updateError": "Opslaan Gitea-integratie mislukt",
+				"removed": "Gitea-integratie verwijderd",
+				"removeError": "Verwijderen Gitea-integratie mislukt",
+				"issuesImported": "Issues succesvol geïmporteerd",
+				"importError": "Importeren issues mislukt",
+				"commentOnEnabled": "Kaneo zal reageren met een taaklink op nieuwe issues",
+				"commentOnDisabled": "Reacties met taaklinks op nieuwe issues staan uit",
+				"settingsUpdateError": "Bijwerken Gitea-integratie mislukt"
 			},
-			"commentTaskLinkTitle": "Comment Planner Solverkey link on new issues",
-			"commentTaskLinkHint": "When enabled, Planner Solverkey posts a comment on each new issue with a link to the task.",
-			"webhookHint": "In your Gitea repository, add a webhook with this URL and secret. Enable push, pull request, issues, issue comments, and create (for labels).",
-			"baseUrlLabel": "Gitea URL",
-			"tokenLabel": "Personal access token",
-			"tokenPlaceholder": "Paste token",
-			"tokenPlaceholderUpdate": "Paste new token to rotate",
-			"importSectionHint": "Import open issues and pull requests from the repository",
-			"importDisabledHint": "Verify the repository above to enable importing",
-			"browseModalHint": "Repositories your token can access",
-			"browseNeedsCredentials": "Enter Gitea URL and token to browse",
+			"commentTaskLinkTitle": "Reageer met een Kaneo-link op nieuwe issues",
+			"commentTaskLinkHint": "Zodat mensen op Gitea direct naar de taak kunnen gaan.",
+			"webhookHint": "Voeg deze webhook toe in de instellingen van de repository, zodat wijzigingen terugkomen in Kaneo.",
+			"baseUrlLabel": "Gitea-URL",
+			"tokenLabel": "Persoonlijk toegangstoken",
+			"tokenPlaceholder": "Plak token",
+			"tokenPlaceholderUpdate": "Plak een nieuw token om te rouleren",
+			"importSectionHint": "Importeer open issues en pull requests als taken.",
+			"importDisabledHint": "Importeren vereist geverifieerde toegang. Controleer hierboven de status van het token.",
+			"browseModalHint": "Repositories waar je token toegang toe heeft.",
+			"browseNeedsCredentials": "Voer de Gitea-URL en een token in om te bladeren.",
 			"browseEmpty": "Dit token kan geen repositories zien.",
 			"chooseRepositoryDescription": "Typ owner/name of kies er een uit de lijst.",
-			"webhookEvents": "Schakel de gebeurtenissen push, pull request, issue, issue-reactie en create in.",
-			"actionsHint": "Verify access and connect",
-			"actionsTitle": "Actions",
-			"badgeConnected": "Connected",
-			"badgeNotConnected": "Not connected",
-			"baseUrlHint": "Root URL of your Gitea instance",
-			"browse": "Browse",
-			"browseModalTitle": "Your repositories",
-			"connect": "Connect",
-			"connectedActive": "Repository connected and active",
-			"connectionStatus": "Connection status",
-			"currentToken": "stored",
-			"disconnect": "Disconnect",
-			"importing": "Importing…",
-			"importIssues": "Import issues",
-			"importSectionTitle": "Import Gitea issues",
-			"loadingRepos": "Loading repositories…",
-			"notConnectedHint": "No Gitea repository connected",
-			"ownerHint": "User or organization name",
-			"ownerLabel": "Owner",
-			"repoNameHint": "Repository name only (no owner)",
-			"repoNameLabel": "Repository name",
-			"repository": "Repository",
-			"repositoryHint": "Linked Gitea repository",
-			"retry": "Retry",
-			"searchRepos": "Search…",
-			"tokenHint": "Token with repo and issues access",
-			"update": "Update",
-			"verify": "Verify",
-			"webhookCopy": "Copy",
-			"webhookHide": "Hide",
-			"webhookSecretLabel": "Secret (must match the webhook secret in Gitea)",
-			"webhookShow": "Show",
-			"webhookTitle": "Webhook"
+			"webhookEvents": "Schakel de gebeurtenissen push, pull request, issue, issue-reactie en create in."
 		},
 		"telegramIntegration": {
 			"validation": {
-				"botTokenInvalid": "Enter a valid Telegram bot token",
-				"chatIdRequired": "Chat ID is required",
-				"threadIdInvalid": "Enter a valid Telegram topic thread ID"
+				"botTokenInvalid": "Voer een geldig Telegram-bottoken in",
+				"chatIdRequired": "Chat-ID is verplicht",
+				"threadIdInvalid": "Voer een geldig topic-ID in"
 			},
 			"toast": {
-				"saved": "Telegram integration saved successfully",
-				"saveError": "Failed to save Telegram integration",
-				"enabled": "Telegram notifications enabled",
-				"disabled": "Telegram notifications paused",
-				"updateError": "Failed to update Telegram integration",
-				"removed": "Telegram integration removed successfully",
-				"removeError": "Failed to remove Telegram integration"
+				"saved": "Telegram-integratie succesvol opgeslagen",
+				"saveError": "Opslaan Telegram-integratie mislukt",
+				"enabled": "Telegram-meldingen ingeschakeld",
+				"disabled": "Telegram-meldingen gepauzeerd",
+				"updateError": "Bijwerken Telegram-integratie mislukt",
+				"removed": "Telegram-integratie succesvol verwijderd",
+				"removeError": "Verwijderen Telegram-integratie mislukt"
 			},
-			"botTokenLabel": "Bot token",
+			"botTokenLabel": "Bottoken",
 			"botTokenPlaceholder": "123456789:AAExampleBotToken",
-			"botTokenHint": "Create a bot with BotFather and paste its token here.",
-			"botTokenHintConfigured": "A bot token is already configured ({{token}}). Enter a new one to replace it.",
-			"chatIdLabel": "Chat ID",
-			"chatIdPlaceholder": "-1001234567890 or @team_updates",
-			"threadIdLabel": "Topic thread ID",
-			"threadIdPlaceholder": "Optional topic ID",
-			"chatLabelLabel": "Chat label",
-			"chatLabelPlaceholder": "Engineering Updates",
-			"connect": "Connect Telegram",
+			"botTokenHint": "Maak een bot aan met BotFather en plak het token hier.",
+			"botTokenHintConfigured": "Huidig token: {{token}}",
+			"chatIdLabel": "Chat-ID",
+			"chatIdPlaceholder": "-1001234567890 of @team_updates",
+			"threadIdLabel": "Topic-ID",
+			"threadIdPlaceholder": "Voor forumtopics",
+			"chatLabelLabel": "Chatnaam",
+			"chatLabelPlaceholder": "Engineering-updates",
+			"connect": "Verbind Telegram",
 			"botTokenSavedPlaceholder": "Opgeslagen. Plak een nieuw token om het te vervangen.",
-			"loadError": "De Telegram-instellingen konden niet worden geladen.",
-			"chatIdHint": "Enter the Telegram chat ID or channel username where updates should be posted.",
-			"chatLabelHint": "Optional label for your reference inside Planner Solverkey.",
-			"connected": "Connected",
-			"connectionHint": "Use a Telegram bot token and chat ID to send project task updates into a chat or topic.",
-			"connectionTitle": "Telegram bot connection",
-			"disconnect": "Disconnect",
-			"events": {
-				"taskCommentCreated": "New comments",
-				"taskCreated": "New tasks",
-				"taskDescriptionChanged": "Description changes",
-				"taskPriorityChanged": "Priority changes",
-				"taskStatusChanged": "Status changes",
-				"taskTitleChanged": "Title changes"
-			},
-			"eventsHint": "Choose which project changes should post to Telegram.",
-			"eventsTitle": "Event notifications",
-			"paused": "Paused",
-			"saveChanges": "Save changes",
-			"threadIdHint": "Optional. Use this for forum topics inside Telegram groups."
+			"loadError": "De Telegram-instellingen konden niet worden geladen."
 		},
 		"mattermostIntegration": {
 			"connect": "Connect Mattermost",
@@ -3173,8 +3073,8 @@
 				"contentWithoutTask": "Tijdregistratie gestart voor een taak"
 			},
 			"task_mention": {
-				"title": "{{mentionerName}} mentioned you",
-				"content": "{{mentionerName}} mentioned you in: {{taskTitle}}"
+				"title": "{{mentionerName}} heeft je vermeld",
+				"content": "{{mentionerName}} heeft je vermeld in: {{taskTitle}}"
 			},
 			"task_comment": {
 				"title": "{{commenterName}} heeft gereageerd op je taak",
@@ -3188,17 +3088,17 @@
 				"title": "Taak te laat",
 				"content": "{{taskTitle}} is over de einddatum heen"
 			},
-			"task_due_date_changed": {
-				"content": "Task \"{{taskTitle}}\" due date was updated",
-				"title": "Task due date changed"
+			"task_title_changed": {
+				"title": "Task title changed",
+				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\""
 			},
 			"task_priority_changed": {
-				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\"",
-				"title": "Task priority changed"
+				"title": "Task priority changed",
+				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\""
 			},
-			"task_title_changed": {
-				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\"",
-				"title": "Task title changed"
+			"task_due_date_changed": {
+				"title": "Task due date changed",
+				"content": "Task \"{{taskTitle}}\" due date was updated"
 			}
 		},
 		"reminderLeadTime": {
@@ -3530,7 +3430,7 @@
 			"types": {
 				"blocks": "blokkeert",
 				"related": "is gerelateerd aan",
-				"blocked_by": "blocked by"
+				"blocked_by": "geblokkeerd door"
 			},
 			"blockedBy": "Geblokkeerd door",
 			"parentPlaceholder": "Bovenliggende taak instellen…"
@@ -3819,15 +3719,15 @@
 			"columnPlaceholder": "Naar kolom verplaatsen…"
 		},
 		"move": {
-			"title": "Move task",
-			"projectLabel": "Destination project",
-			"projectPlaceholder": "Select a project",
-			"statusLabel": "Destination status",
-			"statusHintKeep": "This project's workflow already supports the current status.",
-			"statusHintAdjust": "Choose the status to use in the destination project.",
-			"action": "Move task",
-			"success": "Task moved successfully",
-			"error": "Failed to move task"
+			"title": "Taak verplaatsen",
+			"projectLabel": "Doelproject",
+			"projectPlaceholder": "Selecteer een project",
+			"statusLabel": "Doelstatus",
+			"statusHintKeep": "De workflow van dit project ondersteunt de huidige status al.",
+			"statusHintAdjust": "Kies de status die in het doelproject gebruikt moet worden.",
+			"action": "Taak verplaatsen",
+			"success": "Taak succesvol verplaatst",
+			"error": "Verplaatsen taak mislukt"
 		},
 		"editor": {
 			"table": {
@@ -3958,7 +3858,7 @@
 			"afterDue": "{{date}} ligt na de vervaldatum"
 		},
 		"timeTracking": {
-			"empty": "No time entries yet. Press Start to begin tracking.",
+			"empty": "Nog geen tijd geregistreerd.",
 			"loadError": "Kan de tijdregistraties niet laden.",
 			"retry": "Opnieuw proberen",
 			"running": "Actief",
@@ -3966,108 +3866,83 @@
 			"startError": "Kan de timer niet starten.",
 			"stop": "Timer stoppen",
 			"stopError": "Kan de timer niet stoppen.",
-			"title": "Time tracking",
-			"unknownUser": "Unknown user",
+			"title": "Tijdregistratie",
+			"unknownUser": "Onbekend",
 			"durationSeconds": "{{seconds, number}} s",
 			"durationMinutes": "{{minutes, number}} min",
 			"durationHoursMinutes": "{{hours, number}} u {{minutes, number}} min",
-			"actions": {
-				"pause": "Pause",
-				"start": "Start",
-				"switchAndStart": "Switch & start"
-			},
-			"deleteEntry": "Delete entry",
-			"floating": {
-				"activeTask": "Active task",
-				"ariaLabel": "Active time tracker",
-				"ariaPause": "Pause timer",
-				"ariaSwitch": "Switch task",
-				"empty": {
-					"noMatches": "No matching tasks",
-					"noTasks": "No other tasks assigned to you"
-				},
-				"openTask": "Open active task",
-				"searchPlaceholder": "Search your tasks…",
-				"switchTask": "Switch task"
-			},
 			"live": "live",
-			"loadingEntries": "Loading entries…",
-			"toast": {
-				"deleteFailed": "Failed to delete time entry",
-				"entryDeleted": "Time entry deleted",
-				"paused": "Timer paused",
-				"pauseFailed": "Failed to pause timer",
-				"started": "Timer started",
-				"switched": "Switched timer to this task",
-				"switchedShort": "Switched timer",
-				"switchFailed": "Failed to switch timer",
-				"updateFailed": "Failed to update timer"
-			},
-			"tooltip": {
-				"pause": "Pause the timer",
-				"start": "Start tracking time on this task",
-				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
-			},
 			"trackingOn": "tracking on {{title}}",
+			"loadingEntries": "Loading entries…",
+			"deleteEntry": "Delete entry",
 			"manual": {
-				"descriptionLabel": "Description",
-				"descriptionPlaceholder": "What did you work on? (optional)",
-				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
-				"dialogTitle": "Add manual time entry",
-				"durationLabel": "Duration",
-				"endLabel": "End",
-				"errors": {
-					"endBeforeStart": "End time must be after start time.",
-					"future": "Start and end time cannot be in the future.",
-					"missingTimes": "Please set both start and end times."
-				},
 				"openLabel": "Add manual entry",
 				"openTooltip": "Add a time entry manually",
+				"dialogTitle": "Add manual time entry",
+				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
 				"startLabel": "Start",
+				"endLabel": "End",
+				"descriptionLabel": "Description",
+				"descriptionPlaceholder": "What did you work on? (optional)",
+				"durationLabel": "Duration",
 				"submit": "Add entry",
+				"errors": {
+					"missingTimes": "Please set both start and end times.",
+					"endBeforeStart": "End time must be after start time.",
+					"future": "Start and end time cannot be in the future."
+				},
 				"toast": {
-					"failed": "Failed to add time entry",
-					"success": "Time entry added"
+					"success": "Time entry added",
+					"failed": "Failed to add time entry"
 				}
 			},
-			"project": {
-				"noPendingTask": "No pending tasks to track",
-				"start": "Track",
-				"startedOnTask": "Tracking time on \"{{title}}\"",
-				"startTooltip": "Start tracking the next pending task: {{title}}"
-			}
-		},
-		"myTasks": {
-			"aria": {
-				"pauseTimer": "Pause timer",
-				"startTimer": "Start timer"
-			},
-			"empty": {
-				"description": "When you get assigned to tasks in this workspace they will show up here, grouped by project.",
-				"title": "No tasks assigned to you"
-			},
-			"filter": {
-				"hideCompleted": "Hide completed",
-				"noMatches": "No tasks match the current filter.",
-				"showCompleted": "Show completed"
-			},
-			"pageTitle": "My tasks",
-			"summary": {
-				"across": "across",
-				"projects_one": "{{count}} project",
-				"projects_other": "{{count}} projects",
-				"tasks_one": "{{count}} task",
-				"tasks_other": "{{count}} tasks"
-			},
-			"tooltip": {
+			"actions": {
+				"start": "Start",
 				"pause": "Pause",
-				"start": "Start timer",
 				"switchAndStart": "Switch & start"
 			},
-			"untitledProject": "Untitled project",
-			"sort": {
-				"date": "Date",
-				"datePriority": "Date & priority"
+			"tooltip": {
+				"start": "Start tracking time on this task",
+				"pause": "Pause the timer",
+				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
+			},
+			"toast": {
+				"started": "Timer started",
+				"paused": "Timer paused",
+				"switched": "Switched timer to this task",
+				"switchedShort": "Switched timer",
+				"entryDeleted": "Time entry deleted",
+				"updateFailed": "Failed to update timer",
+				"pauseFailed": "Failed to pause timer",
+				"switchFailed": "Failed to switch timer",
+				"deleteFailed": "Failed to delete time entry"
+			},
+			"floating": {
+				"ariaLabel": "Active time tracker",
+				"openTask": "Open active task",
+				"activeTask": "Active task",
+				"switchTask": "Switch task",
+				"searchPlaceholder": "Search your tasks…",
+				"empty": {
+					"noTasks": "No other tasks assigned to you",
+					"noMatches": "No matching tasks"
+				},
+				"ariaPause": "Pause timer",
+				"ariaSwitch": "Switch task"
+			},
+			"project": {
+				"start": "Track",
+				"startTooltip": "Start tracking the next pending task: {{title}}",
+				"noPendingTask": "No pending tasks to track",
+				"startedOnTask": "Tracking time on \"{{title}}\""
+			},
+			"summary": {
+				"byTask": "By task",
+				"byUser": "By person",
+				"empty": "No hours logged yet",
+				"loading": "Loading hours…",
+				"taskTotal": "Hours logged on this task",
+				"title": "Project hours"
 			}
 		}
 	},
@@ -4127,7 +4002,7 @@
 			"noDueDate": "Geen einddatum",
 			"reorderHandle": "Project opnieuw ordenen",
 			"reorderError": "Projecten opnieuw ordenen mislukt",
-			"emptyDescriptionReadOnly": "There are no projects in this workspace yet. Ask an admin to create one.",
+			"emptyDescriptionReadOnly": "Er zijn nog geen projecten in deze werkruimte. Vraag een beheerder om er een aan te maken.",
 			"unavailable": {
 				"backToWorkspace": "Back to workspace",
 				"noAccessDescription": "Ask a workspace admin to give you access.",
@@ -4237,7 +4112,7 @@
 			"owner": "Eigenaar",
 			"admin": "Beheerder",
 			"member": "Lid",
-			"viewer": "Viewer"
+			"viewer": "Kijker"
 		},
 		"members": {
 			"pageTitle": "Leden",
@@ -4287,8 +4162,8 @@
 			"cancelInviteSuccess": "Uitnodiging succesvol geannuleerd",
 			"cancelInviteError": "Annuleren uitnodiging mislukt",
 			"ariaInvitationActions": "Uitnodigingsacties",
-			"roleUpdateSuccess": "Role updated",
-			"roleUpdateError": "Failed to update role"
+			"roleUpdateSuccess": "Rol bijgewerkt",
+			"roleUpdateError": "Bijwerken rol mislukt"
 		},
 		"projectAccess": {
 			"allProjects": "All projects",

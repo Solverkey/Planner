@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Planner Solverkey",
+		"appName": "Kaneo",
 		"actions": {
 			"cancel": "Отмена",
 			"close": "Закрыть",
@@ -13,7 +13,9 @@
 			"filter": "Фильтр"
 		},
 		"a11y": {
-			"toggleSidebar": "Переключить боковую панель"
+			"toggleSidebar": "Переключить боковую панель",
+			"loading": "Loading",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Боковая панель",
@@ -96,7 +98,7 @@
 				"errorToast": "Не удалось создать проект"
 			},
 			"createWorkspace": {
-				"breadcrumbKaneo": "PLANNER SOLVERKEY",
+				"breadcrumbKaneo": "KANEO",
 				"title": "Создать новую рабочую область",
 				"description": "Создайте новую рабочую область, указав её название.",
 				"namePlaceholder": "Название рабочей области",
@@ -180,8 +182,8 @@
 			"guestError": "Не удалось войти как гость",
 			"errors": {
 				"account_not_linked": "Не удалось привязать эту учётную запись к существующему аккаунту. Войдите по электронной почте, чтобы подтвердить аккаунт, затем повторите вход через SSO. Если вход по почте недоступен, обратитесь к администратору.",
-				"oauth_code_verification_failed": "OAuth verification failed. Please try again.",
-				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Registration is currently disabled. You need a valid invitation to create an account.",
+				"oauth_code_verification_failed": "Не удалось выполнить проверку OAuth. Попробуйте ещё раз.",
+				"registration_is_currently_disabled_you_need_a_valid_invitation_to_create_an_account_": "Регистрация в данный момент отключена. Для создания аккаунта требуется действительное приглашение.",
 				"use_a_permanent_email_address_disposable_addresses_cannot_create_accounts_": "Используйте постоянный адрес электронной почты. С одноразовыми адресами создать аккаунт нельзя."
 			},
 			"instanceStatusError": "Не удалось связаться с сервером. Повторите попытку чуть позже.",
@@ -329,11 +331,10 @@
 			"loadFailed": {
 				"title": "Не удалось загрузить приглашение",
 				"description": "Проверьте подключение и перезагрузите страницу."
-			},
-			"inviteBodySignedOut": "<inviter>{{inviterName}}</inviter> приглашает вас присоединиться к рабочей области в Planner Solverkey."
+			}
 		},
 		"onboarding": {
-			"pageTitle": "Добро пожаловать в Planner Solverkey",
+			"pageTitle": "Добро пожаловать в Kaneo",
 			"workspaceName": "Название рабочей области",
 			"workspaceNamePlaceholder": "например, Acme Inc, Моя команда",
 			"toast": {
@@ -617,22 +618,12 @@
 				"title": "Delete account",
 				"sessionTooOld": "For security, sign out and sign back in before deleting your account."
 			},
-			"emailHint": "Вы входите с этим адресом.",
-			"photo": {
-				"change": "Change photo",
-				"error": "Failed to update profile photo",
-				"hint": "Square image, up to 5 MB. It is resized automatically.",
-				"invalidType": "Please choose an image file",
-				"remove": "Remove photo",
-				"removed": "Profile photo removed",
-				"tooLarge": "Image is too large (max 5 MB)",
-				"updated": "Profile photo updated"
-			}
+			"emailHint": "Вы входите с этим адресом."
 		},
 		"notificationsPage": {
 			"pageTitle": "Уведомления",
 			"title": "Уведомления",
-			"subtitle": "Выберите, как Planner Solverkey доставляет уведомления и какие каналы использовать.",
+			"subtitle": "О чём Kaneo вам сообщает и куда.",
 			"statusConnected": "Подключено",
 			"statusPaused": "Приостановлено",
 			"emailTitle": "Электронная почта",
@@ -665,7 +656,7 @@
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
 			"webhookSecretPlaceholder": "Необязательный общий секрет",
 			"webhookSecretHintConfigured": "Секрет подписи уже настроен ({{masked}}). Введите новый для замены.",
-			"webhookSecretHintOptional": "Необязательно. Planner Solverkey подписывает тело запроса, если секрет задан.",
+			"webhookSecretHintOptional": "Kaneo подписывает тело запроса, если задан секрет.",
 			"connectWebhook": "Подключить вебхук",
 			"allProjects": "Все проекты",
 			"noProjectsInWorkspace": "В этой рабочей области пока нет проектов.",
@@ -758,7 +749,7 @@
 		},
 		"preferencesPage": {
 			"title": "Настройки",
-			"subtitle": "Настройте Planner Solverkey под себя.",
+			"subtitle": "Как Kaneo выглядит и работает для вас.",
 			"appearanceTitle": "Основные",
 			"theme": "Тема",
 			"selectTheme": "Выберите тему",
@@ -810,8 +801,7 @@
 			"keysNote": "Ключ может всё, что можете вы. Удаляйте ключи, которыми больше не пользуетесь.",
 			"keysTitle": "Ключи",
 			"loadError": "Не удалось загрузить API-ключи. Попробуйте ещё раз.",
-			"newKey": "Новый ключ",
-			"apiKeysCardDescription": "Создавайте и управляйте API-ключами для программного доступа к Planner Solverkey."
+			"newKey": "Новый ключ"
 		},
 		"apiKey": {
 			"createdModal": {
@@ -832,7 +822,7 @@
 			},
 			"createDialog": {
 				"title": "Новый API-ключ",
-				"description": "Создайте новый API-ключ для программного доступа к Planner Solverkey API.",
+				"description": "Ключ может всё, что можете вы.",
 				"nameLabel": "Название",
 				"namePlaceholder": "Мой API-ключ",
 				"nameDescription": "Чтобы помнить, где он используется.",
@@ -952,9 +942,7 @@
 			"moveDialogTitle": "Переместить в другую рабочую область?",
 			"moveTargetLabel": "Рабочая область",
 			"moving": "Перемещение...",
-			"tasksTitle": "Задачи",
-			"importExportTasks": "Import/Export",
-			"importExportTasksDescription": "Import and export tasks."
+			"tasksTitle": "Задачи"
 		},
 		"projectIntegrations": {
 			"pageTitle": "Интеграции",
@@ -1050,12 +1038,12 @@
 				"removeError": "Не удалось удалить интеграцию с GitHub",
 				"issuesImported": "Issues успешно импортированы",
 				"importError": "Не удалось импортировать issues",
-				"commentOnEnabled": "Planner Solverkey будет комментировать новые issues ссылкой на задачу",
+				"commentOnEnabled": "Kaneo будет комментировать новые issues ссылкой на задачу",
 				"commentOnDisabled": "Комментарии со ссылками на задачи в новых issues отключены",
 				"settingsUpdateError": "Не удалось обновить интеграцию с GitHub"
 			},
-			"commentTaskLinkTitle": "Комментировать ссылкой Planner Solverkey в новых issues",
-			"commentTaskLinkHint": "Когда включено, Planner Solverkey оставляет комментарий в каждом новом GitHub issue со ссылкой на задачу.",
+			"commentTaskLinkTitle": "Оставлять ссылку Kaneo в комментарии к новым issues",
+			"commentTaskLinkHint": "Чтобы на GitHub можно было сразу перейти к задаче.",
 			"updatePermissions": "Обновить права",
 			"installGithubApp": "Установить GitHub App",
 			"importSectionHint": "Импортируйте открытые issues репозитория как задачи.",
@@ -1091,12 +1079,12 @@
 				"removeError": "Не удалось удалить интеграцию с Gitea",
 				"issuesImported": "Issues успешно импортированы",
 				"importError": "Не удалось импортировать issues",
-				"commentOnEnabled": "Planner Solverkey будет комментировать новые issues ссылкой на задачу",
+				"commentOnEnabled": "Kaneo будет комментировать новые issues ссылкой на задачу",
 				"commentOnDisabled": "Комментарии со ссылками на задачи в новых issues отключены",
 				"settingsUpdateError": "Не удалось обновить интеграцию с Gitea"
 			},
-			"commentTaskLinkTitle": "Комментировать ссылкой Planner Solverkey в новых issues",
-			"commentTaskLinkHint": "Когда включено, Planner Solverkey оставляет комментарий в каждом новом issue со ссылкой на задачу.",
+			"commentTaskLinkTitle": "Оставлять ссылку Kaneo в комментарии к новым issues",
+			"commentTaskLinkHint": "Чтобы в Gitea можно было сразу перейти к задаче.",
 			"webhookHint": "Добавьте этот вебхук в настройках репозитория, чтобы изменения возвращались в Kaneo.",
 			"baseUrlLabel": "URL Gitea",
 			"tokenLabel": "Персональный токен доступа",
@@ -1162,10 +1150,10 @@
 			},
 			"webhookLabel": "URL эндпоинта",
 			"webhookPlaceholder": "https://example.com/webhooks/kaneo",
-			"webhookHint": "Planner Solverkey отправляет POST-запросы с JSON-данными для каждого включённого события.",
+			"webhookHint": "Kaneo отправляет POST-запросы с JSON-данными для каждого включённого события.",
 			"secretLabel": "Секрет подписи",
 			"secretPlaceholder": "Общий секрет",
-			"secretHint": "Необязательно. Если задан, Planner Solverkey подписывает тело запроса и отправляет hex-дайджест в заголовке X-Kaneo-Signature.",
+			"secretHint": "Kaneo подписывает им каждый запрос и отправляет дайджест в заголовке X-Kaneo-Signature.",
 			"secretHintConfigured": "Текущий секрет: {{secret}}. Вставьте новый, чтобы заменить его.",
 			"eventsTitle": "Когда отправлять",
 			"events": {
@@ -1217,8 +1205,7 @@
 			"chatLabelPlaceholder": "Обновления разработки",
 			"connect": "Подключить Telegram",
 			"botTokenSavedPlaceholder": "Сохранено. Вставьте новый токен, чтобы заменить его.",
-			"loadError": "Не удалось загрузить настройки Telegram.",
-			"chatLabelHint": "Необязательная метка для справки внутри Planner Solverkey."
+			"loadError": "Не удалось загрузить настройки Telegram."
 		},
 		"repositoryBrowser": {
 			"title": "Выберите репозиторий",
@@ -1263,8 +1250,8 @@
 			"invalidFormat": "Некорректный формат файла импорта",
 			"noFileDropped": "Файл не был перетащен",
 			"notJsonFile": "Пожалуйста, загрузите JSON-файл",
-			"importSuccess": "Imported {{count}} tasks successfully",
-			"importPartialError": "Failed to import {{count}} tasks",
+			"importSuccess": "Успешно импортировано {{count}} задач",
+			"importPartialError": "Не удалось импортировать {{count}} задач",
 			"export": "Экспорт",
 			"exportDescription": "Скачайте все задачи этого проекта в виде файла.",
 			"import": "Импорт",
@@ -2987,7 +2974,7 @@
 			"members": "Участники",
 			"invitations": "Приглашения",
 			"more": "Ещё",
-			"backToBoard": "Back to board",
+			"backToBoard": "Назад к доске",
 			"home": "Home",
 			"inbox": "Inbox",
 			"invitePeople": "Invite people",
@@ -3196,8 +3183,8 @@
 				"contentWithoutTask": "Трекинг времени начат для задачи"
 			},
 			"task_mention": {
-				"title": "{{mentionerName}} mentioned you",
-				"content": "{{mentionerName}} mentioned you in: {{taskTitle}}"
+				"title": "{{mentionerName}} упомянул вас",
+				"content": "{{mentionerName}} упомянул вас в задаче: {{taskTitle}}"
 			},
 			"task_comment": {
 				"title": "{{commenterName}} прокомментировал вашу задачу",
@@ -3211,17 +3198,17 @@
 				"title": "Задача просрочена",
 				"content": "Срок выполнения задачи «{{taskTitle}}» истёк"
 			},
-			"task_due_date_changed": {
-				"content": "Task \"{{taskTitle}}\" due date was updated",
-				"title": "Task due date changed"
+			"task_title_changed": {
+				"title": "Task title changed",
+				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\""
 			},
 			"task_priority_changed": {
-				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\"",
-				"title": "Task priority changed"
+				"title": "Task priority changed",
+				"content": "Task \"{{taskTitle}}\" priority changed from \"{{oldPriority}}\" to \"{{newPriority}}\""
 			},
-			"task_title_changed": {
-				"content": "Task \"{{oldTitle}}\" was renamed to \"{{taskTitle}}\"",
-				"title": "Task title changed"
+			"task_due_date_changed": {
+				"title": "Task due date changed",
+				"content": "Task \"{{taskTitle}}\" due date was updated"
 			}
 		},
 		"reminderLeadTime": {
@@ -3371,8 +3358,8 @@
 			"importedBy": "Imported by {{name}}",
 			"commentedOnForge": "прокомментировал на {{forge}}"
 		},
-		"moved": "moved task from \"{{from}}\" to \"{{to}}\"",
-		"created": "created this task",
+		"moved": "переместил задачу из «{{from}}» в «{{to}}»",
+		"created": "создал эту задачу",
 		"movedFromOtherProject": "moved task from another project to \"{{to}}\""
 	},
 	"tasks": {
@@ -3418,8 +3405,8 @@
 		"common": {
 			"selectTask": "Выбрать задачу",
 			"loadingTask": "Загрузка задачи...",
-			"taskNotFound": "Task not found",
-			"taskNotFoundDescription": "The task you are looking for does not exist or has been deleted.",
+			"taskNotFound": "Задача не найдена",
+			"taskNotFoundDescription": "Задача, которую вы ищете, не существует или была удалена.",
 			"ticketAmbiguous": "Идентификатор соответствует нескольким задачам",
 			"ticketAmbiguousDescription": "{{ticketId}} соответствует задачам в нескольких проектах этой рабочей области. Задайте одному из этих проектов другой ключ, чтобы ссылка заработала.",
 			"ticketNotFoundDescription": "В этой рабочей области нет задачи с идентификатором {{ticketId}}, или у вас нет к ней доступа.",
@@ -3559,7 +3546,7 @@
 			"types": {
 				"blocks": "блокирует",
 				"related": "связана с",
-				"blocked_by": "blocked by"
+				"blocked_by": "заблокирована"
 			},
 			"blockedBy": "Блокируется",
 			"parentPlaceholder": "Задать родительскую задачу…"
@@ -3706,7 +3693,7 @@
 				"dueNextWeek": "Срок на следующей неделе",
 				"noDueDate": "Без срока"
 			},
-			"moveAllSuccess": "Moved {{count}} tasks to To Do"
+			"moveAllSuccess": "{{count}} задач перемещено в «К выполнению»"
 		},
 		"sort": {
 			"direction": "Направление",
@@ -3742,7 +3729,7 @@
 				"include": "включает",
 				"exclude": "исключает"
 			},
-			"selectedCount": "{{count}} selected",
+			"selectedCount": "{{count}} выбрано",
 			"allCustomFieldValues": "All values",
 			"noCustomFieldValues": "No custom field values",
 			"noValuesUsedYet": "No values used yet"
@@ -3784,7 +3771,7 @@
 			"success_few": "{{count}} задачи архивированы",
 			"success_many": "{{count}} задач архивировано",
 			"success_other": "{{count}} задач архивировано",
-			"success": "Archived {{count}} tasks",
+			"success": "{{count}} задач архивировано",
 			"confirmTitle_one": "Архивировать {{count}} завершённую задачу?",
 			"confirmTitle_few": "Архивировать {{count}} завершённые задачи?",
 			"confirmTitle_many": "Архивировать {{count}} завершённых задач?",
@@ -3894,19 +3881,19 @@
 			"searchActions": "Поиск действий...",
 			"noActionsFound": "Действия не найдены.",
 			"changeStatus": "Изменить статус",
-			"selectedCount": "{{count}} selected",
-			"moveToBacklogSuccess": "{{count}} tasks moved to backlog",
-			"moveToBoardSuccess": "{{count}} tasks moved to board",
+			"selectedCount": "{{count}} выбрано",
+			"moveToBacklogSuccess": "{{count}} задач перемещено в бэклог",
+			"moveToBoardSuccess": "{{count}} задач перемещено на доску",
 			"deleteConfirmTitle_one": "Удалить {{count}} задачу?",
 			"deleteConfirmTitle_few": "Удалить {{count}} задачи?",
 			"deleteConfirmTitle_many": "Удалить {{count}} задач?",
 			"deleteConfirmTitle_other": "Удалить {{count}} задачи?",
 			"deleteConfirmDescription": "Выбранные задачи и все их данные будут безвозвратно удалены. Это действие нельзя отменить.",
-			"deleteSuccess": "{{count}} tasks deleted",
-			"archiveSuccess": "{{count}} tasks archived",
-			"updateSuccess": "{{count}} tasks updated",
-			"assignSuccess": "{{count}} tasks assigned",
-			"addLabelSuccess": "Label added to {{count}} tasks",
+			"deleteSuccess": "{{count}} задач удалено",
+			"archiveSuccess": "{{count}} задач архивировано",
+			"updateSuccess": "{{count}} задач обновлено",
+			"assignSuccess": "{{count}} задач назначено",
+			"addLabelSuccess": "Метка добавлена к {{count}} задачам",
 			"clearSelection": "Снять выделение",
 			"selectAll": "Выбрать все",
 			"moreActions": "Другие действия",
@@ -3914,8 +3901,7 @@
 			"priorityPlaceholder": "Задать приоритет…",
 			"assigneePlaceholder": "Назначить…",
 			"labelPlaceholder": "Добавить метку…",
-			"columnPlaceholder": "Переместить в колонку…",
-			"deleteConfirm": "Delete {{count}} tasks? This action cannot be undone."
+			"columnPlaceholder": "Переместить в колонку…"
 		},
 		"editor": {
 			"table": {
@@ -4068,7 +4054,7 @@
 			"afterDue": "{{date}} позже срока"
 		},
 		"timeTracking": {
-			"empty": "No time entries yet. Press Start to begin tracking.",
+			"empty": "Время ещё не записано.",
 			"loadError": "Не удалось загрузить записи времени.",
 			"retry": "Повторить",
 			"running": "Идёт отсчёт",
@@ -4076,108 +4062,83 @@
 			"startError": "Не удалось запустить таймер.",
 			"stop": "Остановить таймер",
 			"stopError": "Не удалось остановить таймер.",
-			"title": "Time tracking",
-			"unknownUser": "Unknown user",
+			"title": "Учёт времени",
+			"unknownUser": "Неизвестно",
 			"durationSeconds": "{{seconds, number}} с",
 			"durationMinutes": "{{minutes, number}} мин",
 			"durationHoursMinutes": "{{hours, number}} ч {{minutes, number}} мин",
-			"actions": {
-				"pause": "Pause",
-				"start": "Start",
-				"switchAndStart": "Switch & start"
-			},
-			"deleteEntry": "Delete entry",
-			"floating": {
-				"activeTask": "Active task",
-				"ariaLabel": "Active time tracker",
-				"ariaPause": "Pause timer",
-				"ariaSwitch": "Switch task",
-				"empty": {
-					"noMatches": "No matching tasks",
-					"noTasks": "No other tasks assigned to you"
-				},
-				"openTask": "Open active task",
-				"searchPlaceholder": "Search your tasks…",
-				"switchTask": "Switch task"
-			},
 			"live": "live",
-			"loadingEntries": "Loading entries…",
-			"toast": {
-				"deleteFailed": "Failed to delete time entry",
-				"entryDeleted": "Time entry deleted",
-				"paused": "Timer paused",
-				"pauseFailed": "Failed to pause timer",
-				"started": "Timer started",
-				"switched": "Switched timer to this task",
-				"switchedShort": "Switched timer",
-				"switchFailed": "Failed to switch timer",
-				"updateFailed": "Failed to update timer"
-			},
-			"tooltip": {
-				"pause": "Pause the timer",
-				"start": "Start tracking time on this task",
-				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
-			},
 			"trackingOn": "tracking on {{title}}",
+			"loadingEntries": "Loading entries…",
+			"deleteEntry": "Delete entry",
 			"manual": {
-				"descriptionLabel": "Description",
-				"descriptionPlaceholder": "What did you work on? (optional)",
-				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
-				"dialogTitle": "Add manual time entry",
-				"durationLabel": "Duration",
-				"endLabel": "End",
-				"errors": {
-					"endBeforeStart": "End time must be after start time.",
-					"future": "Start and end time cannot be in the future.",
-					"missingTimes": "Please set both start and end times."
-				},
 				"openLabel": "Add manual entry",
 				"openTooltip": "Add a time entry manually",
+				"dialogTitle": "Add manual time entry",
+				"dialogDescription": "Use this if you forgot to start the timer. Set the start and end time of the work you did.",
 				"startLabel": "Start",
+				"endLabel": "End",
+				"descriptionLabel": "Description",
+				"descriptionPlaceholder": "What did you work on? (optional)",
+				"durationLabel": "Duration",
 				"submit": "Add entry",
+				"errors": {
+					"missingTimes": "Please set both start and end times.",
+					"endBeforeStart": "End time must be after start time.",
+					"future": "Start and end time cannot be in the future."
+				},
 				"toast": {
-					"failed": "Failed to add time entry",
-					"success": "Time entry added"
+					"success": "Time entry added",
+					"failed": "Failed to add time entry"
 				}
 			},
-			"project": {
-				"noPendingTask": "No pending tasks to track",
-				"start": "Track",
-				"startedOnTask": "Tracking time on \"{{title}}\"",
-				"startTooltip": "Start tracking the next pending task: {{title}}"
-			}
-		},
-		"myTasks": {
-			"aria": {
-				"pauseTimer": "Pause timer",
-				"startTimer": "Start timer"
-			},
-			"empty": {
-				"description": "When you get assigned to tasks in this workspace they will show up here, grouped by project.",
-				"title": "No tasks assigned to you"
-			},
-			"filter": {
-				"hideCompleted": "Hide completed",
-				"noMatches": "No tasks match the current filter.",
-				"showCompleted": "Show completed"
-			},
-			"pageTitle": "My tasks",
-			"summary": {
-				"across": "across",
-				"projects_one": "{{count}} project",
-				"projects_other": "{{count}} projects",
-				"tasks_one": "{{count}} task",
-				"tasks_other": "{{count}} tasks"
-			},
-			"tooltip": {
+			"actions": {
+				"start": "Start",
 				"pause": "Pause",
-				"start": "Start timer",
 				"switchAndStart": "Switch & start"
 			},
-			"untitledProject": "Untitled project",
-			"sort": {
-				"date": "Date",
-				"datePriority": "Date & priority"
+			"tooltip": {
+				"start": "Start tracking time on this task",
+				"pause": "Pause the timer",
+				"switch": "Currently tracking time on \"{{title}}\". Click to switch."
+			},
+			"toast": {
+				"started": "Timer started",
+				"paused": "Timer paused",
+				"switched": "Switched timer to this task",
+				"switchedShort": "Switched timer",
+				"entryDeleted": "Time entry deleted",
+				"updateFailed": "Failed to update timer",
+				"pauseFailed": "Failed to pause timer",
+				"switchFailed": "Failed to switch timer",
+				"deleteFailed": "Failed to delete time entry"
+			},
+			"floating": {
+				"ariaLabel": "Active time tracker",
+				"openTask": "Open active task",
+				"activeTask": "Active task",
+				"switchTask": "Switch task",
+				"searchPlaceholder": "Search your tasks…",
+				"empty": {
+					"noTasks": "No other tasks assigned to you",
+					"noMatches": "No matching tasks"
+				},
+				"ariaPause": "Pause timer",
+				"ariaSwitch": "Switch task"
+			},
+			"project": {
+				"start": "Track",
+				"startTooltip": "Start tracking the next pending task: {{title}}",
+				"noPendingTask": "No pending tasks to track",
+				"startedOnTask": "Tracking time on \"{{title}}\""
+			},
+			"summary": {
+				"byTask": "By task",
+				"byUser": "By person",
+				"empty": "No hours logged yet",
+				"loading": "Loading hours…",
+				"taskTotal": "Hours logged on this task",
+				"title": "Project hours"
 			}
 		}
 	},
@@ -4237,7 +4198,7 @@
 			"noDueDate": "Без срока",
 			"reorderHandle": "Изменить порядок проекта",
 			"reorderError": "Не удалось изменить порядок проектов",
-			"emptyDescriptionReadOnly": "There are no projects in this workspace yet. Ask an admin to create one.",
+			"emptyDescriptionReadOnly": "В этой рабочей области пока нет проектов. Попросите администратора создать проект.",
 			"unavailable": {
 				"backToWorkspace": "Back to workspace",
 				"noAccessDescription": "Ask a workspace admin to give you access.",
@@ -4355,7 +4316,7 @@
 			"owner": "Владелец",
 			"admin": "Администратор",
 			"member": "Участник",
-			"viewer": "Viewer"
+			"viewer": "Наблюдатель"
 		},
 		"members": {
 			"pageTitle": "Участники",
@@ -4405,8 +4366,8 @@
 			"cancelInviteSuccess": "Приглашение успешно отменено",
 			"cancelInviteError": "Не удалось отменить приглашение",
 			"ariaInvitationActions": "Действия с приглашением",
-			"roleUpdateSuccess": "Role updated",
-			"roleUpdateError": "Failed to update role"
+			"roleUpdateSuccess": "Роль обновлена",
+			"roleUpdateError": "Не удалось обновить роль"
 		},
 		"projectAccess": {
 			"allProjects": "All projects",

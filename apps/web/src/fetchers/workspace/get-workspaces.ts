@@ -4,7 +4,9 @@ const getWorkspaces = async () => {
   const { data, error } = await authClient.organization.list();
 
   if (error) {
-    throw new Error(error.message || "Failed to fetch workspaces");
+    throw new Error(
+      error.message || "Error al obtener los espacios de trabajo",
+    );
   }
 
   return data || [];

@@ -1,6 +1,6 @@
 {
 	"common": {
-		"appName": "Planner Solverkey",
+		"appName": "Kaneo",
 		"actions": {
 			"cancel": "Cancel",
 			"close": "Close",
@@ -13,7 +13,9 @@
 			"filter": "Filter"
 		},
 		"a11y": {
-			"toggleSidebar": "Toggle sidebar"
+			"toggleSidebar": "Toggle sidebar",
+			"loading": "Loading",
+			"toggleTheme": "Toggle theme"
 		},
 		"sidebar": {
 			"title": "Sidebar",
@@ -96,7 +98,7 @@
 				"errorToast": "Failed to create project"
 			},
 			"createWorkspace": {
-				"breadcrumbKaneo": "PLANNER SOLVERKEY",
+				"breadcrumbKaneo": "KANEO",
 				"title": "Create a new workspace",
 				"description": "Create a new workspace by providing a name for your workspace.",
 				"namePlaceholder": "Workspace name",
@@ -329,11 +331,10 @@
 			"loadFailed": {
 				"title": "Couldn't load this invitation",
 				"description": "Check your connection and reload the page."
-			},
-			"inviteBodySignedOut": "<inviter>{{inviterName}}</inviter> has invited you to join their workspace on Planner Solverkey."
+			}
 		},
 		"onboarding": {
-			"pageTitle": "Welcome to Planner Solverkey",
+			"pageTitle": "Welcome to Kaneo",
 			"workspaceName": "Workspace name",
 			"workspaceNamePlaceholder": "e.g. Acme Inc, My Team",
 			"restrictedTitle": "You need an invitation",
@@ -1036,22 +1037,12 @@
 				"error": "Failed to delete account",
 				"sessionTooOld": "For security, sign out and sign back in before deleting your account."
 			},
-			"emailHint": "You sign in with this address.",
-			"photo": {
-				"change": "Change photo",
-				"remove": "Remove photo",
-				"hint": "Square image, up to 5 MB. It is resized automatically.",
-				"updated": "Profile photo updated",
-				"removed": "Profile photo removed",
-				"error": "Failed to update profile photo",
-				"invalidType": "Please choose an image file",
-				"tooLarge": "Image is too large (max 5 MB)"
-			}
+			"emailHint": "You sign in with this address."
 		},
 		"notificationsPage": {
 			"pageTitle": "Notifications",
 			"title": "Notifications",
-			"subtitle": "Choose how Planner Solverkey delivers your account notifications and which channels to use.",
+			"subtitle": "What Kaneo tells you about, and where it reaches you.",
 			"statusConnected": "Connected",
 			"statusPaused": "Paused",
 			"emailTitle": "Email",
@@ -1084,7 +1075,7 @@
 			"webhookUrlPlaceholder": "https://example.com/webhooks/kaneo",
 			"webhookSecretPlaceholder": "Optional shared secret",
 			"webhookSecretHintConfigured": "A signing secret is already configured ({{masked}}). Enter a new one to replace it.",
-			"webhookSecretHintOptional": "Optional. Planner Solverkey signs the request body when a secret is set.",
+			"webhookSecretHintOptional": "Kaneo signs the request body when a secret is set.",
 			"connectWebhook": "Connect webhook",
 			"eventPreferencesTitle": "Notify me about",
 			"eventPreferencesDescription": "Your own comments, mentions, and status changes never notify you.",
@@ -1171,7 +1162,7 @@
 		},
 		"preferencesPage": {
 			"title": "Preferences",
-			"subtitle": "Customize your Planner Solverkey experience.",
+			"subtitle": "How Kaneo looks and works for you.",
 			"appearanceTitle": "General",
 			"theme": "Theme",
 			"selectTheme": "Select a theme",
@@ -1223,8 +1214,7 @@
 			"keysNote": "A key can do anything you can. Delete keys you no longer use.",
 			"emptyTitle": "No API keys yet",
 			"emptyDescription": "Create a key to use the CLI, an MCP client, or your own scripts.",
-			"loadError": "Could not load API keys. Please try again.",
-			"apiKeysCardDescription": "Create and manage API keys for programmatic access to Planner Solverkey."
+			"loadError": "Could not load API keys. Please try again."
 		},
 		"apiKey": {
 			"createdModal": {
@@ -1245,7 +1235,7 @@
 			},
 			"createDialog": {
 				"title": "New API key",
-				"description": "Create a new API key to access the Planner Solverkey API programmatically.",
+				"description": "The key can do anything you can.",
 				"nameLabel": "Name",
 				"namePlaceholder": "My API key",
 				"nameDescription": "So you remember where it's used.",
@@ -2037,12 +2027,12 @@
 				"removeError": "Failed to remove GitHub integration",
 				"issuesImported": "Issues imported successfully",
 				"importError": "Failed to import issues",
-				"commentOnEnabled": "Planner Solverkey will comment with a task link on new issues",
+				"commentOnEnabled": "Kaneo will comment with a task link on new issues",
 				"commentOnDisabled": "Task link comments on new issues are turned off",
 				"settingsUpdateError": "Failed to update GitHub integration"
 			},
-			"commentTaskLinkTitle": "Comment Planner Solverkey link on new issues",
-			"commentTaskLinkHint": "When enabled, Planner Solverkey posts a comment on each new GitHub issue with a link to the task.",
+			"commentTaskLinkTitle": "Comment a Kaneo link on new issues",
+			"commentTaskLinkHint": "So people on GitHub can jump to the task.",
 			"updatePermissions": "Update permissions",
 			"installGithubApp": "Install GitHub App",
 			"importSectionHint": "Import the repository's open issues as tasks.",
@@ -2078,12 +2068,12 @@
 				"removeError": "Failed to remove Gitea integration",
 				"issuesImported": "Issues imported successfully",
 				"importError": "Failed to import issues",
-				"commentOnEnabled": "Planner Solverkey will comment with a task link on new issues",
+				"commentOnEnabled": "Kaneo will comment with a task link on new issues",
 				"commentOnDisabled": "Task link comments on new issues are turned off",
 				"settingsUpdateError": "Failed to update Gitea integration"
 			},
-			"commentTaskLinkTitle": "Comment Planner Solverkey link on new issues",
-			"commentTaskLinkHint": "When enabled, Planner Solverkey posts a comment on each new issue with a link to the task.",
+			"commentTaskLinkTitle": "Comment a Kaneo link on new issues",
+			"commentTaskLinkHint": "So people on Gitea can jump to the task.",
 			"webhookHint": "Add this webhook in the repository settings so changes come back to Kaneo.",
 			"baseUrlLabel": "Gitea URL",
 			"tokenLabel": "Personal access token",
@@ -2210,10 +2200,10 @@
 			},
 			"webhookLabel": "Endpoint URL",
 			"webhookPlaceholder": "https://example.com/webhooks/kaneo",
-			"webhookHint": "Planner Solverkey sends POST requests with a JSON payload for each enabled event.",
+			"webhookHint": "Kaneo sends POST requests with a JSON payload for each enabled event.",
 			"secretLabel": "Signing secret",
 			"secretPlaceholder": "Shared secret",
-			"secretHint": "Optional. If provided, Planner Solverkey signs the request body and sends the hex digest in the X-Kaneo-Signature header.",
+			"secretHint": "Kaneo signs each request with it and sends the digest in the X-Kaneo-Signature header.",
 			"secretHintConfigured": "Current secret: {{secret}}. Paste a new one to replace it.",
 			"eventsTitle": "Send when",
 			"events": {
@@ -2265,8 +2255,7 @@
 			"chatLabelPlaceholder": "Engineering Updates",
 			"connect": "Connect Telegram",
 			"loadError": "Couldn't load the Telegram settings.",
-			"botTokenSavedPlaceholder": "Saved. Paste a new token to replace it.",
-			"chatLabelHint": "Optional label for your reference inside Planner Solverkey."
+			"botTokenSavedPlaceholder": "Saved. Paste a new token to replace it."
 		},
 		"repositoryBrowser": {
 			"title": "Choose a repository",
@@ -3873,8 +3862,8 @@
 			"start": "Start timer",
 			"stop": "Stop timer",
 			"running": "Running",
-			"empty": "No time entries yet. Press Start to begin tracking.",
-			"unknownUser": "Unknown user",
+			"empty": "No time logged yet.",
+			"unknownUser": "Unknown",
 			"startError": "Failed to start the timer.",
 			"stopError": "Failed to stop the timer.",
 			"loadError": "Failed to load time entries.",
@@ -3946,39 +3935,14 @@
 				"startTooltip": "Start tracking the next pending task: {{title}}",
 				"noPendingTask": "No pending tasks to track",
 				"startedOnTask": "Tracking time on \"{{title}}\""
-			}
-		},
-		"myTasks": {
-			"pageTitle": "My tasks",
+			},
 			"summary": {
-				"tasks_one": "{{count}} task",
-				"tasks_other": "{{count}} tasks",
-				"across": "across",
-				"projects_one": "{{count}} project",
-				"projects_other": "{{count}} projects"
-			},
-			"filter": {
-				"showCompleted": "Show completed",
-				"hideCompleted": "Hide completed",
-				"noMatches": "No tasks match the current filter."
-			},
-			"empty": {
-				"title": "No tasks assigned to you",
-				"description": "When you get assigned to tasks in this workspace they will show up here, grouped by project."
-			},
-			"untitledProject": "Untitled project",
-			"tooltip": {
-				"start": "Start timer",
-				"switchAndStart": "Switch & start",
-				"pause": "Pause"
-			},
-			"aria": {
-				"startTimer": "Start timer",
-				"pauseTimer": "Pause timer"
-			},
-			"sort": {
-				"date": "Date",
-				"datePriority": "Date & priority"
+				"byTask": "By task",
+				"byUser": "By person",
+				"empty": "No hours logged yet",
+				"loading": "Loading hours…",
+				"taskTotal": "Hours logged on this task",
+				"title": "Project hours"
 			}
 		}
 	},

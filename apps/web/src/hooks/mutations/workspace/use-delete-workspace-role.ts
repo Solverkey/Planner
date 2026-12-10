@@ -18,7 +18,7 @@ function useDeleteWorkspaceRole() {
         roleName,
       });
       if (error) {
-        throw new Error(error.message || "Failed to delete role");
+        throw new Error(error.message || "Error al eliminar el rol");
       }
       return data;
     },

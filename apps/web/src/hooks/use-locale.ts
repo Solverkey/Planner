@@ -17,7 +17,7 @@ export function useLocale() {
   const setLocale = async (nextLocale: AppLocale) => {
     const { error } = await authClient.updateUser({ locale: nextLocale });
     if (error) {
-      throw new Error(error.message || "Failed to update locale");
+      throw new Error(error.message || "Error al actualizar el idioma");
     }
 
     const resolved = resolveLocale(nextLocale, null);

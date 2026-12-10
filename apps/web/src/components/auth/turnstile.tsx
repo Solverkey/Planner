@@ -51,7 +51,7 @@ function loadScript(): Promise<void> {
     script.defer = true;
     script.setAttribute(SCRIPT_ATTR, "");
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error("Failed to load Turnstile"));
+    script.onerror = () => reject(new Error("Error al cargar Turnstile"));
     document.head.appendChild(script);
   });
   return scriptPromise;

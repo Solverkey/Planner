@@ -32,7 +32,9 @@ function useTransferWorkspaceOwnership() {
         role: "owner",
       });
       if (promote.error) {
-        throw new Error(promote.error.message || "Failed to promote new owner");
+        throw new Error(
+          promote.error.message || "Error al promover al nuevo propietario",
+        );
       }
 
       const demote = await authClient.organization.updateMemberRole({
@@ -42,7 +44,7 @@ function useTransferWorkspaceOwnership() {
       });
       if (demote.error) {
         throw new Error(
-          demote.error.message || "Failed to demote previous owner",
+          demote.error.message || "Error al degradar al propietario anterior",
         );
       }
 
