@@ -3,6 +3,12 @@ import type { AccountPasswordPurpose } from "@kaneo/email";
 type Subjects = Record<AccountPasswordPurpose | "verification", string>;
 
 const subjects = {
+  es: {
+    setup: "Configura tu cuenta de {{instanceName}}",
+    reset: "Elige una nueva contraseña de {{instanceName}}",
+    verification:
+      "Confirma tu dirección de correo electrónico para {{instanceName}}",
+  },
   en: {
     setup: "Set up your {{instanceName}} account",
     reset: "Choose a new {{instanceName}} password",
@@ -40,6 +46,6 @@ export function accountEmailSubject(
   const copy: Subjects =
     key && key in subjects
       ? subjects[key as keyof typeof subjects]
-      : subjects.en;
+      : subjects.es;
   return copy[kind].replace("{{instanceName}}", () => instanceName);
 }

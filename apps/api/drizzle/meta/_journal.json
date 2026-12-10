@@ -526,6 +526,13 @@
       "when": 1793798793016,
       "tag": "0074_project_due_date",
       "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1793798853016,
+      "tag": "0075_spanish_default_columns",
+      "breakpoints": true
     }
   ]
 }

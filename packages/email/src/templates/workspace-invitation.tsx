@@ -47,21 +47,22 @@ export type WorkspaceInvitationEmailCopy = {
 
 const DEFAULT_COPY: WorkspaceInvitationEmailCopy = {
   subject:
-    "{{inviterName}} invited you to join {{workspaceName}} on {{instanceName}}",
-  preview: "You're invited to {{workspaceName}} on Kaneo",
-  title: "Join {{workspaceName}}",
+    "{{inviterName}} te ha invitado a unirte a {{workspaceName}} en {{instanceName}}",
+  preview: "Te han invitado a {{workspaceName}} en Planner Solverkey",
+  title: "Únete a {{workspaceName}}",
   subtitle:
-    "{{inviterName}} ({{inviterEmail}}) invited you to collaborate in Kaneo.",
-  cta: "Accept invitation",
-  sameEmail: "You can accept with the same email that received this message.",
-  ignore: "If this wasn't expected, you can safely ignore this email.",
-  footer: "Kaneo workspace invitation",
+    "{{inviterName}} ({{inviterEmail}}) te ha invitado a colaborar en Planner Solverkey.",
+  cta: "Aceptar invitación",
+  sameEmail:
+    "Puedes aceptarla con el mismo correo que ha recibido este mensaje.",
+  ignore: "Si no esperabas este correo, puedes ignorarlo sin problema.",
+  footer: "Invitación a un espacio de trabajo de Planner Solverkey",
   details: {
-    title: "Invitation details",
-    sentTo: "Sent to",
-    instance: "Instance",
-    role: "Role",
-    expires: "Expires",
+    title: "Detalles de la invitación",
+    sentTo: "Enviada a",
+    instance: "Instancia",
+    role: "Rol",
+    expires: "Caduca",
   },
 };
 
@@ -84,7 +85,7 @@ const WorkspaceInvitationEmail = ({
   copy = DEFAULT_COPY,
 }: WorkspaceInvitationEmailProps) => {
   const values = { workspaceName, inviterName, inviterEmail };
-  const lang = locale ?? "en";
+  const lang = locale ?? "es";
   const details = copy.details;
   const detailRows = details
     ? [

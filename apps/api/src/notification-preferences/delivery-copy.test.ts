@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
+import esES from "../../../../i18n/es-ES.json";
 import { getLocalizedDeliveryContent } from "./delivery-copy";
 
 describe("getLocalizedDeliveryContent", () => {
@@ -15,13 +16,42 @@ describe("getLocalizedDeliveryContent", () => {
     });
   });
 
-  it("falls back to English for a missing or unknown locale", () => {
+  it("falls back to Spanish for a missing or unknown locale", () => {
+    const spanish = getLocalizedDeliveryContent(
+      "task_overdue",
+      { taskTitle: "A" },
+      "es-ES",
+    );
+    expect(spanish?.title).toBe(esES.notifications.events.task_overdue.title);
     expect(
       getLocalizedDeliveryContent("task_overdue", { taskTitle: "A" }, null),
-    ).toEqual({ title: "Task overdue", body: "A is past its due date" });
+    ).toEqual(spanish);
     expect(
       getLocalizedDeliveryContent("task_overdue", { taskTitle: "A" }, "xx"),
+    ).toEqual(spanish);
+  });
+
+  it("still uses English for an English recipient", () => {
+    expect(
+      getLocalizedDeliveryContent("task_overdue", { taskTitle: "A" }, "en"),
     ).toEqual({ title: "Task overdue", body: "A is past its due date" });
+  });
+
+  it.each([
+    ["task_title_changed", { taskTitle: "Nuevo", oldTitle: "Viejo" }],
+    [
+      "task_priority_changed",
+      { taskTitle: "Nuevo", oldPriority: "low", newPriority: "high" },
+    ],
+    ["task_due_date_changed", { taskTitle: "Nuevo" }],
+  ] as const)("localizes %s in Spanish by default", (type, eventData) => {
+    const spanish = getLocalizedDeliveryContent(type, eventData, "es-ES");
+    expect(spanish?.title).toBe(esES.notifications.events[type].title);
+    expect(spanish?.body).toContain("Nuevo");
+    expect(getLocalizedDeliveryContent(type, eventData, null)).toEqual(spanish);
+    expect(spanish).not.toEqual(
+      getLocalizedDeliveryContent(type, eventData, "en-US"),
+    );
   });
 
   it("matches a language-only locale", () => {
@@ -100,7 +130,10 @@ describe("getLocalizedDeliveryContent", () => {
     expect(
       getLocalizedDeliveryContent("task_mention", { taskTitle: "A" }, "xx")
         ?.title,
-    ).toBe("Someone mentioned you");
+    ).toBe(
+      getLocalizedDeliveryContent("task_mention", { taskTitle: "A" }, "es-ES")
+        ?.title,
+    );
   });
 
   it("returns null when another required placeholder is missing", () => {

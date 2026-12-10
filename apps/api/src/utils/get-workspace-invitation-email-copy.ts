@@ -1,5 +1,6 @@
 import deDE from "../../../../i18n/de-DE.json";
 import enUS from "../../../../i18n/en-US.json";
+import esES from "../../../../i18n/es-ES.json";
 import frFR from "../../../../i18n/fr-FR.json";
 import jaJP from "../../../../i18n/ja-JP.json";
 import ptBR from "../../../../i18n/pt-BR.json";
@@ -9,6 +10,7 @@ import zhTW from "../../../../i18n/zh-TW.json";
 const bundles = {
   de: deDE,
   en: enUS,
+  es: esES,
   fr: frFR,
   ja: jaJP,
   pt: ptBR,
@@ -25,8 +27,9 @@ function getBundle(locale?: string | null) {
   if (normalizedLocale?.startsWith("pt")) return bundles.pt;
   if (normalizedLocale?.startsWith("vi")) return bundles.vi;
   if (normalizedLocale === "zh-tw") return bundles.zhTW;
+  if (normalizedLocale?.startsWith("en")) return bundles.en;
 
-  return bundles.en;
+  return bundles.es;
 }
 
 export function getWorkspaceInvitationEmailCopy(locale?: string | null) {

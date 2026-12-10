@@ -59,17 +59,21 @@ function getNumberValue(
   return typeof value === "number" ? value : null;
 }
 
-function formatLeadTime(minutes: number | null) {
-  if (!minutes) return "soon";
+function formatLeadTime(minutes: number | null, english: boolean) {
+  if (!minutes) return english ? "soon" : "pronto";
   if (minutes % 1440 === 0) {
     const days = minutes / 1440;
-    return `in ${days} ${days === 1 ? "day" : "days"}`;
+    return english
+      ? `in ${days} ${days === 1 ? "day" : "days"}`
+      : `en ${days} ${days === 1 ? "día" : "días"}`;
   }
   if (minutes % 60 === 0) {
     const hours = minutes / 60;
-    return `in ${hours} ${hours === 1 ? "hour" : "hours"}`;
+    return english
+      ? `in ${hours} ${hours === 1 ? "hour" : "hours"}`
+      : `en ${hours} ${hours === 1 ? "hora" : "horas"}`;
   }
-  return `in ${minutes} minutes`;
+  return english ? `in ${minutes} minutes` : `en ${minutes} minutos`;
 }
 
 function buildDeliveryContent(
@@ -97,14 +101,24 @@ function buildDeliveryContent(
     if (localized) return localized;
   }
 
+  // Spanish unless the recipient chose English, matching the email default.
+  const english = locale?.toLowerCase().startsWith("en") ?? false;
+  const pick = (es: string, en: string) => (english ? en : es);
+
   switch (notification.type) {
     case "task_created": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       return {
-        title: "New task created",
+        title: pick("Se ha creado una nueva tarea", "New task created"),
         body: taskTitle
-          ? `A new task was created: ${taskTitle}`
-          : "A new task was created in Kaneo.",
+          ? pick(
+              `Se ha creado una nueva tarea: ${taskTitle}`,
+              `A new task was created: ${taskTitle}`,
+            )
+          : pick(
+              "Se ha creado una nueva tarea en Planner Solverkey.",
+              "A new task was created in Planner Solverkey.",
+            ),
       };
     }
     case "workspace_created": {
@@ -113,10 +127,16 @@ function buildDeliveryContent(
         "workspaceName",
       );
       return {
-        title: "Workspace created",
+        title: pick("Se ha creado un espacio de trabajo", "Workspace created"),
         body: workspaceName
-          ? `Workspace created: ${workspaceName}`
-          : "A new workspace was created in Kaneo.",
+          ? pick(
+              `Espacio de trabajo creado: ${workspaceName}`,
+              `Workspace created: ${workspaceName}`,
+            )
+          : pick(
+              "Se ha creado un nuevo espacio de trabajo en Planner Solverkey.",
+              "A new workspace was created in Planner Solverkey.",
+            ),
       };
     }
     case "task_status_changed": {
@@ -124,83 +144,132 @@ function buildDeliveryContent(
       const oldStatus = getStringValue(notification.eventData, "oldStatus");
       const newStatus = getStringValue(notification.eventData, "newStatus");
       return {
-        title: "Task status changed",
+        title: pick(
+          "El estado de una tarea ha cambiado",
+          "Task status changed",
+        ),
         body:
           taskTitle && oldStatus && newStatus
-            ? `${taskTitle} moved from ${oldStatus} to ${newStatus}.`
-            : "A task status changed in Kaneo.",
+            ? pick(
+                `${taskTitle} ha pasado de ${oldStatus} a ${newStatus}.`,
+                `${taskTitle} moved from ${oldStatus} to ${newStatus}.`,
+              )
+            : pick(
+                "Ha cambiado el estado de una tarea en Planner Solverkey.",
+                "A task status changed in Planner Solverkey.",
+              ),
       };
     }
     case "task_assignee_changed": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       return {
-        title: "Task assigned to you",
+        title: pick("Se te ha asignado una tarea", "Task assigned to you"),
         body: taskTitle
-          ? `You were assigned to ${taskTitle}.`
-          : "A task was assigned to you in Kaneo.",
+          ? pick(
+              `Se te ha asignado ${taskTitle}.`,
+              `You were assigned to ${taskTitle}.`,
+            )
+          : pick(
+              "Se te ha asignado una tarea en Planner Solverkey.",
+              "A task was assigned to you in Planner Solverkey.",
+            ),
       };
     }
     case "task_title_changed": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       const oldTitle = getStringValue(notification.eventData, "oldTitle");
       return {
-        title: "Task title changed",
+        title: pick("Título de tarea cambiado", "Task title changed"),
         body:
           taskTitle && oldTitle
-            ? `A task assigned to you was renamed from "${oldTitle}" to "${taskTitle}".`
-            : "A task assigned to you was updated.",
+            ? pick(
+                `Una tarea asignada a ti ha pasado de llamarse "${oldTitle}" a "${taskTitle}".`,
+                `A task assigned to you was renamed from "${oldTitle}" to "${taskTitle}".`,
+              )
+            : pick(
+                "Se ha actualizado una tarea asignada a ti.",
+                "A task assigned to you was updated.",
+              ),
       };
     }
     case "task_priority_changed": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       const newPriority = getStringValue(notification.eventData, "newPriority");
       return {
-        title: "Task priority changed",
+        title: pick("Prioridad de tarea cambiada", "Task priority changed"),
         body:
           taskTitle && newPriority
-            ? `"${taskTitle}" priority was changed to ${newPriority}.`
-            : "A task assigned to you had its priority changed.",
+            ? pick(
+                `La prioridad de "${taskTitle}" ha cambiado a ${newPriority}.`,
+                `"${taskTitle}" priority was changed to ${newPriority}.`,
+              )
+            : pick(
+                "Ha cambiado la prioridad de una tarea asignada a ti.",
+                "A task assigned to you had its priority changed.",
+              ),
       };
     }
     case "task_due_date_changed": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       const newDueDate = getStringValue(notification.eventData, "newDueDate");
       return {
-        title: "Task due date changed",
+        title: pick("Fecha de vencimiento cambiada", "Task due date changed"),
         body:
           taskTitle && newDueDate
-            ? `"${taskTitle}" due date was changed to ${newDueDate}.`
-            : "A task assigned to you had its due date changed.",
+            ? pick(
+                `La fecha de vencimiento de "${taskTitle}" ha cambiado a ${newDueDate}.`,
+                `"${taskTitle}" due date was changed to ${newDueDate}.`,
+              )
+            : pick(
+                "Ha cambiado la fecha de vencimiento de una tarea asignada a ti.",
+                "A task assigned to you had its due date changed.",
+              ),
       };
     }
     case "time_entry_created": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       return {
-        title: "Time entry created",
+        title: pick("Registro de tiempo creado", "Time entry created"),
         body: taskTitle
-          ? `A time entry was created for ${taskTitle}.`
-          : "A time entry was created in Kaneo.",
+          ? pick(
+              `Se ha creado un registro de tiempo para ${taskTitle}.`,
+              `A time entry was created for ${taskTitle}.`,
+            )
+          : pick(
+              "Se ha creado un registro de tiempo en Planner Solverkey.",
+              "A time entry was created in Planner Solverkey.",
+            ),
       };
     }
     case "due_date_reminder": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       const label = formatLeadTime(
         getNumberValue(notification.eventData, "leadTimeMinutes"),
+        english,
       );
       return {
-        title: "Task due soon",
+        title: pick("Tarea próxima a vencer", "Task due soon"),
         body: taskTitle
-          ? `"${taskTitle}" is due ${label}.`
-          : `A task is due ${label}.`,
+          ? pick(
+              `"${taskTitle}" vence ${label}.`,
+              `"${taskTitle}" is due ${label}.`,
+            )
+          : pick(`Una tarea vence ${label}.`, `A task is due ${label}.`),
       };
     }
     case "task_overdue": {
       const taskTitle = getStringValue(notification.eventData, "taskTitle");
       return {
-        title: "Task overdue",
+        title: pick("Tarea vencida", "Task overdue"),
         body: taskTitle
-          ? `"${taskTitle}" is past its due date.`
-          : "A task is past its due date.",
+          ? pick(
+              `"${taskTitle}" ha superado su fecha de vencimiento.`,
+              `"${taskTitle}" is past its due date.`,
+            )
+          : pick(
+              "Una tarea ha superado su fecha de vencimiento.",
+              "A task is past its due date.",
+            ),
       };
     }
     case "task_mention": {
@@ -211,11 +280,20 @@ function buildDeliveryContent(
       );
       return {
         title: mentionerName
-          ? `${mentionerName} mentioned you`
-          : "You were mentioned",
+          ? pick(
+              `${mentionerName} te ha mencionado`,
+              `${mentionerName} mentioned you`,
+            )
+          : pick("Te han mencionado", "You were mentioned"),
         body: taskTitle
-          ? `You were mentioned in ${taskTitle}.`
-          : "You were mentioned in a Kaneo task.",
+          ? pick(
+              `Te han mencionado en ${taskTitle}.`,
+              `You were mentioned in ${taskTitle}.`,
+            )
+          : pick(
+              "Te han mencionado en una tarea de Planner Solverkey.",
+              "You were mentioned in a Planner Solverkey task.",
+            ),
       };
     }
     case "task_comment": {
@@ -226,17 +304,36 @@ function buildDeliveryContent(
       );
       return {
         title: commenterName
-          ? `${commenterName} commented on your task`
-          : "New task comment",
+          ? pick(
+              `${commenterName} ha comentado en tu tarea`,
+              `${commenterName} commented on your task`,
+            )
+          : pick("Nuevo comentario en una tarea", "New task comment"),
         body: taskTitle
-          ? `A new comment was added to ${taskTitle}.`
-          : "A new comment was added to a Kaneo task.",
+          ? pick(
+              `Hay un nuevo comentario en ${taskTitle}.`,
+              `A new comment was added to ${taskTitle}.`,
+            )
+          : pick(
+              "Hay un nuevo comentario en una tarea de Planner Solverkey.",
+              "A new comment was added to a Planner Solverkey task.",
+            ),
       };
     }
     default:
       return {
-        title: notification.title ?? "New Kaneo notification",
-        body: notification.content ?? "You have a new notification in Kaneo.",
+        title:
+          notification.title ??
+          pick(
+            "Nueva notificación de Planner Solverkey",
+            "New Planner Solverkey notification",
+          ),
+        body:
+          notification.content ??
+          pick(
+            "Tienes una nueva notificación en Planner Solverkey.",
+            "You have a new notification in Planner Solverkey.",
+          ),
       };
   }
 }

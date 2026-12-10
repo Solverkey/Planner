@@ -12,7 +12,7 @@ describe("PasswordResetEmail", () => {
       }),
     );
     expect(html).toContain("パスワードのリセット");
-    expect(html).toContain("Kaneo セキュリティメール");
+    expect(html).toContain("Planner Solverkey セキュリティメール");
   });
 
   it("renders Traditional Chinese copy for a zh-TW locale", async () => {
@@ -23,6 +23,19 @@ describe("PasswordResetEmail", () => {
       }),
     );
     expect(html).toContain("重設密碼");
-    expect(html).toContain("Kaneo 安全性通知");
+    expect(html).toContain("Planner Solverkey 安全性通知");
+  });
+
+  it("renders Spanish copy when the recipient has no locale", async () => {
+    const html = await render(
+      createElement(PasswordResetEmail, {
+        resetLink: "https://kaneo.example/reset",
+        userName: "Lucía",
+      }),
+    );
+    expect(html).toContain("Restablece tu contraseña");
+    expect(html).toContain("Hola, Lucía:");
+    expect(html).toContain("Correo de seguridad de Planner Solverkey");
+    expect(html).not.toContain("Kaneo");
   });
 });

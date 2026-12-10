@@ -11,33 +11,35 @@ import {
 
 void React;
 
-// Only instance administrators receive this diagnostic, so it stays English.
+// Only instance administrators receive this diagnostic, so it uses the
+// instance's default language (Spanish) rather than a per-user locale.
 export type TestEmailProps = Pick<
   RequestContext,
   "email" | "instance" | "requestedAt"
 >;
 
 const copy = {
-  preview: "Outgoing email from your Kaneo instance is working.",
-  title: "Your email settings work",
+  preview:
+    "El correo saliente de tu instancia de Planner Solverkey funciona correctamente.",
+  title: "Tu configuración de correo funciona",
   subtitle:
-    "An administrator sent this test from the System page. If you can read it, your Kaneo instance can deliver email.",
-  noteTitle: "Nothing else to do",
-  note: "You can delete this email. It contains no links and changes nothing in Kaneo.",
-  footer: "Kaneo test email",
+    "Un administrador ha enviado esta prueba desde la página Sistema. Si puedes leerla, tu instancia de Planner Solverkey puede enviar correos.",
+  noteTitle: "No tienes que hacer nada más",
+  note: "Puedes eliminar este correo. No contiene enlaces y no cambia nada en Planner Solverkey.",
+  footer: "Correo de prueba de Planner Solverkey",
 };
 
 const TestEmail = ({ email, instance, requestedAt }: TestEmailProps) => (
-  <EmailShell title={copy.title} preview={copy.preview} lang="en">
+  <EmailShell title={copy.title} preview={copy.preview} lang="es">
     <EmailIntro title={copy.title} subtitle={copy.subtitle} />
     <RequestDetails
-      locale="en"
+      locale="es"
       email={email}
       instance={instance}
       requestedAt={requestedAt}
     />
     <EmailNote title={copy.noteTitle}>{copy.note}</EmailNote>
-    <EmailFooter title={copy.footer} links={footerLinks("en")} />
+    <EmailFooter title={copy.footer} links={footerLinks("es")} />
   </EmailShell>
 );
 

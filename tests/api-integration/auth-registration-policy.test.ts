@@ -253,8 +253,10 @@ describe("auth registration and bootstrap boundaries", () => {
     const data = send.mock.lastCall?.[2] as { otp: string } | undefined;
     expect(data?.otp).toBeTruthy();
     const subject = send.mock.lastCall?.[1];
-    expect(typeof subject === "function" ? subject("Kaneo") : subject).toBe(
-      `${data?.otp} is your Kaneo sign-in code`,
+    expect(
+      typeof subject === "function" ? subject("Planner Solverkey") : subject,
+    ).toBe(
+      `${data?.otp} es tu código de inicio de sesión de Planner Solverkey`,
     );
     const requestContext = expect.objectContaining({
       device: { browser: "Safari", os: "iPhone" },

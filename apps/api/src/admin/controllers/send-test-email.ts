@@ -56,9 +56,13 @@ async function sendAdminTestEmail(
 
   let result: Awaited<ReturnType<typeof sendTestEmail>>;
   try {
-    result = await sendTestEmail(email, (name) => `${name} test email`, {
-      requestedAt: new Date(),
-    });
+    result = await sendTestEmail(
+      email,
+      (name) => `Correo de prueba de ${name}`,
+      {
+        requestedAt: new Date(),
+      },
+    );
   } catch (error) {
     const details = getSmtpErrorDetails(error);
     console.error("Error sending admin test email", details);

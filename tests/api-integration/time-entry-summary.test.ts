@@ -128,6 +128,7 @@ describe("API integration: project time summary", () => {
     const response = await app.request(
       `/api/time-entry/project/${project.id}/summary?workspaceId=${outsider.workspace.id}`,
     );
-    expect(response.status).toBe(403);
+    // Inaccessible projects answer 404 so their existence is not revealed.
+    expect(response.status).toBe(404);
   });
 });

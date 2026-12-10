@@ -59,9 +59,9 @@ describe("POST /api/admin/users/{userId}/password-reset-email", () => {
       { purpose: string; passwordLink: string },
     ];
     expect(to).toBe("target@example.com");
-    expect(typeof subject === "function" ? subject("Kaneo") : subject).toBe(
-      "Choose a new Kaneo password",
-    );
+    expect(
+      typeof subject === "function" ? subject("Planner Solverkey") : subject,
+    ).toBe("Elige una nueva contraseña de Planner Solverkey");
     expect(data.purpose).toBe("reset");
     const link = new URL(data.passwordLink);
     const token = link.pathname.split("/").at(-1);
@@ -149,8 +149,10 @@ describe("POST /api/admin/users/{userId}/verification-email", () => {
     const [to, subject, data] = vi.mocked(email.sendEmailVerificationEmail).mock
       .calls[0] as [string, EmailSubject, { verificationLink: string }];
     expect(to).toBe("target@example.com");
-    expect(typeof subject === "function" ? subject("Kaneo") : subject).toBe(
-      "Confirm your email address for Kaneo",
+    expect(
+      typeof subject === "function" ? subject("Planner Solverkey") : subject,
+    ).toBe(
+      "Confirma tu dirección de correo electrónico para Planner Solverkey",
     );
     const link = new URL(data.verificationLink);
     expect(text).not.toContain(link.searchParams.get("token"));

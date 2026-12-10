@@ -79,9 +79,9 @@ describe("POST /api/admin/users", () => {
       { purpose: string; passwordLink: string },
     ];
     expect(to).toBe("nora@example.com");
-    expect(typeof subject === "function" ? subject("Kaneo") : subject).toBe(
-      "Set up your Kaneo account",
-    );
+    expect(
+      typeof subject === "function" ? subject("Planner Solverkey") : subject,
+    ).toBe("Configura tu cuenta de Planner Solverkey");
     expect(data.purpose).toBe("setup");
     const link = new URL(data.passwordLink);
     const token = link.pathname.split("/").at(-1) as string;

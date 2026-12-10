@@ -28,6 +28,14 @@ type Messages = {
 };
 
 const messages: Record<EmailLocale, Messages> = {
+  es: {
+    title: "Detalles de la solicitud",
+    account: "Cuenta",
+    instance: "Instancia",
+    requested: "Solicitado",
+    device: "Dispositivo",
+    browserOn: (browser, os) => `${browser} en ${os}`,
+  },
   en: {
     title: "Request details",
     account: "Account",

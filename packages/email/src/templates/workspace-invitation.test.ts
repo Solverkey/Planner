@@ -1,7 +1,6 @@
 import { render } from "react-email";
 import { createElement } from "react";
 import { describe, expect, it } from "vite-plus/test";
-import enUS from "../../../../i18n/en-US.json";
 import frFR from "../../../../i18n/fr-FR.json";
 import jaJP from "../../../../i18n/ja-JP.json";
 import zhTW from "../../../../i18n/zh-TW.json";
@@ -71,32 +70,11 @@ describe("WorkspaceInvitationEmail default copy", () => {
       }),
     );
 
-    expect(html).toContain("Join Acme Inc");
-    expect(html).toContain("Accept invitation");
-  });
-
-  it("keeps the fallback in sync with the en-US bundle", async () => {
-    const html = await render(
-      createElement(WorkspaceInvitationEmail, {
-        workspaceName: "Acme Inc",
-        inviterName: "John Doe",
-        inviterEmail: "john@acme.com",
-        invitationLink: "https://kaneo.app/invite/abc123",
-        to: "invitee@example.com",
-      }),
-    );
-    const withEnUs = await render(
-      createElement(WorkspaceInvitationEmail, {
-        workspaceName: "Acme Inc",
-        inviterName: "John Doe",
-        inviterEmail: "john@acme.com",
-        invitationLink: "https://kaneo.app/invite/abc123",
-        to: "invitee@example.com",
-        copy: enUS.invitations.email,
-      }),
-    );
-
-    expect(html).toBe(withEnUs);
+    expect(html).toContain('lang="es"');
+    expect(html).toContain("Únete a Acme Inc");
+    expect(html).toContain("Aceptar invitación");
+    expect(html).toContain("te ha invitado a colaborar en Planner Solverkey");
+    expect(html).not.toContain("Kaneo");
   });
 
   it("renders the role and expiry with translated labels", async () => {

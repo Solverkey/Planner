@@ -35,7 +35,7 @@ const messages = {
     ignoreTitle: "Didn't ask for this?",
     ignore:
       "You can ignore this email. Your password stays the same until someone opens this link and sets a new one.",
-    footer: "Kaneo security email",
+    footer: "Planner Solverkey security email",
   },
   de: {
     preview:
@@ -51,7 +51,7 @@ const messages = {
     ignoreTitle: "Du hast das nicht angefordert?",
     ignore:
       "Dann kannst du diese E-Mail ignorieren. Dein Passwort bleibt gleich, bis jemand diesen Link öffnet und ein neues festlegt.",
-    footer: "Kaneo Sicherheits-E-Mail",
+    footer: "Planner Solverkey Sicherheits-E-Mail",
   },
   vi: {
     preview:
@@ -66,7 +66,7 @@ const messages = {
     ignoreTitle: "Bạn không yêu cầu điều này?",
     ignore:
       "Bạn có thể bỏ qua email này. Mật khẩu của bạn sẽ giữ nguyên cho đến khi có người mở liên kết này và đặt mật khẩu mới.",
-    footer: "Email bảo mật Kaneo",
+    footer: "Email bảo mật Planner Solverkey",
   },
   ja: {
     preview:
@@ -82,7 +82,7 @@ const messages = {
     ignoreTitle: "心当たりがありませんか？",
     ignore:
       "このメールは無視してかまいません。誰かがこのリンクを開いて新しいパスワードを設定しない限り、パスワードは変更されません。",
-    footer: "Kaneo セキュリティメール",
+    footer: "Planner Solverkey セキュリティメール",
   },
   "zh-tw": {
     preview: "使用信中的連結設定新密碼。連結將在 1 小時後失效。",
@@ -96,7 +96,22 @@ const messages = {
     ignoreTitle: "沒有提出這項要求？",
     ignore:
       "你可以忽略這封郵件。在有人開啟此連結並設定新密碼之前，你的密碼都不會變更。",
-    footer: "Kaneo 安全性通知",
+    footer: "Planner Solverkey 安全性通知",
+  },
+  es: {
+    preview:
+      "Usa el enlace que incluye para elegir una nueva contraseña. Caduca en 1 hora.",
+    title: "Restablece tu contraseña",
+    subtitleWithName: (name: string) =>
+      `Hola, ${name}: usa el botón de abajo para elegir una nueva contraseña. El enlace solo funciona una vez y caduca en 1 hora.`,
+    subtitleDefault:
+      "Usa el botón de abajo para elegir una nueva contraseña. El enlace solo funciona una vez y caduca en 1 hora.",
+    cta: "Restablecer contraseña",
+    fallback: "¿El botón no funciona? Pega este enlace en tu navegador:",
+    ignoreTitle: "¿No lo has solicitado?",
+    ignore:
+      "Puedes ignorar este correo. Tu contraseña no cambiará hasta que alguien abra este enlace y establezca una nueva.",
+    footer: "Correo de seguridad de Planner Solverkey",
   },
 } as const;
 

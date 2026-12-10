@@ -25,6 +25,8 @@ describe("OtpEmail", () => {
     ["vi-VN", "Mã này sẽ hết hạn sau 5 phút."],
     ["ja-JP", "このコードの有効期限は5分です。"],
     ["zh-TW", "此驗證碼將在 5 分鐘後失效。"],
+    ["es-ES", "Este código caduca en 5 minutos."],
+    [null, "Este código caduca en 5 minutos."],
   ])("describes the server expiry in %s", async (locale, expiry) => {
     expect(OTP_EXPIRY_SECONDS).toBe(300);
     const html = await render(
@@ -38,7 +40,7 @@ describe("OtpEmail", () => {
       createElement(OtpEmail, { otp: "123456", locale: "ja-JP" }),
     );
     expect(html).toContain("確認コード");
-    expect(html).toContain("Kaneo セキュリティメール");
+    expect(html).toContain("Planner Solverkey セキュリティメール");
   });
 
   it("renders the request details in the recipient's language", async () => {
@@ -49,7 +51,9 @@ describe("OtpEmail", () => {
       requestedAt: new Date("2026-10-11T14:12:00Z"),
       device: { browser: "Safari", os: "iPhone" },
     };
-    const english = await render(createElement(OtpEmail, context));
+    const english = await render(
+      createElement(OtpEmail, { ...context, locale: "en" }),
+    );
     expect(english).toContain("Request details");
     expect(english).toContain("Safari on iPhone");
     expect(english).toContain("Oct 11, 2026");
@@ -59,10 +63,17 @@ describe("OtpEmail", () => {
       createElement(OtpEmail, { ...context, locale: "de-DE" }),
     );
     expect(german).toContain("Safari auf iPhone");
+
+    const spanish = await render(createElement(OtpEmail, context));
+    expect(spanish).toContain("Detalles de la solicitud");
+    expect(spanish).toContain("Safari en iPhone");
+    expect(spanish).toContain("Código de verificación");
+    expect(spanish).not.toContain("Kaneo");
   });
 
   it("hides the request details when nothing is known", async () => {
     const html = await render(createElement(OtpEmail, { otp: "482913" }));
     expect(html).not.toContain("Request details");
+    expect(html).not.toContain("Detalles de la solicitud");
   });
 });

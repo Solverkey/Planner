@@ -46,6 +46,20 @@ describe("email instance name", () => {
     );
   });
 
+  it("falls back to Planner Solverkey and Spanish without a saved name or locale", async () => {
+    await sendMagicLinkEmail(
+      "member@example.test",
+      (name) => `Enlace de inicio de sesión de ${name}`,
+      { magicLink: "https://example.test/sign-in" },
+    );
+    const sent = smtp.sendMail.mock.calls[0]?.[0];
+    expect(sent.subject).toBe(
+      "Enlace de inicio de sesión de Planner Solverkey",
+    );
+    expect(sent.html).toContain("Iniciar sesión en Planner Solverkey");
+    expect(sent.html).not.toContain("Kaneo");
+  });
+
   it("inserts replacement tokens in an instance name literally", async () => {
     setBrandNameResolver(async () => "Acme $&");
     await sendMagicLinkEmail(

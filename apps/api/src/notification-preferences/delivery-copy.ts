@@ -114,7 +114,7 @@ export function getLocalizedDeliveryContent(
   eventData: Vars,
   locale: string | null | undefined,
 ): { title: string; body: string } | null {
-  const resolved = resolveSupportedLocale(locale) ?? "en-US";
+  const resolved = resolveSupportedLocale(locale) ?? "es-ES";
   const bundle = bundles[resolved];
   // Ignore inherited keys such as "constructor" when looking up copy.
   const copy = Object.hasOwn(bundle.notifications.events, type)

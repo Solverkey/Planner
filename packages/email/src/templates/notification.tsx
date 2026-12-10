@@ -43,10 +43,10 @@ export type NotificationEmailProps = {
 
 const messages = {
   en: {
-    preview: "You have a new Kaneo notification",
+    preview: "You have a new Planner Solverkey notification",
     subtitle: "A notification matched your delivery preferences.",
-    footer: "Kaneo notification",
-    actionLabel: "Open in Kaneo",
+    footer: "Planner Solverkey notification",
+    actionLabel: "Open in Planner Solverkey",
     openTask: "Open task",
     manage: "Manage notifications",
     priority: {
@@ -57,11 +57,11 @@ const messages = {
     },
   },
   de: {
-    preview: "Du hast eine neue Kaneo-Benachrichtigung",
+    preview: "Du hast eine neue Planner Solverkey-Benachrichtigung",
     subtitle:
       "Eine Benachrichtigung entspricht deinen Zustellungs-Einstellungen.",
-    footer: "Kaneo Benachrichtigung",
-    actionLabel: "In Kaneo öffnen",
+    footer: "Planner Solverkey Benachrichtigung",
+    actionLabel: "In Planner Solverkey öffnen",
     openTask: "Aufgabe öffnen",
     manage: "Benachrichtigungen verwalten",
     priority: {
@@ -72,10 +72,10 @@ const messages = {
     },
   },
   vi: {
-    preview: "Bạn có thông báo mới từ Kaneo",
+    preview: "Bạn có thông báo mới từ Planner Solverkey",
     subtitle: "Một thông báo khớp với tùy chọn nhận thông báo của bạn.",
-    footer: "Thông báo Kaneo",
-    actionLabel: "Mở trong Kaneo",
+    footer: "Thông báo Planner Solverkey",
+    actionLabel: "Mở trong Planner Solverkey",
     openTask: "Mở công việc",
     manage: "Quản lý thông báo",
     priority: {
@@ -86,10 +86,10 @@ const messages = {
     },
   },
   ja: {
-    preview: "Kaneo の新しい通知",
+    preview: "Planner Solverkey の新しい通知",
     subtitle: "配信設定に一致する通知がありました。",
-    footer: "Kaneo 通知",
-    actionLabel: "Kaneo で開く",
+    footer: "Planner Solverkey 通知",
+    actionLabel: "Planner Solverkey で開く",
     openTask: "タスクを開く",
     manage: "通知を管理",
     priority: {
@@ -100,10 +100,10 @@ const messages = {
     },
   },
   "zh-tw": {
-    preview: "你有一則新的 Kaneo 通知",
+    preview: "你有一則新的 Planner Solverkey 通知",
     subtitle: "有一則通知符合你的通知設定。",
-    footer: "Kaneo 通知",
-    actionLabel: "在 Kaneo 中開啟",
+    footer: "Planner Solverkey 通知",
+    actionLabel: "在 Planner Solverkey 中開啟",
     openTask: "開啟任務",
     manage: "管理通知",
     priority: {
@@ -115,9 +115,17 @@ const messages = {
   },
   es: {
     preview: "Tienes una nueva notificación de Planner Solverkey",
-    subtitle: "Una notificación coincide con tus preferencias de entrega.",
+    subtitle: "Una notificación coincide con tus preferencias de envío.",
     footer: "Notificación de Planner Solverkey",
     actionLabel: "Abrir en Planner Solverkey",
+    openTask: "Abrir tarea",
+    manage: "Gestionar notificaciones",
+    priority: {
+      urgent: "Prioridad urgente",
+      high: "Prioridad alta",
+      medium: "Prioridad media",
+      low: "Prioridad baja",
+    },
   },
 } as const;
 

@@ -14,7 +14,7 @@ describe("getInvitationEmailSubject", () => {
     );
 
     expect(subject).toBe(
-      "Alice vous invite à rejoindre Équipe produit sur Kaneo",
+      "Alice vous invite à rejoindre Équipe produit sur Planner Solverkey",
     );
   });
 
@@ -30,7 +30,7 @@ describe("getInvitationEmailSubject", () => {
     );
 
     expect(subject).toBe(
-      "Alice hat dich eingeladen, Produkt auf Kaneo beizutreten",
+      "Alice hat dich eingeladen, Produkt auf Planner Solverkey beizutreten",
     );
   });
 
@@ -46,7 +46,7 @@ describe("getInvitationEmailSubject", () => {
     );
 
     expect(subject).toBe(
-      "Alice convidou você para participar de Equipe produto no Kaneo",
+      "Alice convidou você para participar de Equipe produto no Planner Solverkey",
     );
   });
 
@@ -62,27 +62,34 @@ describe("getInvitationEmailSubject", () => {
     );
 
     expect(subject).toBe(
-      "Alice さんが Kaneo の「プロダクト」にあなたを招待しました",
+      "Alice さんが Planner Solverkey の「プロダクト」にあなたを招待しました",
     );
   });
 
   it("uses Traditional Chinese copy for zh-TW", () => {
     expect(getInvitationEmailSubject("zh-TW", "Alice", "產品團隊")).toBe(
-      "Alice 邀請你加入 Kaneo 上的 產品團隊",
+      "Alice 邀請你加入 Planner Solverkey 上的 產品團隊",
     );
   });
 
-  it("uses the English fallback for unsupported locales", () => {
-    const locale = "es-ES";
-    const inviterName = "Alice";
-    const workspaceName = "Producto";
-
-    const subject = getInvitationEmailSubject(
-      locale,
-      inviterName,
-      workspaceName,
+  it("uses English copy for English locales", () => {
+    expect(getInvitationEmailSubject("en-US", "Alice", "Product")).toBe(
+      "Alice invited you to join Product on Planner Solverkey",
     );
-
-    expect(subject).toBe("Alice invited you to join Producto on Kaneo");
   });
+
+  it("uses Spanish copy for Spanish locales", () => {
+    expect(getInvitationEmailSubject("es-ES", "Alice", "Producto")).toBe(
+      "Alice te ha invitado a unirte a Producto en Planner Solverkey",
+    );
+  });
+
+  it.each([null, "xx", "ko-KR"])(
+    "falls back to Spanish for a missing or unsupported locale (%j)",
+    (locale) => {
+      expect(getInvitationEmailSubject(locale, "Alice", "Producto")).toBe(
+        "Alice te ha invitado a unirte a Producto en Planner Solverkey",
+      );
+    },
+  );
 });

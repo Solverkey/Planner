@@ -211,7 +211,8 @@ function getLocaleKey(locale?: string | null) {
   if (normalized?.startsWith("vi")) return "vi";
   if (normalized?.startsWith("ja")) return "ja";
   if (normalized === "zh-tw") return "zh-tw";
-  return "en";
+  if (normalized?.startsWith("en")) return "en";
+  return "es";
 }
 
 function isEmailCodeSignInAvailable() {
@@ -277,10 +278,20 @@ function getAuthEmailCopy(
     };
   }
 
+  if (localeKey === "en") {
+    return {
+      magicLinkSubject: `Login for ${instanceName}`,
+      otpSubject: (otp: string) =>
+        `${otp} is your ${instanceName} sign-in code`,
+      passwordResetSubject: `Reset your ${instanceName} password`,
+    };
+  }
+
   return {
-    magicLinkSubject: `Login for ${instanceName}`,
-    otpSubject: (otp: string) => `${otp} is your ${instanceName} sign-in code`,
-    passwordResetSubject: `Reset your ${instanceName} password`,
+    magicLinkSubject: `Enlace de inicio de sesión de ${instanceName}`,
+    otpSubject: (otp: string) =>
+      `${otp} es tu código de inicio de sesión de ${instanceName}`,
+    passwordResetSubject: `Restablece tu contraseña de ${instanceName}`,
   };
 }
 

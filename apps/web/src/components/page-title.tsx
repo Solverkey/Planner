@@ -6,7 +6,9 @@ export default function PageTitle({ title }: { title?: string }) {
 
   return (
     <title>
-      {instanceName === "Kaneo" ? title : `${title} | ${instanceName}`}
+      {instanceName === "Planner Solverkey"
+        ? title
+        : `${title} | ${instanceName}`}
     </title>
   );
 }
