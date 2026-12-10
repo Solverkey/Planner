@@ -501,6 +501,7 @@
 		},
 		"page": {
 			"terms": "Koşullar",
+			"legalNotice": "Legal notice",
 			"privacy": "Gizlilik"
 		},
 		"device": {

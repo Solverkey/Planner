@@ -501,6 +501,7 @@
 		},
 		"page": {
 			"terms": "Şərtlər",
+			"legalNotice": "Legal notice",
 			"privacy": "Məxfilik"
 		},
 		"device": {

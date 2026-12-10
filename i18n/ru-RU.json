@@ -511,6 +511,7 @@
 		},
 		"page": {
 			"terms": "Условия",
+			"legalNotice": "Legal notice",
 			"privacy": "Конфиденциальность"
 		},
 		"device": {

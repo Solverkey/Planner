@@ -501,6 +501,7 @@
 		},
 		"page": {
 			"terms": "Услови",
+			"legalNotice": "Legal notice",
 			"privacy": "Приватност"
 		},
 		"device": {

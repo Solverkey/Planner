@@ -496,6 +496,7 @@
 		},
 		"page": {
 			"terms": "条款",
+			"legalNotice": "Legal notice",
 			"privacy": "隐私"
 		},
 		"device": {

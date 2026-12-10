@@ -501,6 +501,7 @@
 		},
 		"page": {
 			"terms": "Όροι",
+			"legalNotice": "Legal notice",
 			"privacy": "Απόρρητο"
 		},
 		"device": {

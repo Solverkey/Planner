@@ -496,6 +496,7 @@
 		},
 		"page": {
 			"terms": "이용약관",
+			"legalNotice": "Legal notice",
 			"privacy": "개인정보 처리방침"
 		},
 		"device": {

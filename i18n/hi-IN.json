@@ -501,6 +501,7 @@
 		},
 		"page": {
 			"terms": "शर्तें",
+			"legalNotice": "Legal notice",
 			"privacy": "गोपनीयता"
 		},
 		"device": {

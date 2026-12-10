@@ -506,6 +506,7 @@
 		},
 		"page": {
 			"terms": "Termos",
+			"legalNotice": "Legal notice",
 			"privacy": "Privacidade"
 		},
 		"device": {

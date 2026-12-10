@@ -1993,11 +1993,14 @@
 						"terms": {
 							"type": "string"
 						},
+						"legalNotice": {
+							"type": "string"
+						},
 						"privacy": {
 							"type": "string"
 						}
 					},
-					"required": ["terms", "privacy"]
+					"required": ["terms", "legalNotice", "privacy"]
 				},
 				"device": {
 					"type": "object",

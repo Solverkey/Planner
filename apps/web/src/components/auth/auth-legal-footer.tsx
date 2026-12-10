@@ -1,18 +1,17 @@
 import { useTranslation } from "react-i18next";
-import useGetConfig from "@/hooks/queries/config/use-get-config";
 
 const links = [
-  { href: "https://kaneo.app/terms", labelKey: "auth:page.terms" },
-  { href: "https://kaneo.app/privacy", labelKey: "auth:page.privacy" },
+  {
+    href: "https://www.solverkey.es/aviso-legal",
+    labelKey: "auth:page.legalNotice",
+  },
+  { href: "https://www.solverkey.es/privacy", labelKey: "auth:page.privacy" },
 ] as const;
 
 const linkClassName = "transition-colors hover:text-foreground";
 
 export function AuthLegalFooter() {
   const { t } = useTranslation();
-  const { data: config } = useGetConfig();
-
-  if (!config?.isCloud) return null;
 
   return (
     <footer className="flex justify-center gap-5 px-6 pb-8 text-muted-foreground text-xs">
@@ -28,12 +27,12 @@ export function AuthLegalFooter() {
         </a>
       ))}
       <a
-        href="https://kaneo.app"
+        href="https://www.solverkey.es"
         target="_blank"
         rel="noopener noreferrer"
         className={linkClassName}
       >
-        kaneo.app
+        solverkey.es
       </a>
     </footer>
   );

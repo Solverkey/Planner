@@ -501,6 +501,7 @@
 		},
 		"page": {
 			"terms": "Voorwaarden",
+			"legalNotice": "Legal notice",
 			"privacy": "Privacy"
 		},
 		"device": {

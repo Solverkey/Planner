@@ -511,6 +511,7 @@
 		},
 		"page": {
 			"terms": "Умови",
+			"legalNotice": "Legal notice",
 			"privacy": "Конфіденційність"
 		},
 		"device": {

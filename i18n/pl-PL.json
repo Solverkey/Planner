@@ -511,6 +511,7 @@
 		},
 		"page": {
 			"terms": "Regulamin",
+			"legalNotice": "Legal notice",
 			"privacy": "Prywatność"
 		},
 		"device": {

@@ -886,6 +886,14 @@
               "null"
             ]
           },
+          "dueDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Explicit project due date. When null, statistics.dueDate falls back to the soonest due date among open tasks."
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"
@@ -1920,25 +1928,78 @@
           "image"
         ]
       },
-      "TimeEntryWithUser": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/TimeEntry"
+      "ActiveTimeEntry": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
           },
-          {
-            "type": "object",
-            "properties": {
-              "userName": {
-                "type": [
-                  "string",
-                  "null"
-                ]
-              }
-            },
-            "required": [
-              "userName"
+          "taskId": {
+            "type": "string"
+          },
+          "userId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Null once the user who logged the time has been removed."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "startTime": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "endTime": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Null while the timer is still running."
+          },
+          "duration": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Elapsed seconds, filled in once the entry has an endTime."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "taskTitle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "userName": {
+            "type": [
+              "string",
+              "null"
             ]
           }
+        },
+        "required": [
+          "id",
+          "taskId",
+          "userId",
+          "description",
+          "startTime",
+          "endTime",
+          "duration",
+          "createdAt",
+          "taskTitle",
+          "userName"
         ]
       },
       "TimeEntry": {
@@ -2001,6 +2062,247 @@
           "duration",
           "createdAt",
           "updatedAt"
+        ]
+      },
+      "ProjectTimeSummary": {
+        "type": "object",
+        "properties": {
+          "projectId": {
+            "type": "string"
+          },
+          "projectName": {
+            "type": "string"
+          },
+          "from": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "totalSeconds": {
+            "type": "number"
+          },
+          "totalHours": {
+            "type": "number"
+          },
+          "entryCount": {
+            "type": "number"
+          },
+          "byUser": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "userId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "seconds": {
+                  "type": "number"
+                },
+                "hours": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "userId",
+                "userName",
+                "seconds",
+                "hours"
+              ]
+            }
+          },
+          "byTask": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "taskId": {
+                  "type": "string"
+                },
+                "taskNumber": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "taskTitle": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "seconds": {
+                  "type": "number"
+                },
+                "hours": {
+                  "type": "number"
+                },
+                "byUser": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "userId": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "userName": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
+                      "seconds": {
+                        "type": "number"
+                      },
+                      "hours": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "userId",
+                      "userName",
+                      "seconds",
+                      "hours"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "taskId",
+                "taskNumber",
+                "taskTitle",
+                "status",
+                "seconds",
+                "hours",
+                "byUser"
+              ]
+            }
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "taskId": {
+                  "type": "string"
+                },
+                "taskNumber": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "taskTitle": {
+                  "type": "string"
+                },
+                "userId": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "userName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "startTime": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "endTime": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "format": "date-time"
+                },
+                "running": {
+                  "type": "boolean"
+                },
+                "seconds": {
+                  "type": "number"
+                },
+                "hours": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "id",
+                "taskId",
+                "taskNumber",
+                "taskTitle",
+                "userId",
+                "userName",
+                "description",
+                "startTime",
+                "endTime",
+                "running",
+                "seconds",
+                "hours"
+              ]
+            }
+          }
+        },
+        "required": [
+          "projectId",
+          "projectName",
+          "from",
+          "to",
+          "totalSeconds",
+          "totalHours",
+          "entryCount",
+          "byUser",
+          "byTask"
+        ]
+      },
+      "TimeEntryWithUser": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/TimeEntry"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "userName": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "userName"
+            ]
+          }
         ]
       },
       "Label": {
@@ -11152,6 +11454,100 @@
         }
       }
     },
+    "/project/{id}/due-date": {
+      "put": {
+        "operationId": "updateProjectDueDate",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Set project due date",
+        "description": "Set or clear a project's due date (overrides the date derived from its tasks). Pass null to clear.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "dueDate": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "ISO 8601 date or datetime. Null (or omitted) clears it."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Project"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid date",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the project, or missing project:update",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
     "/project/{id}/archive": {
       "put": {
         "operationId": "archiveProject",
@@ -11996,6 +12392,42 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/task/me": {
+      "get": {
+        "operationId": "getMyTasks",
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "List my tasks across workspaces",
+        "description": "Get all tasks assigned to the signed-in user across every accessible workspace (excludes archived projects).",
+        "responses": {
+          "200": {
+            "description": "Tasks assigned to the user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {}
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
           }
         }
       }
@@ -15984,6 +16416,297 @@
         }
       }
     },
+    "/time-entry/active": {
+      "get": {
+        "operationId": "getActiveTimeEntry",
+        "tags": [
+          "Time Entries"
+        ],
+        "summary": "Get my running timer",
+        "description": "Get the currently running time entry of the signed-in user, or null.",
+        "responses": {
+          "200": {
+            "description": "Active time entry or null",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActiveTimeEntry"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
+    "/time-entry/start": {
+      "post": {
+        "operationId": "startTimeEntry",
+        "tags": [
+          "Time Entries"
+        ],
+        "summary": "Start timer",
+        "description": "Start a timer on a task. Any other running timer of the user is stopped first.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "taskId": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "taskId"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The started time entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeEntry"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the task",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Task not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
+    "/time-entry/stop": {
+      "post": {
+        "operationId": "stopTimeEntry",
+        "tags": [
+          "Time Entries"
+        ],
+        "summary": "Stop timer",
+        "description": "Stop the running timer of the signed-in user. Pass id to stop a specific entry.",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Stop this entry instead of every running entry of the user."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The stopped time entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeEntry"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No running time entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
+    "/time-entry/project/{projectId}/summary": {
+      "get": {
+        "operationId": "getProjectTimeSummary",
+        "tags": [
+          "Time Entries"
+        ],
+        "summary": "Project hours summary",
+        "description": "Hours logged on a project by everyone: total, per user, per task and per task/user. Optional date range (filters on entry start time; a date-only `to` is inclusive) and user filter. Running timers count up to now.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "projectId",
+            "in": "path"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Start of range (YYYY-MM-DD or ISO 8601), on entry start time."
+            },
+            "required": false,
+            "description": "Start of range (YYYY-MM-DD or ISO 8601), on entry start time.",
+            "name": "from",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "End of range: YYYY-MM-DD (inclusive) or ISO 8601 datetime (exclusive)."
+            },
+            "required": false,
+            "description": "End of range: YYYY-MM-DD (inclusive) or ISO 8601 datetime (exclusive).",
+            "name": "to",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Only count entries of this user."
+            },
+            "required": false,
+            "description": "Only count entries of this user.",
+            "name": "userId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "description": "Pass \"true\" to also return every time entry."
+            },
+            "required": false,
+            "description": "Pass \"true\" to also return every time entry.",
+            "name": "includeEntries",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Project time summary",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProjectTimeSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid date",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the project",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Project not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      }
+    },
     "/time-entry/task/{taskId}": {
       "get": {
         "operationId": "getTaskTimeEntries",
@@ -16194,6 +16917,69 @@
           },
           "403": {
             "description": "No access to the project, or missing task:update permission",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Time entry not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiKeyRateLimited"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteTimeEntry",
+        "tags": [
+          "Time Entries"
+        ],
+        "summary": "Delete time entry",
+        "description": "Delete a time entry by ID.",
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The deleted time entry",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TimeEntry"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "No access to the project",
             "content": {
               "application/json": {
                 "schema": {

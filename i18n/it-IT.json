@@ -506,6 +506,7 @@
 		},
 		"page": {
 			"terms": "Termini",
+			"legalNotice": "Legal notice",
 			"privacy": "Privacy"
 		},
 		"device": {

@@ -496,6 +496,7 @@
 		},
 		"page": {
 			"terms": "Ketentuan",
+			"legalNotice": "Legal notice",
 			"privacy": "Privasi"
 		},
 		"device": {
