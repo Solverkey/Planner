@@ -55,6 +55,9 @@ vi.mock("@/components/shared/modals/create-project-modal", () => ({
   default: () => null,
 }));
 vi.mock("@/components/page-title", () => ({ default: () => null }));
+vi.mock("@/components/project/project-time-summary-button", () => ({
+  default: () => null,
+}));
 
 afterEach(cleanup);
 

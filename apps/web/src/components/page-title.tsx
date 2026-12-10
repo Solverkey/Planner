@@ -1,4 +1,7 @@
-import { useInstanceNameStore } from "@/store/instance-name";
+import {
+  DEFAULT_INSTANCE_NAME,
+  useInstanceNameStore,
+} from "@/store/instance-name";
 
 export default function PageTitle({ title }: { title?: string }) {
   const instanceName = useInstanceNameStore((state) => state.instanceName);
@@ -6,7 +9,7 @@ export default function PageTitle({ title }: { title?: string }) {
 
   return (
     <title>
-      {instanceName === "Planner Solverkey"
+      {instanceName === DEFAULT_INSTANCE_NAME
         ? title
         : `${title} | ${instanceName}`}
     </title>

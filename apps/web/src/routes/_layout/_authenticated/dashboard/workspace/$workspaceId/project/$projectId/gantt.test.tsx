@@ -34,6 +34,9 @@ const navigate = vi.fn();
 // do retroactively.
 const routeParams = { workspaceId: "workspace-1", projectId: "project-1" };
 
+vi.mock("@/components/board/project-time-tracker-button", () => ({
+  default: () => null,
+}));
 vi.mock("@tanstack/react-router", () => ({
   createFileRoute: () => (options: unknown) => ({
     ...(options as Record<string, unknown>),
