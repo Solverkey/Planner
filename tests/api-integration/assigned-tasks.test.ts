@@ -151,7 +151,7 @@ describe("API integration: assigned tasks", () => {
     ]);
     expect(body.tasks[0]).toMatchObject({
       projectSlug: "api",
-      statusName: "In Progress",
+      statusName: "En progreso",
       labels: [expect.objectContaining({ name: "Bug" })],
     });
   });

@@ -123,7 +123,7 @@ describe("API integration: workspace activity", () => {
         oldStatus: "to-do",
         newStatus: "in-progress",
         oldStatusName: "Queued for QA",
-        newStatusName: "In Progress",
+        newStatusName: "En progreso",
       },
     });
   });
@@ -235,7 +235,7 @@ describe("API integration: workspace activity", () => {
     expect(event.eventData).not.toHaveProperty("oldStatusName");
     expect(event.eventData).toMatchObject({
       oldStatus: "to-do",
-      newStatusName: "In Progress",
+      newStatusName: "En progreso",
     });
   });
 });
