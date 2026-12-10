@@ -33,21 +33,27 @@ COPY i18n ./i18n
 COPY apps/api ./apps/api
 
 # Build email package first
+# Railway's builder cannot run the Vite+ task runner (`vp run`), so each
+# package's compile command runs directly, in dependency order.
 WORKDIR /app/packages/email
-RUN pnpm run build
+RUN pnpm exec tsc --incremental false
 
 # Build permissions package
 WORKDIR /app/packages/permissions
-RUN pnpm run build
+RUN pnpm exec tsc
 
 # Build importers package
 WORKDIR /app/packages/importers
-RUN pnpm run build
+RUN pnpm exec tsc -p tsconfig.json
+
+# Build MCP tools package
+WORKDIR /app/packages/mcp
+RUN pnpm exec tsc -p tsconfig.json
 
 # Fix TypeScript config and build API
 WORKDIR /app/apps/api
 RUN sed -i 's/"extends": "@kaneo\/typescript-config\/base.json"/"extends": "..\/..\/packages\/typescript-config\/base.json"/g' /app/apps/api/tsconfig.json && \
-  pnpm run build
+  pnpm exec esbuild src/index.ts --bundle --platform=node --outdir=dist --format=esm --packages=external --external:fs --external:path --external:crypto --external:os --external:util --external:stream --external:buffer --external:events --external:url --external:querystring --external:http --external:https --external:net --external:tls --external:zlib --external:@modelcontextprotocol/sdk
 
 # Production dependencies stage - runs on the BUILD platform (native, no QEMU emulation).
 # All API runtime deps are pure JavaScript (bcrypt was replaced with bcryptjs), so the

@@ -38,17 +38,19 @@ COPY i18n ./i18n
 COPY apps/web ./apps/web
 
 # Build the shared packages first
+# Railway's builder cannot run the Vite+ task runner (`vp run`), so each
+# package's compile command runs directly, in dependency order.
 WORKDIR /app/packages/permissions
-RUN pnpm run build
+RUN pnpm exec tsc
 
 WORKDIR /app/packages/editor
-RUN pnpm run build
+RUN pnpm exec tsc
 
 # Build the application
 WORKDIR /app/apps/web
 # Railway rejects secret mounts, so this build runs without the optional
 # Sentry upload token.
-RUN pnpm run build && find dist -type f -name '*.map' -delete
+RUN pnpm exec vp build && find dist -type f -name '*.map' -delete
 
 # Production stage with specific version
 FROM nginx:1.30.6-alpine AS runtime
