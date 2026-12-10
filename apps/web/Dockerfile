@@ -46,12 +46,9 @@ RUN pnpm run build
 
 # Build the application
 WORKDIR /app/apps/web
-# SENTRY_AUTH_TOKEN is optional: only mounted during container builds that
-# need it (e.g., the publish workflows). Local or CI builds without the
-# secret still succeed; the build just runs without it.
-RUN --mount=type=secret,id=SENTRY_AUTH_TOKEN,required=false \
-    if [ -f /run/secrets/SENTRY_AUTH_TOKEN ]; then export SENTRY_AUTH_TOKEN="$(cat /run/secrets/SENTRY_AUTH_TOKEN)"; fi; \
-    pnpm run build && find dist -type f -name '*.map' -delete
+# Railway rejects secret mounts, so this build runs without the optional
+# Sentry upload token.
+RUN pnpm run build && find dist -type f -name '*.map' -delete
 
 # Production stage with specific version
 FROM nginx:1.30.6-alpine AS runtime
