@@ -2888,7 +2888,8 @@
 			"switcherLabel": "प्रोजेक्ट या व्यू बदलें",
 			"archivedToast": "Project archived",
 			"archiveError": "Failed to archive project",
-			"archiveProject": "Archive project"
+			"archiveProject": "Archive project",
+			"archivedProjects": "Archived ({{total}})"
 		},
 		"search": {
 			"inputPlaceholder": "कार्य, प्रोजेक्ट, टिप्पणियाँ खोजें...",
@@ -3881,7 +3882,13 @@
 				"empty": "No hours logged yet",
 				"loading": "Loading hours…",
 				"taskTotal": "Hours logged on this task",
-				"title": "Project hours"
+				"title": "Project hours",
+				"emptyMonth": "No hours logged this month",
+				"nextMonth": "Next month",
+				"period": "Period",
+				"periodAll": "Whole project",
+				"periodByMonth": "By month",
+				"previousMonth": "Previous month"
 			},
 			"actions": {
 				"pause": "Pause",

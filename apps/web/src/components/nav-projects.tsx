@@ -71,6 +71,7 @@ import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { EASE_OUT_CSS } from "@/lib/motion";
 import { toast } from "@/lib/toast";
 import type { ProjectWithTasks } from "@/types/project";
+import { NavArchivedProjectsItem } from "./nav-archived-projects-item";
 import CreateProjectModal from "./shared/modals/create-project-modal";
 import {
   AlertDialog,
@@ -421,6 +422,7 @@ export function NavProjects() {
                       );
                     })}
                   </SortableContext>
+                  <NavArchivedProjectsItem workspaceId={workspace.id} />
                 </SidebarMenu>
 
                 {/* Portalled: `SidebarContent` is `overflow-auto` and clips it. */}

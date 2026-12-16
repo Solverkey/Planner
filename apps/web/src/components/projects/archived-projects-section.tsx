@@ -1,5 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
 import { ArchiveRestore, ChevronRight } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -13,6 +14,8 @@ import useGetProjects from "@/hooks/queries/project/use-get-projects";
 import { useWorkspacePermission } from "@/hooks/use-workspace-permission";
 import { formatDateMedium } from "@/lib/format";
 import { toast } from "@/lib/toast";
+
+const SECTION_ID = "archived-projects";
 
 export function ArchivedProjectsSection({
   workspaceId,
@@ -35,8 +38,18 @@ export function ArchivedProjectsSection({
 
   const archivedProjects =
     projects?.filter((project) => project.archivedAt) ?? [];
+  const hasArchived = archivedProjects.length > 0;
+  const sectionRef = useRef<HTMLDivElement>(null);
 
-  if (archivedProjects.length === 0) return null;
+  // The list loads after navigation, too late for the router's own hash
+  // scroll when the sidebar's archived entry links here.
+  useEffect(() => {
+    if (hasArchived && window.location.hash === `#${SECTION_ID}`) {
+      sectionRef.current?.scrollIntoView({ block: "start" });
+    }
+  }, [hasArchived]);
+
+  if (!hasArchived) return null;
 
   const handleUnarchive = (id: string) => {
     unarchiveProject(
@@ -53,7 +66,13 @@ export function ArchivedProjectsSection({
   };
 
   return (
-    <Collapsible className="border-t px-4 py-3">
+    // Opened by default: the sidebar's archived entry lands here.
+    <Collapsible
+      ref={sectionRef}
+      id={SECTION_ID}
+      defaultOpen
+      className="scroll-mt-4 border-t px-4 py-3"
+    >
       <CollapsibleTrigger className="flex items-center gap-1 text-sm font-medium text-muted-foreground hover:text-foreground data-panel-open:[&_svg]:rotate-90">
         <ChevronRight className="size-3.5 transition-transform duration-200" />
         {t("workspace:projects.archived.title", {

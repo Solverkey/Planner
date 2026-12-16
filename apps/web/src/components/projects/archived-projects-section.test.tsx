@@ -47,11 +47,6 @@ vi.mock("@/lib/toast", () => ({
   toast: { success: vi.fn(), error: vi.fn() },
 }));
 
-const openSection = () =>
-  fireEvent.click(
-    screen.getByRole("button", { name: "workspace:projects.archived.title" }),
-  );
-
 describe("ArchivedProjectsSection", () => {
   afterEach(cleanup);
 
@@ -82,7 +77,6 @@ describe("ArchivedProjectsSection", () => {
 
   it("lists only archived projects and unarchives one", async () => {
     render(<ArchivedProjectsSection workspaceId="w1" />);
-    openSection();
 
     expect(await screen.findByText("Finished")).toBeInTheDocument();
     expect(screen.queryByText("Active")).not.toBeInTheDocument();
@@ -99,7 +93,6 @@ describe("ArchivedProjectsSection", () => {
   it("hides the unarchive action without update permission", async () => {
     m.canUpdate = false;
     render(<ArchivedProjectsSection workspaceId="w1" />);
-    openSection();
 
     expect(await screen.findByText("Finished")).toBeInTheDocument();
     expect(
