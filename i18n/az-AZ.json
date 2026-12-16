@@ -2885,7 +2885,10 @@
 			"deleteConfirmDescription": "Bu, layihəni və bütün məlumatlarını həmişəlik siləcək. Bu əməliyyatı geri qaytara bilməzsiniz.",
 			"deletedToast": "Layihə silindi",
 			"deleteProject": "Layihəni sil",
-			"switcherLabel": "Layihəni və ya görünüşü dəyiş"
+			"switcherLabel": "Layihəni və ya görünüşü dəyiş",
+			"archivedToast": "Project archived",
+			"archiveError": "Failed to archive project",
+			"archiveProject": "Archive project"
 		},
 		"search": {
 			"inputPlaceholder": "Tapşırıqları, layihələri və şərhləri axtar...",
@@ -4010,6 +4013,13 @@
 				"noAccessTitle": "You don't have access to this project",
 				"notFoundDescription": "This project doesn't exist or has been deleted.",
 				"notFoundTitle": "Project not found"
+			},
+			"archived": {
+				"archivedOn": "Archived {{date}}",
+				"title": "Archived projects ({{total}})",
+				"unarchive": "Unarchive",
+				"unarchivedToast": "Project restored",
+				"unarchiveError": "Failed to unarchive project"
 			}
 		},
 		"search": {

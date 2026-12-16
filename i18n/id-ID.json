@@ -2836,7 +2836,10 @@
 			"deleteConfirmDescription": "Ini akan menghapus proyek dan semua datanya secara permanen. Anda tidak dapat membatalkan tindakan ini.",
 			"deletedToast": "Proyek dihapus",
 			"deleteProject": "Hapus Proyek",
-			"switcherLabel": "Ganti proyek atau tampilan"
+			"switcherLabel": "Ganti proyek atau tampilan",
+			"archivedToast": "Project archived",
+			"archiveError": "Failed to archive project",
+			"archiveProject": "Archive project"
 		},
 		"search": {
 			"inputPlaceholder": "Cari tugas, proyek, komentar...",
@@ -3938,6 +3941,13 @@
 				"noAccessTitle": "You don't have access to this project",
 				"notFoundDescription": "This project doesn't exist or has been deleted.",
 				"notFoundTitle": "Project not found"
+			},
+			"archived": {
+				"archivedOn": "Archived {{date}}",
+				"title": "Archived projects ({{total}})",
+				"unarchive": "Unarchive",
+				"unarchivedToast": "Project restored",
+				"unarchiveError": "Failed to unarchive project"
 			}
 		},
 		"search": {

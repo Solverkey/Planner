@@ -11812,6 +11812,15 @@
 						"linkCopied": {
 							"type": "string"
 						},
+						"archiveProject": {
+							"type": "string"
+						},
+						"archivedToast": {
+							"type": "string"
+						},
+						"archiveError": {
+							"type": "string"
+						},
 						"addProject": {
 							"type": "string"
 						},
@@ -11836,6 +11845,9 @@
 						"shareProject",
 						"projectSettings",
 						"linkCopied",
+						"archiveProject",
+						"archivedToast",
+						"archiveError",
 						"addProject",
 						"deleteConfirmTitle",
 						"deleteConfirmDescription",
@@ -16669,6 +16681,34 @@
 						"reorderError": {
 							"type": "string"
 						},
+						"archived": {
+							"type": "object",
+							"additionalProperties": false,
+							"properties": {
+								"title": {
+									"type": "string"
+								},
+								"archivedOn": {
+									"type": "string"
+								},
+								"unarchive": {
+									"type": "string"
+								},
+								"unarchivedToast": {
+									"type": "string"
+								},
+								"unarchiveError": {
+									"type": "string"
+								}
+							},
+							"required": [
+								"title",
+								"archivedOn",
+								"unarchive",
+								"unarchivedToast",
+								"unarchiveError"
+							]
+						},
 						"unavailable": {
 							"type": "object",
 							"additionalProperties": false,
@@ -16713,6 +16753,7 @@
 						"noDueDate",
 						"reorderHandle",
 						"reorderError",
+						"archived",
 						"unavailable"
 					]
 				},

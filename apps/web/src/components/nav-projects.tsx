@@ -23,6 +23,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import {
+  Archive,
   ChevronRight,
   Folder,
   Forward,
@@ -60,6 +61,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import icons from "@/constants/project-icons";
+import useArchiveProject from "@/hooks/mutations/project/use-archive-project";
 import useDeleteProject from "@/hooks/mutations/project/use-delete-project";
 import useReorderProjects from "@/hooks/mutations/project/use-reorder-projects";
 import useGetProjects from "@/hooks/queries/project/use-get-projects";
@@ -133,6 +135,7 @@ export function NavProjects() {
   );
   const queryClient = useQueryClient();
   const { mutateAsync: deleteProject } = useDeleteProject();
+  const { mutate: archiveProject } = useArchiveProject();
   const reorderProjects = useReorderProjects();
   const { canCreateProjects, canDeleteProjects, canUpdateProjects } =
     useWorkspacePermission();
@@ -141,6 +144,8 @@ export function NavProjects() {
   // Matches the API, which gates /project/reorder on `project: ["update"]`
   // alone — not the create+update+delete bundle.
   const canReorder = canUpdateProjects();
+  // The API gates archiving on `project: ["update"]` too.
+  const canArchive = canReorder;
   const navigate = useNavigate();
   const boardHoverPrefetch = useBoardHoverPrefetch(workspace?.id ?? "");
   const { workspaceId: currentWorkspaceId, projectId: currentProjectId } =
@@ -361,6 +366,36 @@ export function NavProjects() {
                                   {t("navigation:projectList.projectSettings")}
                                 </span>
                               </DropdownMenuItem>
+                              {canArchive && (
+                                <DropdownMenuItem
+                                  className="h-7 items-start cursor-pointer text-sm"
+                                  onClick={() =>
+                                    archiveProject(
+                                      { id: project.id },
+                                      {
+                                        onSuccess: () =>
+                                          toast.success(
+                                            t(
+                                              "navigation:projectList.archivedToast",
+                                            ),
+                                            { icon: Archive },
+                                          ),
+                                        onError: () =>
+                                          toast.error(
+                                            t(
+                                              "navigation:projectList.archiveError",
+                                            ),
+                                          ),
+                                      },
+                                    )
+                                  }
+                                >
+                                  <Archive className="text-muted-foreground" />
+                                  <span>
+                                    {t("navigation:projectList.archiveProject")}
+                                  </span>
+                                </DropdownMenuItem>
+                              )}
                               {canDeleteProject && (
                                 <>
                                   <DropdownMenuSeparator />
