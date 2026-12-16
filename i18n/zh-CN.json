@@ -2836,7 +2836,10 @@
 			"deleteConfirmDescription": "这将永久删除项目及其所有数据，此操作不可撤销。",
 			"deletedToast": "项目已删除",
 			"deleteProject": "删除项目",
-			"switcherLabel": "切换项目或视图"
+			"switcherLabel": "切换项目或视图",
+			"archivedToast": "Project archived",
+			"archiveError": "Failed to archive project",
+			"archiveProject": "Archive project"
 		},
 		"search": {
 			"inputPlaceholder": "搜索任务、项目、评论…",
@@ -3938,6 +3941,13 @@
 				"noAccessTitle": "你没有访问此项目的权限",
 				"notFoundDescription": "此项目不存在或已被删除。",
 				"notFoundTitle": "没有找到项目"
+			},
+			"archived": {
+				"archivedOn": "Archived {{date}}",
+				"title": "Archived projects ({{total}})",
+				"unarchive": "Unarchive",
+				"unarchivedToast": "Project restored",
+				"unarchiveError": "Failed to unarchive project"
 			}
 		},
 		"search": {

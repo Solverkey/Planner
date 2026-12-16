@@ -2880,6 +2880,9 @@
 			"shareProject": "Share Project",
 			"projectSettings": "Project settings",
 			"linkCopied": "Project link copied to clipboard",
+			"archiveProject": "Archive project",
+			"archivedToast": "Project archived",
+			"archiveError": "Failed to archive project",
 			"addProject": "Add project",
 			"deleteConfirmTitle": "Delete Project?",
 			"deleteConfirmDescription": "This will permanently remove the project and all its data. You can't undo this action.",
@@ -4004,6 +4007,13 @@
 			"noDueDate": "No due date",
 			"reorderHandle": "Reorder project",
 			"reorderError": "Failed to reorder projects",
+			"archived": {
+				"title": "Archived projects ({{total}})",
+				"archivedOn": "Archived {{date}}",
+				"unarchive": "Unarchive",
+				"unarchivedToast": "Project restored",
+				"unarchiveError": "Failed to unarchive project"
+			},
 			"unavailable": {
 				"noAccessTitle": "You don't have access to this project",
 				"noAccessDescription": "Ask a workspace admin to give you access.",

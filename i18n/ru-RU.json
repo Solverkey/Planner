@@ -2991,7 +2991,10 @@
 			"deleteConfirmDescription": "Проект и все его данные будут безвозвратно удалены. Это действие нельзя отменить.",
 			"deletedToast": "Проект удалён",
 			"deleteProject": "Удалить проект",
-			"switcherLabel": "Сменить проект или вид"
+			"switcherLabel": "Сменить проект или вид",
+			"archivedToast": "Project archived",
+			"archiveError": "Failed to archive project",
+			"archiveProject": "Archive project"
 		},
 		"search": {
 			"inputPlaceholder": "Поиск задач, проектов, комментариев...",
@@ -4206,6 +4209,13 @@
 				"noAccessTitle": "You don't have access to this project",
 				"notFoundDescription": "This project doesn't exist or has been deleted.",
 				"notFoundTitle": "Project not found"
+			},
+			"archived": {
+				"archivedOn": "Archived {{date}}",
+				"title": "Archived projects ({{total}})",
+				"unarchive": "Unarchive",
+				"unarchivedToast": "Project restored",
+				"unarchiveError": "Failed to unarchive project"
 			}
 		},
 		"search": {

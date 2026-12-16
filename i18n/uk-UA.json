@@ -2983,7 +2983,10 @@
 			"deleteConfirmDescription": "Це назавжди видалить проєкт та всі його дані. Цю дію неможливо скасувати.",
 			"deletedToast": "Проєкт видалено",
 			"deleteProject": "Видалити проєкт",
-			"switcherLabel": "Змінити проєкт або вигляд"
+			"switcherLabel": "Змінити проєкт або вигляд",
+			"archivedToast": "Project archived",
+			"archiveError": "Failed to archive project",
+			"archiveProject": "Archive project"
 		},
 		"search": {
 			"inputPlaceholder": "Пошук завдань, проєктів, коментарів...",
@@ -4154,6 +4157,13 @@
 				"noAccessTitle": "You don't have access to this project",
 				"notFoundDescription": "This project doesn't exist or has been deleted.",
 				"notFoundTitle": "Project not found"
+			},
+			"archived": {
+				"archivedOn": "Archived {{date}}",
+				"title": "Archived projects ({{total}})",
+				"unarchive": "Unarchive",
+				"unarchivedToast": "Project restored",
+				"unarchiveError": "Failed to unarchive project"
 			}
 		},
 		"search": {

@@ -2934,7 +2934,10 @@
 			"deleteConfirmDescription": "Cela supprimera définitivement le projet et toutes ses données. Vous ne pouvez pas annuler cette action.",
 			"deletedToast": "Projet supprimé",
 			"deleteProject": "Supprimer le projet",
-			"switcherLabel": "Changer de projet ou de vue"
+			"switcherLabel": "Changer de projet ou de vue",
+			"archivedToast": "Project archived",
+			"archiveError": "Failed to archive project",
+			"archiveProject": "Archive project"
 		},
 		"search": {
 			"inputPlaceholder": "Rechercher des tâches, projets, commentaires...",
@@ -4082,6 +4085,13 @@
 				"noAccessTitle": "Vous n'avez pas accès à ce projet",
 				"notFoundDescription": "Ce projet n'existe pas ou a été supprimé.",
 				"notFoundTitle": "Projet introuvable"
+			},
+			"archived": {
+				"archivedOn": "Archived {{date}}",
+				"title": "Archived projects ({{total}})",
+				"unarchive": "Unarchive",
+				"unarchivedToast": "Project restored",
+				"unarchiveError": "Failed to unarchive project"
 			}
 		},
 		"search": {

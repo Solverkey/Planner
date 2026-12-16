@@ -31,6 +31,7 @@ import { useTranslation } from "react-i18next";
 import { TrialExpiredCallout } from "@/components/billing/trial-expired-callout";
 import WorkspaceLayout from "@/components/common/workspace-layout";
 import PageTitle from "@/components/page-title";
+import { ArchivedProjectsSection } from "@/components/projects/archived-projects-section";
 import CreateProjectModal from "@/components/shared/modals/create-project-modal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -337,6 +338,7 @@ function RouteComponent() {
               )}
             </EmptyContent>
           </Empty>
+          <ArchivedProjectsSection workspaceId={workspaceId} />
         </WorkspaceLayout>
 
         <CreateProjectModal
@@ -461,6 +463,7 @@ function RouteComponent() {
             </TableBody>
           </Table>
         </DndContext>
+        <ArchivedProjectsSection workspaceId={workspaceId} />
       </WorkspaceLayout>
 
       <CreateProjectModal
