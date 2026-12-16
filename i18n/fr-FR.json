@@ -2937,7 +2937,8 @@
 			"switcherLabel": "Changer de projet ou de vue",
 			"archivedToast": "Project archived",
 			"archiveError": "Failed to archive project",
-			"archiveProject": "Archive project"
+			"archiveProject": "Archive project",
+			"archivedProjects": "Archived ({{total}})"
 		},
 		"search": {
 			"inputPlaceholder": "Rechercher des tâches, projets, commentaires...",
@@ -4018,7 +4019,13 @@
 				"empty": "No hours logged yet",
 				"loading": "Loading hours…",
 				"taskTotal": "Hours logged on this task",
-				"title": "Project hours"
+				"title": "Project hours",
+				"emptyMonth": "No hours logged this month",
+				"nextMonth": "Next month",
+				"period": "Period",
+				"periodAll": "Whole project",
+				"periodByMonth": "By month",
+				"previousMonth": "Previous month"
 			}
 		}
 	},

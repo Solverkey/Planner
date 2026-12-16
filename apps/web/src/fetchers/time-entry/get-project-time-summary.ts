@@ -1,11 +1,16 @@
 import { client } from "@kaneo/libs";
 
-async function getProjectTimeSummary(projectId: string) {
+export type TimeSummaryRange = { from: string; to: string };
+
+async function getProjectTimeSummary(
+  projectId: string,
+  range?: TimeSummaryRange,
+) {
   const response = await client["time-entry"].project[
     ":projectId"
   ].summary.$get({
     param: { projectId },
-    query: {},
+    query: range ? { from: range.from, to: range.to } : {},
   });
 
   if (!response.ok) {

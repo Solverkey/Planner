@@ -11815,6 +11815,9 @@
 						"archiveProject": {
 							"type": "string"
 						},
+						"archivedProjects": {
+							"type": "string"
+						},
 						"archivedToast": {
 							"type": "string"
 						},
@@ -11846,6 +11849,7 @@
 						"projectSettings",
 						"linkCopied",
 						"archiveProject",
+						"archivedProjects",
 						"archivedToast",
 						"archiveError",
 						"addProject",
@@ -16376,7 +16380,25 @@
 								"empty": {
 									"type": "string"
 								},
+								"emptyMonth": {
+									"type": "string"
+								},
 								"loading": {
+									"type": "string"
+								},
+								"nextMonth": {
+									"type": "string"
+								},
+								"period": {
+									"type": "string"
+								},
+								"periodAll": {
+									"type": "string"
+								},
+								"periodByMonth": {
+									"type": "string"
+								},
+								"previousMonth": {
 									"type": "string"
 								},
 								"taskTotal": {
@@ -16390,7 +16412,13 @@
 								"byTask",
 								"byUser",
 								"empty",
+								"emptyMonth",
 								"loading",
+								"nextMonth",
+								"period",
+								"periodAll",
+								"periodByMonth",
+								"previousMonth",
 								"taskTotal",
 								"title"
 							]

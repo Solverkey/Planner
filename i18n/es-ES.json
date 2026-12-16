@@ -2929,6 +2929,7 @@
 			"shareProject": "Compartir Proyecto",
 			"linkCopied": "Enlace al proyecto copiaro al portapapeles",
 			"archiveProject": "Archivar proyecto",
+			"archivedProjects": "Archivados ({{total}})",
 			"archivedToast": "Proyecto archivado",
 			"archiveError": "No se pudo archivar el proyecto",
 			"addProject": "Añadir proyecto",
@@ -4016,7 +4017,13 @@
 				"byTask": "Por tarea",
 				"byUser": "Por persona",
 				"empty": "Aún no hay horas registradas",
+				"emptyMonth": "No hay horas registradas este mes",
 				"loading": "Cargando horas…",
+				"nextMonth": "Mes siguiente",
+				"period": "Periodo",
+				"periodAll": "Todo el proyecto",
+				"periodByMonth": "Por mes",
+				"previousMonth": "Mes anterior",
 				"taskTotal": "Horas registradas en esta tarea",
 				"title": "Horas del proyecto"
 			}

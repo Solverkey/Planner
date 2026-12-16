@@ -1,4 +1,5 @@
 import { Clock } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,6 +9,8 @@ import {
 } from "@/components/ui/popover";
 import useGetProjectTimeSummary from "@/hooks/queries/time-entry/use-get-project-time-summary";
 import { formatHours } from "@/lib/format-hours";
+import { monthRange } from "./time-summary/month-range";
+import { TimeSummaryPeriodPicker } from "./time-summary/time-summary-period-picker";
 
 type ProjectTimeSummaryButtonProps = {
   projectId: string;
@@ -17,7 +20,13 @@ export default function ProjectTimeSummaryButton({
   projectId,
 }: ProjectTimeSummaryButtonProps) {
   const { t } = useTranslation();
-  const { data: summary, isLoading } = useGetProjectTimeSummary(projectId);
+  const [month, setMonth] = useState<Date | null>(null);
+  // The button always shows the whole project; the panel follows the period.
+  const { data: projectSummary } = useGetProjectTimeSummary(projectId);
+  const { data: summary, isLoading } = useGetProjectTimeSummary(
+    projectId,
+    month ? monthRange(month) : undefined,
+  );
 
   const unknownUser = t("tasks:timeTracking.unknownUser");
 
@@ -31,7 +40,7 @@ export default function ProjectTimeSummaryButton({
         >
           <Clock className="size-3.5" />
           <span className="font-mono tabular-nums text-xs">
-            {summary ? formatHours(summary.totalSeconds) : "—"}
+            {projectSummary ? formatHours(projectSummary.totalSeconds) : "—"}
           </span>
         </Button>
       </PopoverTrigger>
@@ -48,6 +57,8 @@ export default function ProjectTimeSummaryButton({
             )}
           </div>
 
+          <TimeSummaryPeriodPicker month={month} onChange={setMonth} />
+
           {isLoading && (
             <p className="text-xs text-muted-foreground">
               {t("tasks:timeTracking.summary.loading")}
@@ -56,7 +67,9 @@ export default function ProjectTimeSummaryButton({
 
           {summary && summary.entryCount === 0 && (
             <p className="text-xs text-muted-foreground">
-              {t("tasks:timeTracking.summary.empty")}
+              {month
+                ? t("tasks:timeTracking.summary.emptyMonth")
+                : t("tasks:timeTracking.summary.empty")}
             </p>
           )}
 

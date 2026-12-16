@@ -2839,7 +2839,8 @@
 			"switcherLabel": "切換專案或檢視",
 			"archivedToast": "Project archived",
 			"archiveError": "Failed to archive project",
-			"archiveProject": "Archive project"
+			"archiveProject": "Archive project",
+			"archivedProjects": "Archived ({{total}})"
 		},
 		"search": {
 			"inputPlaceholder": "搜尋任務、專案、留言...",
@@ -3809,7 +3810,13 @@
 				"empty": "No hours logged yet",
 				"loading": "Loading hours…",
 				"taskTotal": "Hours logged on this task",
-				"title": "Project hours"
+				"title": "Project hours",
+				"emptyMonth": "No hours logged this month",
+				"nextMonth": "Next month",
+				"period": "Period",
+				"periodAll": "Whole project",
+				"periodByMonth": "By month",
+				"previousMonth": "Previous month"
 			},
 			"actions": {
 				"pause": "Pause",
